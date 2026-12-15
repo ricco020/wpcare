@@ -6,6 +6,7 @@ D={l:json.load(open(f'gen/content_{l}.json' if os.path.exists(f'gen/content_{l}.
 SLUGS=list(D['en']['cases'].keys())
 LABEL={'fr':'FR','en':'EN','es':'ES','de':'DE','it':'IT','pt':'PT'}
 e=html.escape
+CARE={'fr':'Ajouter la maintenance Wpcare : 49 EUR par mois, résiliable à tout moment (surveillance, mises à jour, sauvegardes)','en':'Add Wpcare monthly care: 49 EUR per month, cancel any time (monitoring, updates, backups)','es':'Añadir el mantenimiento Wpcare: 49 EUR al mes, cancelable en cualquier momento (supervisión, actualizaciones, copias)','de':'Wpcare-Wartung hinzufügen: 49 EUR pro Monat, jederzeit kündbar (Überwachung, Updates, Backups)','it':'Aggiungi la manutenzione Wpcare: 49 EUR al mese, disdetta in qualsiasi momento (monitoraggio, aggiornamenti, backup)','pt':'Adicionar a manutenção Wpcare: 49 EUR por mês, cancelável a qualquer momento (monitorização, atualizações, backups)'}
 CSS=open('gen/style.css').read()
 def head(l,title,desc,path):
     alts=''.join(f'<link rel="alternate" hreflang="{x}" href="{SITE}/{x}{path}">' for x in LANGS)
@@ -34,7 +35,7 @@ for l in LANGS:
     li=lambda a:''.join(f'<li>{e(x)}</li>' for x in a)
     body=f'''<section class="page"><h1>{e(u['offer_h1'])}</h1><div class="plans"><article><h2>{e(u['offer_clean'])}</h2><p class="price">{e(u['offer_clean_price'])}</p><ul>{li(u['offer_clean_list'])}</ul><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></article><article class="alt"><h2>{e(u['offer_care'])}</h2><p class="price">{e(u['offer_care_price'])}</p><ul>{li(u['offer_care_list'])}</ul></article></div><p class="note">{e(u['offer_note'])}</p></section>'''
     write(f'{OUT}/{l}/offer/index.html',head(l,u['offer_h1']+' | Wpcare',u['offer_note'],'/offer/')+chrome(l,'/offer/',body)); urls.append(f'/{l}/offer/')
-    body=f'''<section class="page"><h1>{e(u['order_h1'])}</h1><p>{e(u['order_p'])}</p><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><button class="btn" type="submit">{e(u['order_btn'])}</button></form></section>'''
+    body=f'''<section class="page"><h1>{e(u['order_h1'])}</h1><p>{e(u['order_p'])}</p><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><label class="care"><input type="checkbox" name="care" value="1"> {e(CARE[l])}</label><button class="btn" type="submit">{e(u['order_btn'])}</button></form></section>'''
     write(f'{OUT}/{l}/start/index.html',head(l,u['order_h1']+' | Wpcare',u['order_p'],'/start/')+chrome(l,'/start/',body).replace('<head>','<head>',1)); urls.append(f'/{l}/start/')
     for i,s in enumerate(SLUGS):
         k=c[s]
