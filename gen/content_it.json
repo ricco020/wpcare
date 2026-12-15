@@ -1,0 +1,276 @@
+{
+ "ui": {
+  "brand": "Wpcare",
+  "nav_cases": "Sintomi",
+  "nav_offer": "Offerta",
+  "nav_cta": "Pulisci il mio sito",
+  "hero_h1": "Sito WordPress hackerato? Ripulito in 24 ore a 299 EUR.",
+  "hero_p": "Reindirizzamenti, link di spam, errori critici, avvisi di Google. Troviamo l'infezione, la rimuoviamo, chiudiamo la porta da cui è entrata e ti consegniamo un report scritto.",
+  "cta": "Avvia la pulizia",
+  "cta_sub": "299 EUR IVA esclusa, una volta sola. La manutenzione è facoltativa.",
+  "offer_h1": "Un prezzo per la pulizia. Assistenza facoltativa in seguito.",
+  "offer_clean": "Pulizia",
+  "offer_clean_price": "299 EUR IVA esclusa, una volta sola",
+  "offer_clean_list": [
+   "Rimozione di malware e backdoor in file e database",
+   "Rimozione di amministratori sconosciuti e plugin dannosi",
+   "Reimpostazione di password, chiavi e salt",
+   "Verifica del sito ripulito su Google Safe Browsing",
+   "Report scritto di ciò che è stato trovato e corretto"
+  ],
+  "offer_care": "Manutenzione",
+  "offer_care_price": "49 EUR IVA esclusa al mese",
+  "offer_care_list": [
+   "Aggiornamenti di core, temi e plugin previo backup",
+   "Backup quotidiani fuori sede",
+   "Monitoraggio di uptime e modifiche ai file",
+   "Riparazione di reinfezioni inclusa durante l'abbonamento"
+  ],
+  "offer_note": "Non incluso: garanzie di recupero delle posizioni perse, redesign, scrittura di contenuti. Diciamo chiaramente cosa possiamo e non possiamo fare prima che tu paghi.",
+  "symptoms_h2": "Trova il tuo sintomo",
+  "related": "Sintomi correlati",
+  "faq": "Domande",
+  "steps": "Cosa facciamo, passo per passo",
+  "causes": "Cause comuni",
+  "footer": "Wpcare, pulizia malware per WordPress. Prezzi in EUR IVA esclusa.",
+  "how_h2": "Come funziona",
+  "how": [
+   "Ci comunichi l'indirizzo del tuo sito e ciò che vedi.",
+   "Verifichiamo le modalità di accesso e confermiamo il prezzo prima di qualsiasi pagamento.",
+   "Puliamo, mettiamo in sicurezza e testiamo. Ricevi il report."
+  ],
+  "lang": "Lingua",
+  "order_h1": "Avvia la tua pulizia",
+  "order_p": "Inserisci l'indirizzo del tuo sito. Pagherai 299 EUR IVA esclusa con carta tramite Stripe. Nessun importo viene addebitato prima della tua conferma.",
+  "order_url": "Indirizzo del tuo sito",
+  "order_btn": "Continua al pagamento",
+  "order_ok": "Richiesta registrata. Il link di pagamento arriva a breve.",
+  "skip": "Vai al contenuto"
+ },
+ "cases": {
+  "japanese-redirect": {
+   "nav": "Reindirizzamento giapponese",
+   "h1": "WordPress reindirizza a pagine di spam giapponesi",
+   "meta": "Il tuo sito WordPress indirizza i visitatori o Google a pagine di negozi giapponesi. Cause, procedure di pulizia e cosa verificare per primo.",
+   "intro": "I visitatori, o solo chi arriva da Google, finiscono su pagine giapponesi di shopping o di contraffazioni. Nei risultati di ricerca il tuo dominio mostra titoli in giapponese. È il Japanese keyword hack, un'infezione WordPress molto comune.",
+   "causes": [
+    "Un plugin o un file di tema compromesso ha iniettato codice PHP nel sito.",
+    "Pagine di spam create nel database o nella cartella degli upload, spesso a migliaia.",
+    "Regole di rewrite aggiunte a .htaccess che si attivano solo per i visitatori dai motori di ricerca."
+   ],
+   "steps": [
+    "Fai un backup completo prima di toccare qualsiasi cosa.",
+    "Controlla .htaccess, wp-config.php, index.php e la cartella degli upload per trovare codice che non hai scritto tu.",
+    "Cerca contenuti di spam giapponesi in articoli, opzioni e file sitemap ed eliminali.",
+    "Reimposta tutte le password, rigenera i salts, elimina gli utenti amministratori sconosciuti.",
+    "Reinstalla WordPress core e i plugin da fonti pulite, poi richiedi una revisione a Google."
+   ],
+   "faq": [
+    [
+     "Perché lo vedo solo arrivando da Google?",
+     "Il malware spesso controlla il referrer o lo user agent del visitatore e si nasconde al proprietario."
+    ],
+    [
+     "Google rimuoverà i risultati giapponesi?",
+     "Dopo la pulizia i vecchi URL dovranno restituire 404 o 410 e spariranno nelle settimane successive. Non possiamo indicare una data esatta."
+    ]
+   ]
+  },
+  "critical-error": {
+   "nav": "Errore critico",
+   "h1": "Su questo sito si è verificato un errore critico",
+   "meta": "WordPress mostra un messaggio di errore critico. Come trovare la causa, quando si tratta di un attacco e quando di un conflitto tra plugin.",
+   "intro": "La home page o l'admin mostra il messaggio che su questo sito si è verificato un errore critico. WordPress invia anche un'email all'indirizzo dell'amministratore con un collegamento alla modalità di ripristino.",
+   "causes": [
+    "Un aggiornamento di plugin o tema non compatibile con la tua versione di PHP.",
+    "Un file corrotto o caricato solo in parte dopo un aggiornamento fallito.",
+    "Codice malevolo iniettato che interrompe il caricamento della pagina."
+   ],
+   "steps": [
+    "Leggi l'errore nell'email della modalità di ripristino o nel log degli errori del server.",
+    "Rinomina la cartella del plugin indicata nell'errore per disattivarlo.",
+    "Confronta i file core con i checksum ufficiali per individuare i file modificati.",
+    "Ripristina il file o il plugin da una copia pulita e cambia versione di PHP solo se necessario.",
+    "Scansiona per cercare codice iniettato, perché un attacco può sembrare un semplice errore."
+   ],
+   "faq": [
+    [
+     "Un errore critico è sempre un attacco?",
+     "No. La maggior parte sono conflitti tra plugin o di versione PHP. Comunque verifichiamo l'eventuale infezione prima di chiudere il caso."
+    ],
+    [
+     "Potete risolverlo senza accesso admin?",
+     "Sì, con accesso FTP o al file manager del tuo host."
+    ]
+   ]
+  },
+  "malware": {
+   "nav": "Malware trovato",
+   "h1": "Malware trovato sul tuo sito WordPress",
+   "meta": "Uno scanner o il tuo host segnala malware in WordPress. Cosa significa e come funziona una vera pulizia.",
+   "intro": "Un plugin di sicurezza, il tuo host o uno scanner esterno segnala malware. A volte il sito sembra ancora normale mentre del codice gira in background.",
+   "causes": [
+    "Plugin non aggiornato con una vulnerabilità pubblica.",
+    "Temi o plugin nulled che contengono una backdoor.",
+    "Password admin o FTP debole o riusata."
+   ],
+   "steps": [
+    "Isola il sito e conserva un backup forense.",
+    "Elenca i file modificati per data e confrontali con copie pulite.",
+    "Rimuovi le backdoor nei file, nelle opzioni del database e nelle attività pianificate.",
+    "Chiudi il punto di ingresso: aggiorna o sostituisci il componente vulnerabile.",
+    "Rifai la scansione, poi monitora le modifiche ai file per diversi giorni."
+   ],
+   "faq": [
+    [
+     "Basta una scansione con risultato pulito?",
+     "No. Gli scanner non rilevano le backdoor offuscate. La revisione manuale delle modifiche recenti fa parte della pulizia."
+    ],
+    [
+     "Perderò i miei dati?",
+     "No. Puliamo sul posto e conserviamo i tuoi contenuti."
+    ]
+   ]
+  },
+  "hacked-site": {
+   "nav": "Sito hackerato",
+   "h1": "Il mio sito WordPress è stato hackerato, cosa fare",
+   "meta": "I primi passi dopo un attacco a WordPress e cosa include una pulizia professionale.",
+   "intro": "Le tue pagine sono state sostituite, il contenuto è stato modificato oppure non riesci ad accedere. Le prime ore contano: fermare i danni, poi rimuovere la causa.",
+   "causes": [
+    "Credenziali di amministrazione rubate o indovinate.",
+    "Plugin vulnerabile sfruttato da bot automatici.",
+    "Account di hosting compromesso e condiviso con altri siti."
+   ],
+   "steps": [
+    "Cambia le password di hosting, FTP e database da un computer pulito.",
+    "Metti il sito in manutenzione ed effettua un backup.",
+    "Ripristina un backup pulito se ne esiste uno anteriore alla data dell'infezione, poi applica le patch.",
+    "Se non esiste un backup pulito, ripulisci file e database a mano.",
+    "Attiva gli aggiornamenti e l'accesso con autenticazione a due fattori perché non si ripeta."
+   ],
+   "faq": [
+    [
+     "Devo ripristinare un backup?",
+     "Solo uno anteriore all'infezione, e solo dopo aver chiuso la falla, altrimenti tornerà."
+    ],
+    [
+     "Come faccio a sapere che l'hack è sparito?",
+     "Nessun file o utente sconosciuto, scansione pulita e nessuna nuova modifica dopo diversi giorni."
+    ]
+   ]
+  },
+  "google-warning": {
+   "nav": "Avviso di Google",
+   "h1": "Sito ingannevole: avviso di Google o Chrome su WordPress",
+   "meta": "Chrome mostra un avviso rosso sul tuo sito. Perché succede e come far rimuovere l'avviso.",
+   "intro": "I visitatori vedono una schermata rossa che segnala il sito come pericoloso o ingannevole. Search Console può segnalare problemi di sicurezza per la tua proprietà.",
+   "causes": [
+    "Pagine di malware o phishing ospitate sul tuo dominio.",
+    "Link o script iniettati verso domini segnalati.",
+    "Contenuti hackerati creati sul server senza che tu lo sapessi."
+   ],
+   "steps": [
+    "Apri i problemi di sicurezza in Search Console e annota gli URL di esempio.",
+    "Ripulisci i file infetti ed elimina le pagine dannose.",
+    "Correggi il punto di ingresso così l'infezione non torna.",
+    "Richiedi una revisione in Search Console e descrivi cosa hai rimosso.",
+    "Verifica di nuovo dopo l'esito della revisione."
+   ],
+   "faq": [
+    [
+     "Quanto tempo impiega Google?",
+     "La revisione è effettuata da Google, non da noi. Non possiamo promettere una durata."
+    ],
+    [
+     "Perdo posizionamenti?",
+     "Possono calare durante l'avviso. Non possiamo garantire il recupero."
+    ]
+   ]
+  },
+  "unknown-admin": {
+   "nav": "Utente admin sconosciuto",
+   "h1": "Amministratore sconosciuto comparso in WordPress",
+   "meta": "Un utente amministratore di WordPress che non hai creato tu. Come rimuoverlo in sicurezza e scoprire come è stato aggiunto.",
+   "intro": "L'elenco degli utenti mostra un amministratore che non hai mai creato, oppure il tuo ruolo è stato declassato.",
+   "causes": [
+    "Vulnerabilità di un plugin che permette l'escalation dei privilegi.",
+    "Credenziali rubate di un utente esistente.",
+    "Uno script backdoor che ricrea l'utente."
+   ],
+   "steps": [
+    "Non limitarti a eliminare l'utente, cerca prima lo script che lo ha creato.",
+    "Controlla le date dell'ultimo accesso e di registrazione.",
+    "Rimuovi l'utente, reimposta tutte le password e invalida le sessioni.",
+    "Cerca file backdoor e mu-plugins.",
+    "Attiva l'autenticazione a due fattori per gli amministratori."
+   ],
+   "faq": [
+    [
+     "Perché l'utente torna?",
+     "Una backdoor lo ricrea finché il file non viene rimosso."
+    ],
+    [
+     "Il sito può essere ripulito senza cancellare i contenuti?",
+     "Sì. I contenuti restano al loro posto."
+    ]
+   ]
+  },
+  "pharma-spam": {
+   "nav": "Spam farmaci e casinò",
+   "h1": "Link spam di farmaci o casinò su WordPress",
+   "meta": "Link o pagine nascoste su pillole e casinò presenti nel tuo sito. Come individuarle e rimuoverle.",
+   "intro": "Nei risultati di ricerca del tuo sito compaiono pagine su pillole, casinò o prestiti che non hai mai scritto, oppure nei tuoi pagine appaiono link nascosti visibili solo ai crawler.",
+   "causes": [
+    "Link nascosti iniettati nei file del footer del tema o dei widget.",
+    "Articoli spam creati tramite un account compromesso.",
+    "Codice di cloaking che mostra contenuti diversi a Google."
+   ],
+   "steps": [
+    "Cerca su Google site:tuodominio.com con parole come casinò o pillole.",
+    "Esamina il sorgente della pagina per trovare div e link nascosti.",
+    "Pulisci i file del tema, i widget e le voci del database.",
+    "Rimuovi gli URL spam dalla sitemap e lascia che restituiscano 410.",
+    "Blocca il punto di ingresso e aggiorna tutto."
+   ],
+   "faq": [
+    [
+     "Posso vedere io stesso lo spam?",
+     "Spesso no, perché viene mostrato solo ai crawler. Usa un test con user agent in stile Googlebot."
+    ],
+    [
+     "La pulizia rimuove le pagine da Google?",
+     "Google le rimuove quando ricrea l'indicizzazione. Non possiamo controllare i tempi."
+    ]
+   ]
+  },
+  "host-suspended": {
+   "nav": "Sito sospeso dall'host",
+   "h1": "L'hosting ha sospeso il mio sito WordPress per malware",
+   "meta": "Il tuo host ha sospeso l'account per malware. Cosa chiedere e come tornare online.",
+   "intro": "Il tuo host ha disattivato il sito o l'account e ha inviato una notifica di malware. Serve un sito pulito prima della riattivazione.",
+   "causes": [
+    "Script dannosi che inviano spam o attaccano altri.",
+    "Consumo elevato di risorse causato da un sito compromesso.",
+    "Pagine di phishing caricate sul tuo account."
+   ],
+   "steps": [
+    "Chiedi all'host l'elenco dei file infetti indicato nella notifica.",
+    "Ottieni l'accesso ai file, di solito tramite il pannello di controllo.",
+    "Pulisci quei file e tutto ciò che la scansione non ha elencato.",
+    "Rispondi all'host descrivendo cosa è stato rimosso e chiedi la riattivazione.",
+    "Aggiungi un monitoraggio così l'host non sospende di nuovo il sito."
+   ],
+   "faq": [
+    [
+     "Potete parlare voi con il mio host?",
+     "Ti forniamo un report scritto che puoi inviare. Tu resti il titolare dell'account."
+    ],
+    [
+     "Serve la mia password dell'host?",
+     "Preferiamo un utente FTP o SSH temporaneo che puoi eliminare in seguito."
+    ]
+   ]
+  }
+ }
+}
