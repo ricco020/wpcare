@@ -54,27 +54,50 @@
    "meta": "Votre site WordPress envoie les visiteurs ou Google vers des pages de boutiques japonaises. Causes, étapes de nettoyage et premiers points à vérifier.",
    "intro": "Les visiteurs, ou seulement les personnes arrivant depuis Google, atterrissent sur des pages japonaises de shopping ou de contrefaçon. Les résultats de recherche de votre domaine affichent des titres japonais. C'est le hack par mots-clés japonais, une infection WordPress courante.",
    "causes": [
-    "Un plugin ou un thème compromis a injecté du PHP dans le site.",
-    "Des pages de spam créées dans la base de données ou le dossier uploads, souvent par milliers.",
-    "Des règles de réécriture ajoutées au .htaccess qui ne s'activent que pour les visiteurs venant des moteurs de recherche."
+    "Une extension ou un thème obsolète ou piraté contenait un fichier permettant à un attaquant d'écrire du code PHP dans vos répertoires.",
+    "Un mot de passe administrateur ou FTP volé ou réutilisé a permis à une personne malveillante d'accéder directement à votre site pour y déposer des fichiers.",
+    "Des pages de spam ont été générées par un script placé dans wp-content/uploads ou dans un répertoire caché, puis publiées par l'intermédiaire d'un faux sitemap.",
+    "Des règles de réécriture ou une petite inclusion de code PHP ne s'exécutent que lorsque le visiteur provient d'un moteur de recherche, ce qui explique pourquoi le propriétaire du site constate rarement le problème."
    ],
    "steps": [
-    "Faites une sauvegarde complète avant de toucher à quoi que ce soit.",
-    "Vérifiez le .htaccess, wp-config.php, index.php et le dossier uploads à la recherche de code que vous n'avez pas écrit.",
-    "Cherchez le contenu de spam japonais dans les articles, les options et les fichiers sitemap, puis supprimez-le.",
-    "Réinitialisez tous les mots de passe, régénérez les salts, supprimez les utilisateurs administrateurs inconnus.",
-    "Réinstallez le cœur de WordPress et les plugins depuis des sources propres, puis demandez une revue à Google."
+    "Effectuez une copie complète du site et de sa base de données sur un support hors ligne avant toute modification. Si l'infection se propage, vous disposerez ainsi d'une trace exacte de l'état initial du site.",
+    "Ouvrez le fichier .htaccess situé à la racine du site. Recherchez les longs blocs de règles de réécriture contenant HTTP_REFERER ou une liste de noms de moteurs de recherche. Si vous ne les avez pas ajoutés, ils n'ont pas lieu d'être.",
+    "Comparez les fichiers wp-config.php, index.php et functions.php avec une copie saine de la même version de WordPress. Tout code qui décode des chaînes base64 ou appelle la fonction eval doit éveiller vos soupçons.",
+    "Examinez le sitemap et le répertoire uploads. Supprimez les fichiers PHP présents dans uploads ainsi que tout fichier sitemap que vous n'avez pas créé.",
+    "Dans la base de données, recherchez des caractères japonais ou des liens vers des boutiques inconnues dans les tables wp_posts et wp_options. Supprimez les publications de spam après avoir effectué un export de la base de données.",
+    "Réinitialisez tous les mots de passe, régénérez les clés et les sels de sécurité dans wp-config.php et supprimez les comptes administrateurs que vous ne reconnaissez pas.",
+    "Remplacez les fichiers du cœur de WordPress, des extensions et du thème par des copies fraîchement téléchargées. Dans Search Console, envoyez ensuite le sitemap nettoyé et demandez un réexamen du problème de sécurité si celui-ci est signalé."
    ],
    "faq": [
     [
-     "Pourquoi je ne le vois que depuis Google ?",
-     "Le malware vérifie souvent le référent du visiteur ou son user agent et se cache devant le propriétaire."
+     "Pourquoi les pages japonaises ne s'affichent-elles que lorsque je passe par Google ?",
+     "Le code malveillant vérifie généralement la provenance du visiteur (referrer) ou son user agent. Il affiche les contenus de spam aux visiteurs issus des moteurs de recherche et aux robots d'exploration, tandis que les autres visiteurs, dont vous-même, voient une page normale."
     ],
     [
-     "Google supprimera-t-il les résultats japonais ?",
-     "Après le nettoyage, les anciennes URL doivent renvoyer une erreur 404 ou 410 puis disparaître au fil des semaines. Nous ne pouvons pas donner de date exacte."
+     "Les résultats en japonais vont-ils disparaître de Google ?",
+     "Lorsque les pages renvoient un code HTTP 404 ou 410, Google les retire progressivement de ses résultats. Le délai dépend du nombre d'URL indexées et personne ne peut fournir de date précise."
+    ],
+    [
+     "Suffit-il de supprimer les publications de spam ?",
+     "Non. Le spam n'est que le symptôme de l'infection. Si le point d'entrée, généralement une extension vulnérable ou un mot de passe volé, reste exploitable, les publications seront recréées."
+    ],
+    [
+     "Puis-je simplement restaurer la sauvegarde du mois dernier ?",
+     "Uniquement si vous savez que l'infection est survenue après cette sauvegarde. Dans le cas contraire, vous risquez de restaurer le logiciel malveillant en même temps que vos contenus. Vérifiez d'abord que la sauvegarde ne présente pas les mêmes signes d'infection."
+    ],
+    [
+     "Dois-je désactiver mon extension de sitemap ?",
+     "Désactivez-la pendant le nettoyage, puis générez un nouveau sitemap une fois l'opération terminée. Vous éviterez ainsi de transmettre à nouveau des URL de spam à Google."
     ]
-   ]
+   ],
+   "signs": [
+    "Les résultats de recherche associés à votre nom de domaine affichent des noms de produits, des marques ou des descriptions de boutiques en japonais, alors que vous n'avez jamais rédigé ces contenus.",
+    "Lorsque vous accédez directement à votre site, tout semble normal. En revanche, lorsque vous cliquez sur un résultat dans Google, vous êtes redirigé vers une boutique étrangère ou une fausse page promotionnelle.",
+    "Search Console indique une augmentation soudaine du nombre de pages indexées, souvent de plusieurs milliers, avec des URL composées de chiffres aléatoires ou de paramètres tels que ?p=123456.",
+    "Une recherche avec l'opérateur site: sur votre nom de domaine affiche des pages que vous ne reconnaissez pas, et le sitemap contient des URL que votre thème n'a jamais générées."
+   ],
+   "pro": "Faites appel à un professionnel si le spam réapparaît quelques jours après le nettoyage, si vous découvrez des fichiers suspects à plusieurs endroits sans pouvoir expliquer leur présence ou si votre base de données contient des dizaines de milliers de publications de spam difficiles à distinguer de vos véritables contenus. Une réinfection signifie presque toujours qu'une porte dérobée n'a pas été détectée. Ces portes dérobées sont les éléments les plus difficiles à repérer lors d'une inspection manuelle.",
+   "included": "Pour ce type d'infection, nous examinons chaque fichier à la recherche de code PHP obfusqué et de règles de redirection, supprimons les publications de spam et les fausses entrées de sitemap dans la base de données, neutralisons le point d'entrée identifié et réinitialisons toutes les clés. Vous recevez ensuite un rapport écrit répertoriant chaque fichier et chaque enregistrement sur lesquels nous sommes intervenus. Nous ne garantissons pas que Google rétablira vos anciennes positions dans les résultats de recherche, car cette décision relève de Google et non de notre intervention."
   },
   "critical-error": {
    "nav": "Erreur critique",
@@ -82,27 +105,50 @@
    "meta": "WordPress affiche un message d'erreur critique. Comment trouver la cause, quand il s'agit d'un piratage et quand d'un conflit de plugin.",
    "intro": "La page d'accueil ou l'administration affiche le message indiquant qu'une erreur critique est survenue sur ce site. WordPress envoie aussi un e-mail à l'adresse de l'administrateur avec un lien vers le mode de récupération.",
    "causes": [
-    "Une mise à jour de plugin ou de thème incompatible avec votre version de PHP.",
-    "Un fichier corrompu ou à moitié téléversé après une mise à jour échouée.",
-    "Du code malveillant injecté qui casse le chargement de la page."
+    "La mise à jour d’une extension ou d’un thème est incompatible avec votre version de PHP, ce qui provoque une erreur fatale dans un fichier.",
+    "La mémoire disponible a été épuisée lors du chargement d’une extension gourmande en ressources, interrompant ainsi l’exécution de PHP.",
+    "Un fichier a été tronqué lors d’un transfert, entraînant une erreur de syntaxe dans un fichier PHP.",
+    "Du code malveillant contenant une erreur a été ajouté à un fichier, empêchant le bon fonctionnement de la page. Dans ce cas, l’erreur est une conséquence de l’attaque."
    ],
    "steps": [
-    "Lisez l'erreur dans l'e-mail du mode de récupération ou dans le journal d'erreurs du serveur.",
-    "Renommez le dossier du plugin mentionné dans l'erreur pour le désactiver.",
-    "Comparez les fichiers du cœur avec les checksums officiels pour repérer les fichiers modifiés.",
-    "Restaurez le fichier ou le plugin depuis une copie propre et changez de version de PHP seulement si nécessaire.",
-    "Analysez le site à la recherche de code injecté, car un piratage peut ressembler à une simple erreur."
+    "Consultez l’e-mail envoyé par WordPress à l’adresse de messagerie de l’administrateur. Il indique l’extension ou le thème à l’origine de l’erreur et contient un lien privé vers le mode de récupération.",
+    "Ouvrez ce lien et connectez-vous. Le mode de récupération suspend l’extension défaillante pour vous permettre d’accéder au tableau de bord.",
+    "Si vous n’avez reçu aucun e-mail, accédez aux fichiers du site via FTP ou le gestionnaire de fichiers, puis consultez wp-content/debug.log après avoir ajouté l’instruction define('WP_DEBUG_LOG', true) dans wp-config.php.",
+    "La ligne du journal d’erreurs se termine par le chemin du fichier concerné et le numéro de ligne. Le nom du dossier dans ce chemin permet d’identifier l’extension ou le thème responsable.",
+    "Renommez ce dossier, par exemple en ajoutant -off à son nom. WordPress cesse alors de le prendre en compte et le site redevient normalement accessible.",
+    "Vérifiez la version de PHP dans votre interface d’hébergement. De nombreuses erreurs liées aux extensions disparaissent en passant à la version supérieure ou inférieure.",
+    "Avant toute réactivation, examinez le fichier indiqué dans le message d’erreur. S’il contient du code obscurci que vous n’avez pas écrit, considérez le problème comme une infection plutôt que comme une incompatibilité."
    ],
    "faq": [
     [
-     "Une erreur critique est-elle toujours un piratage ?",
-     "Non. La plupart viennent d'un conflit de plugin ou de version de PHP. Nous vérifions quand même toute infection avant de clôturer le dossier."
+     "Une erreur critique est-elle toujours liée à un piratage ?",
+     "Non. La plupart des erreurs critiques résultent d’une mise à jour incompatible ou d’un changement de version de PHP. Le point essentiel est de vérifier si le fichier défaillant contient du code que vous n’avez pas écrit."
     ],
     [
-     "Pouvez-vous corriger sans accès administrateur ?",
-     "Oui, avec un accès FTP ou au gestionnaire de fichiers de votre hébergeur."
+     "Je ne peux accéder ni à mon site ni au tableau de bord. Que faire ?",
+     "Utilisez un accès FTP ou le gestionnaire de fichiers de votre hébergeur. Renommer le dossier plugins en plugins-off désactive toutes les extensions simultanément. Cette manipulation permet souvent de rétablir l’accès au site afin d’identifier l’extension responsable."
+    ],
+    [
+     "Cette erreur entraîne-t-elle une perte de données ?",
+     "La base de données reste normalement intacte. L’erreur interrompt l’exécution de PHP, mais ne supprime ni les articles ni les commandes."
+    ],
+    [
+     "Quelle version de PHP dois-je utiliser ?",
+     "Choisissez une version de PHP indiquée comme compatible avec votre thème et vos extensions. Consultez la page de chaque extension plutôt que de choisir une version au hasard, car la version adaptée varie d’un site à l’autre."
+    ],
+    [
+     "Pourquoi n’ai-je pas reçu l’e-mail de récupération ?",
+     "Les e-mails envoyés par WordPress arrivent souvent dans les courriers indésirables ou sont envoyés à une ancienne adresse de messagerie de l’administrateur. Vous pouvez néanmoins identifier la cause de l’erreur en consultant debug.log."
     ]
-   ]
+   ],
+   "signs": [
+    "Le site et son tableau de bord affichent tous deux le message « Il y a eu une erreur critique sur ce site web ».",
+    "Vous recevez un e-mail de WordPress intitulé « Votre site rencontre un problème technique », contenant un lien vers le mode de récupération.",
+    "Seules certaines pages sont inaccessibles, comme la page de commande ou une page utilisant une extension spécifique, alors que la page d’accueil reste accessible.",
+    "Un écran blanc apparaît après la mise à jour d’une extension, un changement de thème ou une modification de la version de PHP depuis votre interface d’hébergement."
+   ],
+   "pro": "Faites appel à un professionnel si le journal d’erreurs ne fournit aucune information exploitable, si l’erreur réapparaît chaque fois que vous réactivez une extension indispensable ou si le fichier signalé contient du code que vous ne reconnaissez pas. Le deuxième cas mérite une attention particulière : un site en panne qui a également été modifié par un pirate nécessite un nettoyage de sécurité, et non un simple remplacement d’extension.",
+   "included": "En cas d’erreur critique, nous identifions le fichier défaillant, déterminons si le problème provient d’une simple incompatibilité ou d’une injection de code, puis réparons le site dans les deux cas. Si nous détectons du code malveillant, la prestation de nettoyage complet à 299 EUR s’applique et se conclut par la remise d’un rapport écrit. Si le problème résulte d’un conflit sans risque pour la sécurité, nous le précisons dans le rapport et vous expliquons comment éviter qu’il se reproduise."
   },
   "malware": {
    "nav": "Malware détecté",
@@ -110,27 +156,54 @@
    "meta": "Un scanner ou votre hébergeur signale un malware dans WordPress. Ce que cela signifie et comment se déroule un vrai nettoyage.",
    "intro": "Un plugin de sécurité, votre hébergeur ou un scanner externe signale un malware. Parfois le site semble normal alors que du code s'exécute en arrière-plan.",
    "causes": [
-    "Plugin obsolète avec une vulnérabilité publique.",
-    "Thèmes ou plugins piratés, dits nulled, qui contiennent une porte dérobée.",
-    "Mot de passe d'administration ou FTP faible ou réutilisé."
+    "Un plugin ou un thème présentant une faille de sécurité connue n'a pas été mis à jour. Des robots exploitent automatiquement ces vulnérabilités.",
+    "Des plugins premium téléchargés depuis des sites non officiels contiennent du code dissimulé par la personne qui les a redistribués.",
+    "Un mot de passe était trop faible, avait été réutilisé sur un autre service victime d'une fuite de données ou avait été saisi sur un ordinateur infecté.",
+    "Un autre site hébergé sur le même compte mutualisé a été infecté en premier, puis l'infection s'est propagée en raison des droits d'accès partagés aux fichiers."
    ],
    "steps": [
-    "Isolez le site et conservez une sauvegarde forensique.",
-    "Listez les fichiers modifiés par date et comparez-les à des copies propres.",
-    "Supprimez les portes dérobées dans les fichiers, les options de la base de données et les tâches planifiées.",
-    "Fermez la porte d'entrée : mettez à jour ou remplacez le composant vulnérable.",
-    "Relancez un scan, puis surveillez les changements de fichiers pendant plusieurs jours."
+    "Placez votre site en mode maintenance ou bloquez son accès public pour éviter d'exposer vos visiteurs à des pages malveillantes pendant votre intervention.",
+    "Effectuez une sauvegarde hors ligne des fichiers et de la base de données, puis modifiez les mots de passe de votre hébergement, de vos accès FTP, de votre base de données et de WordPress depuis un ordinateur de confiance.",
+    "Téléchargez des copies saines de WordPress, de vos plugins et de votre thème depuis leurs sources officielles. Comparez la liste de leurs fichiers à celle de votre site en ligne et relevez tous les fichiers supplémentaires.",
+    "Supprimez les fichiers supplémentaires. Recherchez notamment les fichiers PHP dans wp-content/uploads, les fichiers dont le nom évoque une image mais dont l'extension est .php, ainsi que les fichiers récemment modifiés dans les répertoires du cœur de WordPress.",
+    "Vérifiez dans la table des utilisateurs si des comptes administrateurs ont été créés à votre insu et supprimez-les. Examinez les tâches planifiées et la liste des plugins actifs.",
+    "Remplacez les fichiers du cœur de WordPress, des plugins et du thème par les copies saines. Ne récupérez aucun fichier des répertoires infectés, à l'exception des médias du répertoire uploads, après les avoir analysés.",
+    "Effectuez une nouvelle analyse avec un second outil, puis vérifiez l'adresse de votre site sur Google Safe Browsing. Si un avertissement apparaît, demandez un réexamen une fois le site nettoyé."
    ],
    "faq": [
     [
-     "Un résultat de scanner propre suffit-il ?",
-     "Non. Les scanners passent à côté des portes dérobées obfusquées. La revue manuelle des changements récents fait partie du nettoyage."
+     "Comment un logiciel malveillant a-t-il pu infecter mon site ?",
+     "Le plus souvent, l'infection provient d'un plugin obsolète, d'une version piratée d'un plugin premium ou d'un mot de passe trop faible. Lorsque nous parvenons à identifier le point d'entrée de l'infection, nous le précisons dans le rapport de nettoyage."
     ],
     [
-     "Mes données seront-elles perdues ?",
-     "Non. Nous nettoyons sur place et conservons votre contenu."
+     "Suffit-il de supprimer les fichiers infectés ?",
+     "Rarement. Les pirates laissent plusieurs copies dissimulées du code malveillant ainsi qu'un moyen d'accéder de nouveau au site. Si vous supprimez uniquement le fichier visible, l'infection réapparaît souvent."
+    ],
+    [
+     "Mon hébergeur réactivera-t-il mon compte ?",
+     "Chaque hébergeur prend cette décision selon ses propres conditions. Une analyse ne révélant plus de menace et un bref compte rendu écrit des interventions réalisées facilitent généralement la réactivation. Nous vous fournissons le rapport à cet effet."
+    ],
+    [
+     "Dois-je informer mes visiteurs ?",
+     "Si des données personnelles ont pu être exposées, certaines réglementations, comme le RGPD, peuvent imposer une notification. Nous vous présentons nos constatations afin que vous puissiez prendre une décision en connaissance de cause."
+    ],
+    [
+     "Un plugin de sécurité peut-il résoudre le problème à lui seul ?",
+     "Un outil d'analyse peut signaler des fichiers suspects, mais il ne permet pas toujours de déterminer pourquoi ils sont présents ni si une porte dérobée subsiste. C'est un outil utile, mais il ne remplace pas une vérification humaine."
+    ],
+    [
+     "Combien de temps dure le nettoyage ?",
+     "Cela dépend de la taille du site et du nombre de fichiers infectés. Nous n'annonçons pas de délai fixe, car l'ampleur de l'infection ne peut être déterminée avant l'examen du site."
     ]
-   ]
+   ],
+   "signs": [
+    "Votre hébergeur suspend votre compte ou vous informe que des fichiers malveillants ont été détectés.",
+    "Vos visiteurs voient apparaître un avertissement rouge dans leur navigateur ou leur antivirus bloque l'accès à vos pages.",
+    "Votre site envoie des e-mails indésirables à votre insu et votre serveur de messagerie figure sur des listes de blocage.",
+    "Des fichiers sont modifiés sans votre intervention, de nouveaux fichiers PHP aux noms aléatoires apparaissent ou l'utilisation du processeur augmente brutalement sans hausse du trafic."
+   ],
+   "pro": "Il est pertinent de faire appel à un professionnel lorsque votre hébergeur a déjà suspendu votre site, lorsque vous ne parvenez pas à distinguer les fichiers d'origine des fichiers injectés ou lorsque les données de vos clients ont pu être exposées. Si vous traitez des paiements ou des données personnelles, un nettoyage rigoureux et une documentation écrite de l'incident sont également utiles au regard de vos obligations légales.",
+   "included": "Nous comparons vos fichiers aux versions originales saines, supprimons le code injecté, recherchons la porte dérobée qui a permis l'intrusion, nettoyons la base de données et réinitialisons les clés et les mots de passe. Nous vérifions ensuite l'adresse de votre site sur Google Safe Browsing et vous remettons un rapport écrit. Lorsque nous ne pouvons pas confirmer qu'un fichier est sain, nous l'indiquons clairement dans le rapport. Nous ne prétendons pas qu'un site ne pourra plus jamais être infecté."
   },
   "hacked-site": {
    "nav": "Site piraté",
@@ -138,27 +211,50 @@
    "meta": "Les premiers réflexes après un piratage WordPress et ce qu'inclut un nettoyage professionnel.",
    "intro": "Vos pages ont été remplacées, le contenu a été modifié ou vous ne pouvez plus vous connecter. Les premières heures comptent : stopper les dégâts, puis supprimer la cause.",
    "causes": [
-    "Identifiants administrateur volés ou devinés.",
-    "Extension vulnérable exploitée par des robots automatisés.",
-    "Compte d'hébergement compromis et partagé avec d'autres sites."
+    "Un mot de passe trop faible ou réutilisé a été deviné ou récupéré lors d’une fuite de données.",
+    "Une faille de sécurité connue publiquement dans une extension a permis au pirate de téléverser un fichier sans avoir à s’authentifier.",
+    "Le piratage de votre compte de messagerie a permis au pirate de réinitialiser votre mot de passe WordPress.",
+    "Des identifiants volés ont permis au pirate d’accéder à votre panneau de gestion de l’hébergement ou à votre compte FTP."
    ],
    "steps": [
-    "Changez les mots de passe de votre hébergement, de votre FTP et de votre base de données depuis un ordinateur sain.",
-    "Mettez le site en mode maintenance et faites une sauvegarde.",
-    "Restaurez une sauvegarde saine si elle date d'avant la date de l'infection, puis appliquez les mises à jour.",
-    "Si aucune sauvegarde saine n'existe, nettoyez les fichiers et la base de données à la main.",
-    "Activez les mises à jour et la connexion à deux facteurs pour éviter que cela se reproduise."
+    "Gardez votre calme et ne supprimez pas tout. Commencez par noter vos observations et prendre des captures d’écran. Elles vous seront utiles par la suite dans vos démarches auprès de Google et de votre hébergeur.",
+    "Contactez votre hébergeur pour savoir s’il dispose d’une sauvegarde saine datant d’avant les premières modifications constatées. Demandez également les journaux d’accès correspondant à cette période.",
+    "Modifiez d’abord le mot de passe de votre compte de messagerie, puis ceux de votre hébergement, de votre compte FTP, de votre base de données et de WordPress. Un pirate qui contrôle votre messagerie peut annuler toutes les autres modifications.",
+    "Si vous avez encore accès au tableau de bord, consultez la rubrique Comptes et supprimez les comptes qui ne vous appartiennent pas. Rendez-vous ensuite dans la rubrique Extensions et supprimez celles que vous ne reconnaissez pas.",
+    "Si vous ne pouvez plus vous connecter, créez un nouveau compte administrateur directement dans la base de données via phpMyAdmin, puis utilisez-le pour examiner votre site.",
+    "Mettez à jour le cœur de WordPress, les extensions et le thème. Une faille connue qui n’a pas été corrigée permettra au pirate de reprendre immédiatement le contrôle du site.",
+    "Recherchez les fichiers récemment modifiés ainsi que les portions de code qui décodent des chaînes de caractères. Supprimez les éléments concernés, puis lancez une analyse de sécurité et vérifiez votre site dans Google Search Console."
    ],
    "faq": [
     [
-     "Dois-je restaurer une sauvegarde ?",
-     "Seulement si elle date d'avant l'infection, et seulement après avoir comblé la faille, sinon le piratage reviendra."
+     "Dois-je restaurer immédiatement une sauvegarde ?",
+     "Uniquement après avoir vérifié sa date. Une sauvegarde effectuée après l’intrusion réintroduira le problème en même temps que vos contenus."
     ],
     [
-     "Comment savoir si le piratage est terminé ?",
-     "Aucun fichier ni utilisateur inconnu, analyse propre et aucune nouvelle modification après plusieurs jours."
+     "Le pirate a modifié mon mot de passe. Pouvez-vous quand même intervenir ?",
+     "Oui. Il est possible de rétablir l’accès depuis le panneau de gestion de votre hébergement ou directement depuis la base de données. C’est pourquoi nous vous demandons de nous transmettre ces informations par un canal sécurisé."
+    ],
+    [
+     "Dois-je informer mes clients ?",
+     "Si des comptes, des commandes ou des données personnelles étaient accessibles, la législation de votre pays peut vous imposer d’en informer vos clients. En cas de doute, consultez un avocat."
+    ],
+    [
+     "Mon site risque-t-il d’être piraté à nouveau ?",
+     "Oui, si le point d’entrée initial n’a pas été sécurisé. C’est pourquoi le rapport précise les éléments que nous avons identifiés et ceux que vous devez maintenir à jour."
+    ],
+    [
+     "Mon compte de messagerie est-il également menacé ?",
+     "Il peut l’être si vous avez utilisé le même mot de passe. Modifiez-le en priorité et activez l’authentification à deux facteurs partout où elle est proposée."
     ]
-   ]
+   ],
+   "signs": [
+    "La page d’accueil a été remplacée par un message du pirate ou par une page dont le contenu n’a aucun rapport avec votre site.",
+    "Vous ne parvenez plus à vous connecter et l’e-mail de réinitialisation de votre mot de passe ne vous parvient pas ou est envoyé à une autre adresse.",
+    "De nouveaux comptes administrateurs, articles ou pages apparaissent sans qu’aucun membre de votre équipe ne les ait créés.",
+    "Les liens de vos pages redirigent désormais vers des sites de jeux d’argent, de vente de médicaments ou de contenus pour adultes que vous n’avez jamais choisis."
+   ],
+   "pro": "Faites appel à un professionnel si vous n’avez plus accès à votre site, si votre hébergeur refuse de le restaurer ou si vous constatez que le pirate a également accédé à d’autres comptes, notamment votre messagerie ou vos outils de paiement. Il est important d’agir rapidement : plus un site compromis reste en ligne, plus il risque de nuire à vos visiteurs et à votre réputation.",
+   "included": "Nous reprenons le contrôle de votre site, supprimons les fichiers et les comptes du pirate, corrigeons la faille exploitée et rétablissons la confiance grâce à une analyse de sécurité ne révélant plus de menace. Le rapport écrit détaille les modifications constatées et les interventions réalisées afin que vous puissiez expliquer ce qui s’est passé à votre hébergeur, à votre assureur ou à vos clients. Nous ne garantissons aucun résultat en matière de positionnement dans les moteurs de recherche."
   },
   "google-warning": {
    "nav": "Avertissement Google",
@@ -166,27 +262,50 @@
    "meta": "Chrome affiche un écran rouge d'avertissement sur votre site. Pourquoi cela arrive et comment faire supprimer l'avertissement.",
    "intro": "Les visiteurs voient un écran rouge indiquant que le site est dangereux ou trompeur. Search Console peut lister des problèmes de sécurité pour votre propriété.",
    "causes": [
-    "Pages de malware ou de phishing hébergées sur votre domaine.",
-    "Liens ou scripts injectés pointant vers des domaines signalés.",
-    "Contenu pirate créé sur le serveur à votre insu."
+    "Le robot d’exploration de Google a détecté des logiciels malveillants, des pages de phishing ou des liens de spam injectés sur votre domaine.",
+    "Un fichier présent sur votre site, par exemple un fichier téléchargeable ou un script, a été identifié comme dangereux par Safe Browsing.",
+    "Votre site contient des liens vers un autre domaine signalé comme dangereux ou charge des ressources provenant de ce domaine.",
+    "Un piratage dissimule le contenu malveillant à vos yeux tout en l’affichant aux robots d’exploration, ce qui explique pourquoi vous n’avez rien remarqué d’anormal."
    ],
    "steps": [
-    "Ouvrez les problèmes de sécurité dans Search Console et notez les URL d'exemple.",
-    "Nettoyez les fichiers infectés et supprimez les pages malveillantes.",
-    "Corrigez le point d'entrée pour que l'infection ne revienne pas.",
-    "Demandez une révision dans Search Console en décrivant ce que vous avez supprimé.",
-    "Vérifiez à nouveau après le résultat de la révision."
+    "Ouvrez Search Console et consultez le rapport « Problèmes de sécurité ». Il contient des exemples d’URL qui correspondent aux premières pages à examiner.",
+    "Accédez à ces URL comme le ferait un robot d’exploration, par exemple en utilisant un autre user-agent, car le contenu malveillant peut être masqué lorsque vous utilisez votre navigateur habituel.",
+    "Identifiez et supprimez la cause du problème : scripts injectés, liens de spam, fichiers malveillants ou redirections. L’avertissement ne sera pas levé tant que ces éléments n’auront pas tous été supprimés.",
+    "Vérifiez les scripts tiers, les publicités et les widgets intégrés. Supprimez ceux qui chargent des ressources depuis un domaine auquel vous ne faites pas confiance.",
+    "Corrigez la faille exploitée en mettant à jour les logiciels et en réinitialisant les mots de passe afin d’éviter que le problème ne réapparaisse après le réexamen.",
+    "Dans le rapport « Problèmes de sécurité », cochez la case confirmant que vous avez corrigé les problèmes, puis envoyez votre demande de réexamen. Décrivez brièvement les éléments que vous avez supprimés.",
+    "Attendez la réponse de Google, qui intervient généralement sous quelques jours, sans engagement de délai de sa part. En attendant, ne retirez pas votre site de votre hébergement."
    ],
    "faq": [
     [
-     "Combien de temps Google met-il ?",
-     "La révision est effectuée par Google, pas par nous. Nous ne pouvons pas garantir de délai."
+     "Combien de temps faut-il à Google pour lever l’avertissement ?",
+     "Google indique que le réexamen peut prendre de quelques jours à deux semaines. Aucun délai n’est garanti, d’où l’importance de procéder à un nettoyage complet avant d’envoyer votre demande."
     ],
     [
-     "Vais-je perdre mon classement ?",
-     "Il peut chuter pendant l'avertissement. Nous ne pouvons pas garantir de rétablissement."
+     "Mon site semble fonctionner normalement. Pourquoi cet avertissement ?",
+     "Le code malveillant ne s’affiche souvent qu’aux robots d’exploration ou aux visiteurs provenant des résultats de recherche. Utilisez les exemples d’URL fournis dans Search Console pour identifier ce que Google a détecté."
+    ],
+    [
+     "Puis-je envoyer immédiatement une demande de réexamen ?",
+     "Vous le pouvez, mais un refus vous fera perdre du temps. N’envoyez votre demande qu’après avoir résolu tous les problèmes et corrigé la faille exploitée."
+    ],
+    [
+     "Mon site retrouvera-t-il ses positions dans les résultats de recherche après la levée de l’avertissement ?",
+     "Souvent en partie, mais personne ne peut le garantir. Le positionnement dépend de nombreux facteurs autres que l’avertissement."
+    ],
+    [
+     "L’avertissement affiché par le navigateur disparaît-il au même moment ?",
+     "Il évolue généralement en fonction du statut Safe Browsing, qui est actualisé après un réexamen favorable. Certains navigateurs peuvent nécessiter un peu plus de temps."
     ]
-   ]
+   ],
+   "signs": [
+    "Chrome affiche une page d’avertissement entièrement rouge indiquant « Site trompeur » ou « Le site Web que vous allez ouvrir contient des logiciels malveillants » avant même le chargement de votre page.",
+    "La mention « Il est possible que ce site ait été piraté » ou « Ce site risque d’endommager votre ordinateur » apparaît sous votre site dans les résultats de recherche.",
+    "Search Console signale un problème de sécurité, comme un « Contenu piraté » ou un « Logiciel malveillant », dans la rubrique « Sécurité et actions manuelles ».",
+    "Le trafic en provenance de Google chute en quelques heures, tandis que les visites directes restent relativement stables."
+   ],
+   "pro": "L’intervention d’un spécialiste est utile lorsque Search Console signale des problèmes sans que vous parveniez à localiser le code malveillant, lorsqu’une première demande de réexamen a été refusée ou lorsque l’avertissement réapparaît régulièrement. Un refus signifie que Google détecte encore un problème. Nous recherchons sa source en examinant votre site comme le ferait un robot d’exploration.",
+   "included": "En cas d’avertissement de Google, nous identifions le contenu à l’origine du signalement, supprimons ce contenu et l’infection sous-jacente, puis vérifions l’URL à l’aide de l’outil de vérification Safe Browsing. Vous recevez un rapport écrit que vous pouvez utiliser pour votre demande de réexamen. La décision finale appartient à Google. Nous ne garantissons ni délai de levée de l’avertissement ni positionnement particulier dans les résultats de recherche par la suite."
   },
   "unknown-admin": {
    "nav": "Administrateur inconnu",
@@ -194,27 +313,50 @@
    "meta": "Un utilisateur administrateur WordPress que vous n'avez pas créé. Comment le supprimer en sécurité et découvrir comment il a été ajouté.",
    "intro": "La liste des utilisateurs affiche un administrateur que vous n'avez jamais créé, ou votre propre rôle a été rétrogradé.",
    "causes": [
-    "Vulnérabilité d'une extension permettant une élévation de privilèges.",
-    "Identifiants volés d'un utilisateur existant.",
-    "Script de backdoor qui recrée l'utilisateur."
+    "Un pirate a exploité une faille dans une extension pour exécuter une fonction permettant de créer des comptes directement dans la base de données.",
+    "Une personne s’est connectée à l’aide d’un mot de passe volé et a créé un second compte pour conserver son accès après la modification du mot de passe du premier.",
+    "Le compte d’un ancien développeur ou prestataire n’a jamais été supprimé. Son titulaire l’a depuis modifié ou en a perdu le contrôle.",
+    "Un robot a créé un compte sur un site dont les inscriptions étaient ouvertes et dont le rôle par défaut était Administrateur ou Éditeur."
    ],
    "steps": [
-    "Ne vous contentez pas de supprimer l'utilisateur, cherchez d'abord le script qui l'a créé.",
-    "Vérifiez les dates de dernière connexion et d'enregistrement.",
-    "Supprimez l'utilisateur, réinitialisez tous les mots de passe et invalidez les sessions.",
-    "Recherchez les fichiers de backdoor et les mu-plugins.",
-    "Activez la connexion à deux facteurs pour les administrateurs."
+    "Avant de supprimer le compte, relevez son identifiant, son adresse e-mail, sa date de création et sa dernière connexion. Dans la base de données, consultez le champ user_registered et les entrées correspondantes de la table usermeta.",
+    "Vérifiez individuellement chaque compte administrateur. Assurez-vous que chaque personne restante fait bien partie de votre équipe.",
+    "Attribuez d’abord le rôle Abonné au compte inconnu si vous souhaitez le conserver à des fins d’analyse. Supprimez-le si vous n’avez pas besoin de conserver les preuves.",
+    "Dans la section Extensions, recherchez les extensions que vous n’avez pas installées. Examinez également le système de fichiers pour repérer les fichiers portant une date récente dans wp-content et à la racine du site.",
+    "Inspectez les tâches planifiées. Les pirates ajoutent souvent une tâche qui recrée le compte toutes les quelques heures.",
+    "Réinitialisez tous les mots de passe, invalidez les sessions en modifiant les clés de salage dans wp-config.php et activez l’authentification à deux facteurs pour les administrateurs.",
+    "Dans Réglages > Général, vérifiez que les inscriptions sont désactivées ou que le rôle par défaut est Abonné. Effectuez ensuite toutes les mises à jour."
    ],
    "faq": [
     [
-     "Pourquoi l'utilisateur revient-il ?",
-     "Une backdoor le recrée tant que le fichier n'a pas été supprimé."
+     "Puis-je simplement supprimer le compte administrateur inconnu ?",
+     "Oui, mais si le compte réapparaît, une porte dérobée est toujours active. La suppression du compte ne traite que le symptôme."
     ],
     [
-     "Le site peut-il être nettoyé sans supprimer le contenu ?",
-     "Oui. Le contenu reste en place."
+     "Ce compte pourrait-il avoir été créé par un collègue ou une extension ?",
+     "Oui, certaines extensions créent des comptes de service. Renseignez-vous auprès de votre équipe et consultez la documentation de l’extension avant toute suppression."
+    ],
+    [
+     "Comment savoir quand le compte a été créé ?",
+     "Le champ user_registered de la table users indique la date et l’heure de création du compte. Comparez ces informations avec les modifications de fichiers effectuées à la même période."
+    ],
+    [
+     "Dois-je également modifier mon propre mot de passe ?",
+     "Oui, ainsi que celui de la messagerie associée à votre compte, puisqu’elle permet de réinitialiser votre mot de passe WordPress."
+    ],
+    [
+     "L’authentification à deux facteurs est-elle utile dans ce cas ?",
+     "Elle empêche un pirate de se connecter avec un simple mot de passe volé, mais elle n’empêche pas la création d’un compte par l’exploitation d’une faille dans une extension. Le nettoyage du site reste nécessaire."
     ]
-   ]
+   ],
+   "signs": [
+    "L’écran Comptes affiche un administrateur dont le nom ou l’adresse e-mail est inconnu de tous les membres de votre équipe.",
+    "Vous recevez une notification de création de compte ou de réinitialisation de mot de passe que vous n’avez pas demandée.",
+    "Des réglages, des extensions ou des thèmes ont été modifiés sans intervention de votre équipe.",
+    "Le compte porte un nom générique comme 'support', 'wpadmin' ou une suite de lettres aléatoires."
+   ],
+   "pro": "Faites appel à un spécialiste si le compte réapparaît après sa suppression, car cela prouve qu’une porte dérobée est toujours présente, si vous découvrez plusieurs administrateurs inconnus ou si vous constatez que le compte a servi à modifier des contenus ou des réglages. Dans ces situations, supprimer le compte ne fait que masquer la partie visible de l’intrusion.",
+   "included": "Nous déterminons comment le compte a été créé, supprimons ce compte ainsi que les éventuels comptes similaires, localisons le code responsable de sa recréation et nettoyons les fichiers et les options affectés. Nous renouvelons les clés et les mots de passe, puis vous remettons un rapport écrit détaillant les informations recueillies sur les comptes et les interventions réalisées. Nous ne nous prononçons pas sur l’identité du pirate, car les éléments disponibles permettent rarement de l’établir."
   },
   "pharma-spam": {
    "nav": "Spam pharma et casino",
@@ -222,27 +364,50 @@
    "meta": "Liens ou pages cachés à propos de pilules et de casinos sur votre site. Comment les détecter et les supprimer.",
    "intro": "Les résultats de recherche de votre site affichent des pages de pilules, de casino ou de crédit que vous n'avez jamais écrites, ou des liens cachés apparaissent dans vos pages uniquement pour les robots d'exploration.",
    "causes": [
-    "Liens cachés injectés dans le pied de page du thème ou dans les fichiers de widgets.",
-    "Articles de spam créés via un compte compromis.",
-    "Code de cloaking montrant un contenu différent à Google."
+    "Une extension vulnérable a permis à un pirate d'injecter du contenu dans les articles, les widgets ou le pied de page du thème.",
+    "Du code malveillant présent dans les fichiers du thème génère des liens cachés uniquement lorsqu'un robot d'exploration demande la page.",
+    "Des entrées ajoutées à la table options de la base de données contiennent le spam et sont chargées sur chaque page.",
+    "Les sites anciens conservent parfois des thèmes ou des extensions qui ne sont plus maintenus, mais qui restent présents et accessibles sur le serveur."
    ],
    "steps": [
-    "Recherchez sur Google site:yourdomain.com avec des mots comme casino ou pilules.",
-    "Inspectez le code source des pages pour trouver des divs et des liens cachés.",
-    "Nettoyez les fichiers du thème, les widgets et les entrées de la base de données.",
-    "Retirez les URL de spam du sitemap et laissez-les renvoyer un code 410.",
-    "Bloquez le point d'entrée et mettez tout à jour."
+    "Affichez le code source d'une page, puis recherchez des termes comme viagra, cialis ou pharmacy, ainsi que des règles CSS qui masquent du texte en utilisant des valeurs de positionnement négatives élevées.",
+    "Utilisez l'outil d'inspection d'URL de Google Search Console pour consulter la page telle que Googlebot la voit, puis comparez le texte affiché avec celui que vous voyez dans votre navigateur.",
+    "Recherchez dans le dossier du thème, notamment dans footer.php, header.php et functions.php, les termes base64, eval, gzinflate ou des instructions include inhabituelles.",
+    "Dans la base de données, recherchez les mêmes termes dans les articles, les widgets et les options. Supprimez les entrées concernées avec précaution, après avoir effectué un export de la table.",
+    "Supprimez les thèmes et les extensions que vous n'utilisez pas. Le code inutilisé constitue un point d'entrée fréquent pour ce type d'injection.",
+    "Renouvelez vos mots de passe, mettez tous les composants à jour et lancez une nouvelle analyse. Vérifiez que le code source des pages ne contient plus de texte caché.",
+    "Demandez à Google d'explorer à nouveau les pages principales à l'aide de l'outil d'inspection d'URL, puis laissez le cache s'actualiser au cours des jours suivants."
    ],
    "faq": [
     [
-     "Puis-je voir le spam moi-même ?",
-     "Souvent non, car il ne s'affiche que pour les robots d'exploration. Utilisez un test avec un user agent de type Googlebot."
+     "Pourquoi les liens vers des sites de vente de médicaments ne sont-ils pas visibles sur ma page ?",
+     "Ils sont masqués à l'aide de règles CSS ou affichés uniquement aux robots d'exploration. Vous pouvez les repérer en examinant le code source ou en consultant la page telle que Googlebot la voit."
     ],
     [
-     "Le nettoyage retire-t-il les pages de Google ?",
-     "Google les supprime au fur et à mesure de sa nouvelle exploration. Nous ne contrôlons pas le calendrier."
+     "Google risque-t-il de pénaliser mon site ?",
+     "Google peut déclasser les pages touchées ou signaler votre site comme piraté. Pour résoudre ce problème, vous devez nettoyer votre site et demander un réexamen."
+    ],
+    [
+     "Suffit-il de supprimer l'extension que je soupçonne ?",
+     "Pas toujours. Vérifiez également le thème et la base de données, car l'injection peut subsister après la suppression de l'extension à l'origine du problème."
+    ],
+    [
+     "Combien de temps les anciens résultats restent-ils visibles dans Google ?",
+     "Ils restent visibles jusqu'à ce que Google explore à nouveau les pages. Vous pouvez accélérer ce processus à l'aide de l'outil d'inspection d'URL, mais personne ne maîtrise les délais."
+    ],
+    [
+     "Le spam peut-il être caché dans mes widgets ?",
+     "Oui. Les widgets Texte et HTML personnalisé sont fréquemment utilisés pour dissimuler du spam. Vérifiez donc chacun d'entre eux."
     ]
-   ]
+   ],
+   "signs": [
+    "Les résultats de recherche de vos pages affichent des titres concernant des pilules, des médicaments ou des produits de luxe que vous n'avez jamais publiés.",
+    "La version en cache de votre page dans Google affiche des liens cachés vers des sites de vente de médicaments, invisibles pour vos visiteurs.",
+    "Le code source de vos pages contient des blocs de texte placés en dehors de la zone visible de l'écran ou affichés en caractères blancs de très petite taille, remplis de noms de produits.",
+    "Google Search Console indique que votre site se positionne sur des mots-clés tels que des noms de médicaments, alors que votre site traite d'un tout autre sujet."
+   ],
+   "pro": "Faites appel à un professionnel lorsque le spam n'est visible que par Googlebot et que vous ne parvenez pas à reproduire le problème, lorsqu'il réapparaît après le nettoyage du thème ou lorsque de nombreuses pages sont touchées. Ce type d'injection est conçu pour passer inaperçu, ce qui rend les vérifications manuelles souvent inefficaces.",
+   "included": "Nous reproduisons ce que Google voit, identifions les fichiers et les entrées de la base de données à l'origine de l'injection, supprimons les éléments malveillants et neutralisons le point d'entrée utilisé. Le rapport écrit précise l'origine du texte caché et les modifications apportées. Nous ne garantissons aucune date de rétablissement de votre référencement, car Google décide du moment où vos pages seront à nouveau traitées."
   },
   "host-suspended": {
    "nav": "Site suspendu par l'hébergeur",
@@ -250,27 +415,50 @@
    "meta": "Votre hébergeur a suspendu votre compte pour cause de malware. Que lui demander et comment revenir en ligne.",
    "intro": "Votre hébergeur a désactivé le site ou le compte et envoyé un avis de malware. Il vous faut un site propre avant la réactivation.",
    "causes": [
-    "Scripts malveillants envoyant du spam ou attaquant d'autres sites.",
-    "Consommation excessive de ressources causée par un site détourné.",
-    "Pages de phishing uploadées sur votre compte."
+    "L'outil d'analyse de votre hébergeur a détecté des logiciels malveillants dans vos fichiers. Votre compte a été suspendu afin de protéger les autres clients hébergés sur le même serveur.",
+    "Votre compte a consommé bien plus de ressources processeur (CPU) ou de mémoire que ne le permet votre offre d'hébergement, souvent à cause d'un script utilisé pour envoyer du spam ou miner des cryptomonnaies.",
+    "Votre serveur a envoyé un grand nombre d'e-mails non sollicités, ce qui a entraîné un signalement pour utilisation abusive.",
+    "Un problème de paiement ou de renouvellement, qui ne relève pas de la sécurité, mais présente les mêmes symptômes pour les visiteurs."
    ],
    "steps": [
-    "Demandez à l'hébergeur la liste des fichiers infectés mentionnée dans l'avis.",
-    "Obtenez l'accès aux fichiers, généralement via le panneau de contrôle.",
-    "Nettoyez ces fichiers et tout ce que le scan n'a pas listé.",
-    "Répondez à l'hébergeur en indiquant ce qui a été supprimé et demandez la réactivation.",
-    "Ajoutez une surveillance pour que l'hébergeur ne suspende plus le site."
+    "Lisez intégralement l'e-mail de votre hébergeur. Il vous indique si la suspension est liée à un problème de sécurité, de consommation de ressources, d'utilisation abusive ou de facturation. Chaque situation nécessite des mesures différentes.",
+    "S'il s'agit d'un problème de facturation, réglez la facture et demandez la réactivation de votre compte. Aucune autre intervention n'est nécessaire.",
+    "Si des logiciels malveillants ont été détectés, demandez la liste des fichiers signalés ainsi que le rapport d'analyse, s'il est disponible. C'est le moyen le plus rapide de localiser l'infection.",
+    "Demandez à votre hébergeur s'il peut vous accorder un accès temporaire aux fichiers, par exemple en mode quarantaine ou uniquement via SFTP, afin de nettoyer votre site sans le rendre accessible au public.",
+    "Nettoyez les fichiers signalés, puis recherchez d'autres copies des fichiers malveillants dans les autres dossiers, car les outils d'analyse ne signalent souvent qu'une partie de l'infection.",
+    "Réinitialisez les mots de passe et les clés, supprimez les extensions inutilisées et mettez à jour les autres.",
+    "Répondez à votre hébergeur en résumant brièvement les éléments détectés et supprimés, puis demandez une nouvelle analyse. Conservez une trace écrite de ces échanges."
    ],
    "faq": [
     [
-     "Pouvez-vous parler à mon hébergeur ?",
-     "Nous vous fournissons un rapport écrit que vous pouvez lui envoyer. Vous restez le propriétaire du compte."
+     "Comment savoir pourquoi mon hébergeur a suspendu mon compte ?",
+     "Lisez attentivement l'e-mail reçu et consultez le ticket d'assistance. Si le motif manque de précision, demandez la liste exacte des fichiers concernés ou la nature de l'utilisation abusive."
     ],
     [
-     "Avez-vous besoin de mon mot de passe d'hébergeur ?",
-     "Nous préférons un utilisateur FTP ou SSH temporaire que vous pourrez supprimer ensuite."
+     "Vais-je perdre les données de mon site ?",
+     "Les hébergeurs conservent généralement les fichiers pendant une durée limitée. Renseignez-vous sur cette durée de conservation et demandez une sauvegarde avant toute intervention."
+    ],
+    [
+     "Puis-je changer d'hébergeur à la place ?",
+     "Oui, mais transférer des fichiers infectés ne fait que déplacer le problème. Nettoyez votre site avant de procéder à la migration."
+    ],
+    [
+     "Pourquoi la suspension ne concerne-t-elle parfois que la messagerie ?",
+     "Si votre site a été utilisé pour envoyer du spam, les hébergeurs bloquent souvent en premier lieu l'envoi d'e-mails. C'est un signe de compromission."
+    ],
+    [
+     "Que doit contenir le rapport destiné à mon hébergeur ?",
+     "Le rapport doit préciser les fichiers supprimés, la cause identifiée, les modifications apportées aux mots de passe et aux logiciels, ainsi que la date. Nous consignons ces informations dans notre rapport."
     ]
-   ]
+   ],
+   "signs": [
+    "Lorsque vous accédez à votre nom de domaine, une page de votre hébergeur indique que votre compte est suspendu, ou une erreur 403 ou 503 s'affiche.",
+    "Vous avez reçu un e-mail de votre hébergeur concernant un logiciel malveillant, une utilisation abusive, un dépassement des limites de ressources ou un non-respect des conditions d'utilisation.",
+    "Votre site reste accessible, mais votre hébergeur a désactivé certaines fonctionnalités, comme l'envoi d'e-mails ou l'exécution de tâches planifiées.",
+    "Vous pouvez toujours vous connecter au panneau de contrôle, mais le gestionnaire de fichiers ou la base de données refuse les connexions."
+   ],
+   "pro": "Les hébergeurs accordent rarement de longs délais. Faites appel à un professionnel si votre hébergeur vous impose une date limite, si son équipe d'assistance exige une preuve du nettoyage ou si votre compte a déjà été suspendu pour le même motif. L'équipe chargée de la gestion des abus attend généralement un rapport précisant les fichiers concernés et le point d'entrée de l'infection.",
+   "included": "Nous nous appuyons sur la liste des fichiers signalés par votre hébergeur pour nettoyer ces fichiers ainsi que ceux qui n'ont pas été détectés lors de l'analyse. Nous neutralisons le point d'entrée de l'infection et rédigeons un rapport que vous pouvez transmettre à l'équipe chargée de la gestion des abus de votre hébergeur. La décision de réactiver votre compte appartient à votre hébergeur. Nous ne garantissons pas cette réactivation et ne négocions pas avec votre hébergeur en votre nom."
   }
  }
 }
