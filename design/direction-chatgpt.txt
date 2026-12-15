@@ -1,0 +1,55 @@
+# Prompt
+Direction artistique pour Wpcare, clinique de depannage WordPress (nettoyage de sites piratés, 299 EUR, urgence maitrisee, rassurant). Donne en 25 lignes max : palette hex (pas de violet, pas de beige papier deja utilise), 2 polices Google Fonts distinctives (pas Inter/Roboto/Arial/Fraunces), composition du hero asymetrique (pas de grille de cartes uniformes), un motif visuel signature (ex: electrocardiogramme/monitoring), style des boutons et du header mobile avec menu burger. Reference niveau klapday et vpnsmith. Evite les tics de template IA.
+
+# Reponse
+Wpcare — La clinique numérique
+
+Concept : urgence maîtrisée. L'esthétique d'un centre de surveillance médicale haut de gamme, sans tomber dans les clichés hospitaliers ni cyberpunk. Précision, calme, autorité technique.
+
+Palette chromatique
+
+#102C34
+
+Pétrole profond
+
+#F2F7F6
+
+Blanc clinique
+
+#B8E3D7
+
+Menthe froide
+
+#007C70
+
+Vert opératoire
+
+#E85D48
+
+Corail alerte
+
+Typographies Google Fonts : Space Grotesk pour les titres, Figtree pour le texte courant. Titres massifs, approche serrée, hiérarchie franche.
+
+Hero asymétrique : composition 58/42, grand titre aligné à gauche sur trois lignes : « Votre site est piraté. On s’en occupe. » À droite, un moniteur de diagnostic sur fond pétrole, volontairement décentré, débordant vers le bas.
+
+Prix : 299 € en très grands caractères, directement intégré au hero, sans carte tarifaire ni prix barré.
+
+Motif signature : le pouls numérique.
+
+WPCARE / SITE MONITORING
+
+● STABILISÉ
+
+Un tracé irrégulier corail devenant régulier menthe, traversant les sections comme un fil narratif. Illustration symbolique, pas de fausses données de monitoring.
+
+Boutons : rectangulaires, rayon 6 px, hauteur 54 px. Vert opératoire, texte blanc, flèche droite. CTA : « Faire réparer mon site ».
+
+Header desktop : logotype typographique Wpcare, navigation sobre, filet inférieur fin.
+
+Header mobile : 64 px, logo à gauche, burger deux traits à droite. Menu plein écran pétrole, liens surdimensionnés et CTA en bas.
+
+Rythme éditorial : grandes respirations, sections pleine largeur, étapes numérotées 01/02/03, ruptures chromatiques franches.
+
+À bannir : gradients, glassmorphism, bento grids, badges flottants, boucliers 3D, ombres diffuses et accumulation de pilules.
+
+Direction originale visant le niveau de finition demandé, sans reproduction des références Klapday et VPNSmith dont je n'ai pas pu vérifier précisément les interfaces.
