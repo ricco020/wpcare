@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wpcare.coldwa.st/sitemap.xml
