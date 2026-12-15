@@ -37,6 +37,13 @@ REP={
 'it':('Cosa contiene il rapporto scritto','Questa è la struttura del rapporto che riceve dopo una pulizia. È un formato, non un caso cliente: non pubblichiamo nomi di clienti né risultati inventati.',['Ambito: indirizzo del sito, versioni di WordPress e PHP, data e ora della presa in carico.','File: ogni file infetto o modificato con il suo percorso, cosa faceva e cosa abbiamo fatto.','Database: utenti amministratori sconosciuti, opzioni o articoli iniettati, attività pianificate sospette.','Azioni: cosa è stato rimosso, ripristinato e quali password, chiavi e salt sono stati reimpostati.','Verifica: stato su Google Safe Browsing e nuova scansione dopo la pulizia.','Rischi residui: plugin o temi obsoleti e l\'ordine di aggiornamento.'],'Vedi l\'offerta'),
 'pt':('O que contém o relatório escrito','Esta é a estrutura do relatório que recebe após uma limpeza. É um formato, não um caso de cliente: não publicamos nomes de clientes nem resultados inventados.',['Âmbito: endereço do site, versões do WordPress e do PHP, data e hora de receção.','Ficheiros: cada ficheiro infetado ou modificado com o seu caminho, o que fazia e o que fizemos.','Base de dados: administradores desconhecidos, opções ou artigos injetados, tarefas agendadas suspeitas.','Ações: o que foi removido, restaurado e que palavras-passe, chaves e salts foram redefinidos.','Verificação: estado no Google Safe Browsing e nova análise após a limpeza.','Riscos restantes: plugins ou temas desatualizados e a ordem de atualização.'],'Ver a oferta'),
 }
+SEC={'en':{'signs':'How to recognise it','pro':'When to call a professional','included':'What the 299 EUR cleanup covers for this case'},
+'fr':{},'es':{},'de':{},'it':{},'pt':{}}
+def sec(l,key,k,kind):
+    if key not in k or key not in SEC.get(l,{}): return ''
+    h=f'<h2>{e(SEC[l][key])}</h2>'
+    if kind=='p': return h+f'<p>{e(k[key])}</p>'
+    return h+'<ul>'+''.join(f'<li>{e(x)}</li>' for x in k[key])+'</ul>'
 urls=[]
 def case_list(l,cur=None):
     c=D[l]['cases']
@@ -62,7 +69,7 @@ for l in LANGS:
         k=c[s]
         faq=[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in k['faq']]
         ld=lj({"@context":"https://schema.org","@graph":[{"@type":"Article","headline":k['h1'],"inLanguage":l,"author":{"@type":"Organization","name":"Wpcare"},"mainEntityOfPage":f"{SITE}/{l}/{s}/"},{"@type":"FAQPage","mainEntity":faq},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wpcare","item":f"{SITE}/{l}/"},{"@type":"ListItem","position":2,"name":k['nav'],"item":f"{SITE}/{l}/{s}/"}]}]})
-        body=f'''<article class="case"><aside class="dossier"><p class="tag">WP-{i+1:02d}</p><p class="price-s">{e(u['offer_clean_price'])}</p><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></aside><div class="txt"><h1>{e(k['h1'])}</h1><p class="lead">{e(k['intro'])}</p><h2>{e(u['causes'])}</h2><ul>{li(k['causes'])}</ul><h2>{e(u['steps'])}</h2><ol>{li(k['steps'])}</ol><h2>{e(u['faq'])}</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in k['faq'])}<p class="cta-row"><a class="btn" href="/{l}/start/">{e(u['cta'])}</a> <span class="sub">{e(u['cta_sub'])}</span></p><h2>{e(u['related'])}</h2><ul class="cases">{case_list(l,s)}</ul></div></article>'''
+        body=f'''<article class="case"><aside class="dossier"><p class="tag">WP-{i+1:02d}</p><p class="price-s">{e(u['offer_clean_price'])}</p><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></aside><div class="txt"><h1>{e(k['h1'])}</h1><p class="lead">{e(k['intro'])}</p>{sec(l,'signs',k,'ul')}<h2>{e(u['causes'])}</h2><ul>{li(k['causes'])}</ul><h2>{e(u['steps'])}</h2><ol>{li(k['steps'])}</ol>{sec(l,'pro',k,'p')}{sec(l,'included',k,'p')}<h2>{e(u['faq'])}</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in k['faq'])}<p class="cta-row"><a class="btn" href="/{l}/start/">{e(u['cta'])}</a> <span class="sub">{e(u['cta_sub'])}</span></p><h2>{e(u['related'])}</h2><ul class="cases">{case_list(l,s)}</ul></div></article>'''
         write(f'{OUT}/{l}/{s}/index.html',head(l,k['h1']+' | Wpcare',k['meta'],f'/{s}/')+chrome(l,f'/{s}/',body,ld)); urls.append(f'/{l}/{s}/')
 # root x-default
 write(f'{OUT}/index.html','<!doctype html><meta charset="utf-8"><title>Wpcare</title><meta http-equiv="refresh" content="0;url=/en/"><link rel="canonical" href="'+SITE+'/en/">'+''.join(f'<a href="/{x}/">{x}</a> ' for x in LANGS))
