@@ -19,6 +19,16 @@ def chrome(l,path,body,ld=''):
 def write(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(s)
 def lj(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>'
+NEXT={
+'en':('What happens next',['Pay securely by card through Stripe.','We email you, at the address you gave Stripe, to agree a safe way to share access.','We clean the site and check it against Google Safe Browsing.','You receive a written report of what was found and fixed.'],'Card payment by Stripe. Written report included. No lost-ranking promises.'),
+'fr':('Ce qui se passe ensuite',['Paiement sécurisé par carte via Stripe.','Nous vous écrivons à l\'adresse donnée à Stripe pour convenir d\'un moyen sûr de partager les accès.','Nous nettoyons le site et le vérifions avec Google Safe Browsing.','Vous recevez un rapport écrit de ce qui a été trouvé et corrigé.'],'Paiement par carte via Stripe. Rapport écrit inclus. Aucune promesse de récupération du positionnement.'),
+'es':('Qué pasa después',['Pago seguro con tarjeta a través de Stripe.','Le escribimos al correo que dio a Stripe para acordar una forma segura de compartir los accesos.','Limpiamos el sitio y lo comprobamos con Google Safe Browsing.','Recibe un informe escrito de lo encontrado y corregido.'],'Pago con tarjeta por Stripe. Informe escrito incluido. Sin promesas de recuperar posiciones.'),
+'de':('Wie es danach weitergeht',['Sichere Kartenzahlung über Stripe.','Wir schreiben Ihnen an die bei Stripe angegebene Adresse, um einen sicheren Weg für die Zugangsdaten zu vereinbaren.','Wir bereinigen die Seite und prüfen sie mit Google Safe Browsing.','Sie erhalten einen schriftlichen Bericht über Funde und Korrekturen.'],'Kartenzahlung über Stripe. Schriftlicher Bericht inklusive. Keine Ranking-Versprechen.'),
+'it':('Cosa succede dopo',['Pagamento sicuro con carta tramite Stripe.','Le scriviamo all\'indirizzo dato a Stripe per concordare un modo sicuro di condividere gli accessi.','Puliamo il sito e lo verifichiamo con Google Safe Browsing.','Riceve un rapporto scritto di cosa è stato trovato e corretto.'],'Pagamento con carta tramite Stripe. Rapporto scritto incluso. Nessuna promessa sul posizionamento.'),
+'pt':('O que acontece a seguir',['Pagamento seguro por cartão via Stripe.','Escrevemos para o email dado ao Stripe para combinar uma forma segura de partilhar os acessos.','Limpamos o site e verificamo-lo com o Google Safe Browsing.','Recebe um relatório escrito do que foi encontrado e corrigido.'],'Pagamento por cartão via Stripe. Relatório escrito incluído. Sem promessas de recuperar posições.')}
+def nxt(l):
+    t,st,tr=NEXT[l]
+    return f'<section class="next"><h2>{e(t)}</h2><ol>'+''.join(f'<li>{e(x)}</li>' for x in st)+'</ol></section>',f'<p class="trust">{e(tr)}</p>'
 urls=[]
 def case_list(l,cur=None):
     c=D[l]['cases']
@@ -33,9 +43,9 @@ for l in LANGS:
     write(f'{OUT}/{l}/index.html',head(l,u['hero_h1'].split('.')[0]+' | Wpcare',u['hero_p'],'/')+chrome(l,'/',body,lj(org))); urls.append(f'/{l}/')
     # offer
     li=lambda a:''.join(f'<li>{e(x)}</li>' for x in a)
-    body=f'''<section class="page"><h1>{e(u['offer_h1'])}</h1><div class="plans"><article><h2>{e(u['offer_clean'])}</h2><p class="price">{e(u['offer_clean_price'])}</p><ul>{li(u['offer_clean_list'])}</ul><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></article><article class="alt"><h2>{e(u['offer_care'])}</h2><p class="price">{e(u['offer_care_price'])}</p><ul>{li(u['offer_care_list'])}</ul></article></div><p class="note">{e(u['offer_note'])}</p></section>'''
+    body=f'''<section class="page"><h1>{e(u['offer_h1'])}</h1><div class="plans"><article><h2>{e(u['offer_clean'])}</h2><p class="price">{e(u['offer_clean_price'])}</p><ul>{li(u['offer_clean_list'])}</ul><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></article><article class="alt"><h2>{e(u['offer_care'])}</h2><p class="price">{e(u['offer_care_price'])}</p><ul>{li(u['offer_care_list'])}</ul></article></div>{nxt(l)[1]}<p class="note">{e(u['offer_note'])}</p>{nxt(l)[0]}</section>'''
     write(f'{OUT}/{l}/offer/index.html',head(l,u['offer_h1']+' | Wpcare',u['offer_note'],'/offer/')+chrome(l,'/offer/',body)); urls.append(f'/{l}/offer/')
-    body=f'''<section class="page start"><div class="start-h"><h1>{e(u['order_h1'])}</h1><p class="amt">{e(u['offer_clean_price'])}</p><p>{e(u['order_p'])}</p></div><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><label class="care"><input type="checkbox" name="care" value="1"> {e(CARE[l])}</label><button class="btn" type="submit">{e(u['order_btn'])}</button></form></section>'''
+    body=f'''<section class="page start"><div class="start-h"><h1>{e(u['order_h1'])}</h1><p class="amt">{e(u['offer_clean_price'])}</p><p>{e(u['order_p'])}</p></div><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><label class="care"><input type="checkbox" name="care" value="1"> {e(CARE[l])}</label><button class="btn" type="submit">{e(u['order_btn'])}</button></form>{nxt(l)[1]}{nxt(l)[0]}</section>'''
     write(f'{OUT}/{l}/start/index.html',head(l,u['order_h1']+' | Wpcare',u['order_p'],'/start/')+chrome(l,'/start/',body).replace('<head>','<head>',1)); urls.append(f'/{l}/start/')
     for i,s in enumerate(SLUGS):
         k=c[s]
