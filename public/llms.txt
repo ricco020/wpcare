@@ -2,6 +2,7 @@
 WordPress malware cleanup, 299 EUR excl. VAT, maintenance 49 EUR/month. Languages: fr, en, es, de, it, pt.
 https://wpcarerescue.com/fr/
 https://wpcarerescue.com/fr/offer/
+https://wpcarerescue.com/fr/report/
 https://wpcarerescue.com/fr/start/
 https://wpcarerescue.com/fr/japanese-redirect/
 https://wpcarerescue.com/fr/critical-error/
@@ -13,6 +14,7 @@ https://wpcarerescue.com/fr/pharma-spam/
 https://wpcarerescue.com/fr/host-suspended/
 https://wpcarerescue.com/en/
 https://wpcarerescue.com/en/offer/
+https://wpcarerescue.com/en/report/
 https://wpcarerescue.com/en/start/
 https://wpcarerescue.com/en/japanese-redirect/
 https://wpcarerescue.com/en/critical-error/
@@ -24,6 +26,7 @@ https://wpcarerescue.com/en/pharma-spam/
 https://wpcarerescue.com/en/host-suspended/
 https://wpcarerescue.com/es/
 https://wpcarerescue.com/es/offer/
+https://wpcarerescue.com/es/report/
 https://wpcarerescue.com/es/start/
 https://wpcarerescue.com/es/japanese-redirect/
 https://wpcarerescue.com/es/critical-error/
@@ -35,6 +38,7 @@ https://wpcarerescue.com/es/pharma-spam/
 https://wpcarerescue.com/es/host-suspended/
 https://wpcarerescue.com/de/
 https://wpcarerescue.com/de/offer/
+https://wpcarerescue.com/de/report/
 https://wpcarerescue.com/de/start/
 https://wpcarerescue.com/de/japanese-redirect/
 https://wpcarerescue.com/de/critical-error/
@@ -46,6 +50,7 @@ https://wpcarerescue.com/de/pharma-spam/
 https://wpcarerescue.com/de/host-suspended/
 https://wpcarerescue.com/it/
 https://wpcarerescue.com/it/offer/
+https://wpcarerescue.com/it/report/
 https://wpcarerescue.com/it/start/
 https://wpcarerescue.com/it/japanese-redirect/
 https://wpcarerescue.com/it/critical-error/
@@ -57,6 +62,7 @@ https://wpcarerescue.com/it/pharma-spam/
 https://wpcarerescue.com/it/host-suspended/
 https://wpcarerescue.com/pt/
 https://wpcarerescue.com/pt/offer/
+https://wpcarerescue.com/pt/report/
 https://wpcarerescue.com/pt/start/
 https://wpcarerescue.com/pt/japanese-redirect/
 https://wpcarerescue.com/pt/critical-error/
