@@ -17,7 +17,12 @@ async function checkout(req,res){let b='';for await(const c of req){b+=c;if(b.le
  if(j.url){res.writeHead(303,{Location:j.url});return res.end()}
  console.log('stripe err',JSON.stringify(j).slice(0,200));res.writeHead(502);res.end('Payment error');}
 http.createServer((req,res)=>{
- const u=new URL(req.url,'http://x');let p=decodeURIComponent(u.pathname);
+ let u,p;try{u=new URL(req.url,'http://x');p=decodeURIComponent(u.pathname)}catch(e){res.writeHead(400);return res.end('bad url')}
+ // Aggregate page requests without storing IP addresses, query strings or full referrers.
+ if((req.method==='GET' && /^\/(?:[a-z]{2}(?:\/[a-z0-9-]+)?\/?)?$/.test(p)) || (req.method==='POST' && p==='/checkout')){
+  const ua=req.headers['user-agent']||'';let ref='direct';try{if(req.headers.referer)ref=new URL(req.headers.referer).origin}catch(e){ref='invalid'}
+  console.log(JSON.stringify({event:'access',method:req.method,page:p,referrer:ref,bot:!ua||/bot|spider|crawler|slurp|curl|wget|headless|playwright|lighthouse|python|httpclient|monitor|uptime/i.test(ua)}));
+ }
  if(req.method==='POST'&&p==='/checkout')return checkout(req,res).catch(e=>{res.writeHead(500);res.end('err')});
  if(p==='/'){res.writeHead(302,{Location:'/'+pick(req.headers['accept-language'])+'/',Vary:'Accept-Language'});return res.end()}
  if(p.includes('..')){res.writeHead(400);return res.end()}
