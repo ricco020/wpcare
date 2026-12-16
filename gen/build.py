@@ -55,7 +55,7 @@ def case_list(l,cur=None):
 for l in LANGS:
     u=D[l]['ui']; c=D[l]['cases']
     # home
-    org={"@context":"https://schema.org","@type":"ProfessionalService","name":"Wpcare","url":f"{SITE}/{l}/","inLanguage":l,"description":u['hero_p'],"offers":[{"@type":"Offer","name":u['offer_clean'],"price":"299","priceCurrency":"EUR"},{"@type":"Offer","name":u['offer_care'],"price":"49","priceCurrency":"EUR"}]}
+    org={"@context":"https://schema.org","@type":"Organization","@id":f"{SITE}/#organization","name":"Wpcare","url":f"{SITE}/{l}/","inLanguage":l,"description":u['hero_p'],"makesOffer":{"@type":"Offer","price":"299","priceCurrency":"EUR","url":f"{SITE}/{l}/offer/","itemOffered":{"@type":"Service","name":u['offer_clean'],"provider":{"@id":f"{SITE}/#organization"}}}}
     body=f'''<section class="hero"><div class="hero-t"><p class="tag">WP / 24H</p><h1>{e(u['hero_h1'])}</h1><p class="lead">{e(u['hero_p'])}</p><p class="price-big">299 &euro;</p><a class="btn" href="/{l}/start/">{e(u['cta'])}</a><p class="sub">{e(u['cta_sub'])}</p></div><aside class="monitor" aria-hidden="true"><b>WPCARE<span>MONITOR</span></b><svg viewBox="0 0 320 90"><path class="pulse" stroke="#E85D48" d="M0 52l18-6 10 14 14-34 12 38 16-26 12 8 14-14 10 20 8-10"/><path class="pulse" stroke="#B8E3D7" d="M134 50h28l8-14 10 40 10-30 8 4h22l8-8h54"/></svg><span class="st">STABLE</span></aside></section>
 <section class="how"><h2>{e(u['how_h2'])}</h2><ol>{''.join(f'<li>{e(x)}</li>' for x in u['how'])}</ol></section>
 <section id="cases"><h2>{e(u['symptoms_h2'])}</h2><ul class="cases">{case_list(l)}</ul></section>'''
@@ -73,7 +73,7 @@ for l in LANGS:
         k=c[s]
         faq=[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in k['faq']]
         ld=lj({"@context":"https://schema.org","@graph":[{"@type":"Article","headline":k['h1'],"inLanguage":l,"author":{"@type":"Organization","name":"Wpcare"},"mainEntityOfPage":f"{SITE}/{l}/{s}/"},{"@type":"FAQPage","mainEntity":faq},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wpcare","item":f"{SITE}/{l}/"},{"@type":"ListItem","position":2,"name":k['nav'],"item":f"{SITE}/{l}/{s}/"}]}]})
-        body=f'''<article class="case"><aside class="dossier"><p class="tag">WP-{i+1:02d}</p><p class="price-s">{e(u['offer_clean_price'])}</p><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></aside><div class="txt"><h1>{e(k['h1'])}</h1><p class="lead">{e(k['intro'])}</p>{sec(l,'signs',k,'ul')}<h2>{e(u['causes'])}</h2><ul>{li(k['causes'])}</ul><h2>{e(u['steps'])}</h2><ol>{li(k['steps'])}</ol>{sec(l,'pro',k,'p')}{sec(l,'included',k,'p')}<h2>{e(u['faq'])}</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in k['faq'])}<p class="cta-row"><a class="btn" href="/{l}/start/">{e(u['cta'])}</a> <span class="sub">{e(u['cta_sub'])}</span></p><h2>{e(u['related'])}</h2><ul class="cases">{case_list(l,s)}</ul></div></article>'''
+        body=f'''<article class="case"><aside class="dossier"><p class="tag">WP-{i+1:02d}</p><p class="price-s">{e(u['offer_clean_price'])}</p><a class="btn" href="/{l}/start/">{e(u['cta'])}</a></aside><div class="txt"><h1>{e(k['h1'])}</h1><p class="lead">{e(k['intro'])}</p>{sec(l,'signs',k,'ul')}<h2>{e(u['causes'])}</h2><ul>{li(k['causes'])}</ul><h2>{e(u['steps'])}</h2><ol>{li(k['steps'])}</ol>{sec(l,'pro',k,'p')}{sec(l,'included',k,'p')}<h2>{e(u['faq'])}</h2>{''.join(f'<details open><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in k['faq'])}<p class="cta-row"><a class="btn" href="/{l}/start/">{e(u['cta'])}</a> <span class="sub">{e(u['cta_sub'])}</span></p><h2>{e(u['related'])}</h2><ul class="cases">{case_list(l,s)}</ul></div></article>'''
         write(f'{OUT}/{l}/{s}/index.html',head(l,k['h1']+' | Wpcare',k['meta'],f'/{s}/')+chrome(l,f'/{s}/',body,ld)); urls.append(f'/{l}/{s}/')
 # root x-default
 write(f'{OUT}/index.html','<!doctype html><meta charset="utf-8"><title>Wpcare</title><meta http-equiv="refresh" content="0;url=/en/"><link rel="canonical" href="'+SITE+'/en/">'+''.join(f'<a href="/{x}/">{x}</a> ' for x in LANGS))
@@ -83,7 +83,7 @@ for u_ in urls:
     p=u_[3:]
     sm+=f'<url><loc>{SITE}{u_}</loc>{alt(p)}</url>'
 write(f'{OUT}/sitemap.xml',sm+'</urlset>')
-write(f'{OUT}/robots.txt',f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-write(f'{OUT}/llms.txt',f'# Wpcare\nWordPress malware cleanup, 299 EUR excl. VAT, maintenance 49 EUR/month. Languages: {", ".join(LANGS)}.\n'+''.join(f'{SITE}{x}\n' for x in urls))
+write(f'{OUT}/robots.txt',f'User-agent: *\nAllow: /\n\n'+''.join(f'User-agent: {bot}\nAllow: /\n\n' for bot in ['GPTBot','PerplexityBot','ClaudeBot','Google-Extended'])+f'Sitemap: {SITE}/sitemap.xml\n')
+write(f'{OUT}/llms.txt',f'# Wpcare\nWordPress malware cleanup, 299 EUR excl. VAT. Optional maintenance with cleanup: 49 EUR/month. Languages: {", ".join(LANGS)}.\n'+''.join(f'{SITE}{x}\n' for x in urls))
 write(f'{OUT}/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#102C34"/><path d="M16 6v20M6 16h20" stroke="#F2E9D8" stroke-width="4"/><circle cx="16" cy="16" r="4" fill="#E4572E"/></svg>')
 print(len(urls),'pages')
