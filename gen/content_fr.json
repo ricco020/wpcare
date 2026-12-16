@@ -564,6 +564,55 @@
    ],
    "pro": "Faire appel à un professionnel se justifie quand l'infection est revenue après un premier nettoyage, car l'étape manquante est généralement la recherche de la backdoor et du point d'entrée, et c'est là qu'un second regard aide le plus. Cela se justifie aussi quand l'hébergeur a suspendu le site deux fois ou quand des données clients peuvent être en jeu.",
    "included": "Nous comparons vos fichiers avec des originaux sains, cherchons spécifiquement la backdoor et les comptes administrateurs inconnus, vérifions les tâches planifiées et les options de base de données qui réinstallent du code, supprimons les fichiers injectés, et réinitialisons clés et mots de passe. Nous vérifions ensuite l'adresse auprès de Google Safe Browsing et vous remettons un rapport écrit. Là où nous ne pouvons pas être certains qu'un fichier est sain, le rapport le dit clairement. Nous ne prétendons pas qu'un site ne pourra jamais être infecté à nouveau."
+  },
+  "admin-redirect": {
+   "nav": "Redirections de l'admin",
+   "h1": "L'admin ou la connexion WordPress renvoie vers une autre page ou un autre site : piratage ou mauvaise configuration ?",
+   "meta": "wp-admin ou wp-login vous renvoie vers la page d'accueil, un ancien domaine ou un site inconnu. Comment distinguer une boucle de redirection d'un piratage, et quoi vérifier en premier.",
+   "intro": "Quand /wp-admin ou /wp-login.php vous envoie soudainement vers la page d'accueil, un ancien domaine ou un site que vous ne connaissez pas, deux situations très différentes peuvent se produire. La première est un simple problème de configuration, par exemple une adresse erronée dans les réglages ou une règle de redirection oubliée après une migration. La seconde est une intrusion qui détourne la connexion pour vous empêcher d'accéder au tableau de bord et de nettoyer le site. Les vérifications ci-dessous permettent de trancher en une quinzaine de minutes.",
+   "signs": [
+    "Vous êtes redirigé vers une adresse que vous n'avez pas choisie, et pas seulement vers la page d'accueil. Un domaine étranger est un indice fort de manipulation.",
+    "La redirection ne se produit que pour certains visiteurs, par exemple ceux qui viennent de Google ou d'un téléphone, et non quand vous tapez l'adresse directement.",
+    "Le navigateur affiche ERR_TOO_MANY_REDIRECTS uniquement sur l'espace d'administration, après une migration récente, un changement de SSL ou une mise à jour d'extension. Cela oriente vers un problème de configuration.",
+    "D'autres symptômes l'accompagnent : administrateurs inconnus, fichiers étranges, avertissement de Google ou notification de l'hébergeur."
+   ],
+   "causes": [
+    "Configuration : l'adresse WordPress et l'adresse du site dans Réglages, Général, ou les constantes WP_HOME et WP_SITEURL dans wp-config.php, ne correspondent pas à l'adresse réelle (http contre https, www contre non-www, ou l'ancien domaine après un déménagement).",
+    "Configuration : une règle de redirection dans .htaccess, dans la configuration du serveur ou dans une extension de redirection ou de SSL envoie le chemin d'administration ailleurs ou crée une boucle.",
+    "Cache ou CDN : une redirection en cache obsolète ou un mode SSL du CDN (flexible contre full) crée une boucle sur /wp-admin.",
+    "Piratage : du code ajouté en haut de wp-config.php, index.php, du fichier functions.php du thème ou d'un must-use plugin redirige les visiteurs, et cache souvent la redirection au propriétaire connecté.",
+    "Piratage : des lignes malveillantes ajoutées au .htaccess qui redirigent selon le référent ou l'agent utilisateur, si bien que le propriétaire ne voit rien d'anormal lors d'une visite directe.",
+    "Piratage : la valeur siteurl ou home dans la table wp_options a été modifiée dans la base de données, ce qui envoie aussi la connexion vers l'adresse de l'attaquant."
+   ],
+   "steps": [
+    "Testez depuis une situation propre : une fenêtre privée, puis un téléphone en 4G/5G, en ouvrant la page d'accueil depuis un résultat de recherche Google. Une redirection qui n'apparaît que depuis les résultats de recherche est presque toujours un piratage.",
+    "Ouvrez .htaccess via le gestionnaire de fichiers de votre hébergeur (et non via WordPress). Un fichier WordPress par défaut est court. Toute règle de réécriture qui mentionne un domaine inconnu, un référent ou un agent utilisateur doit être supprimée après en avoir fait une copie.",
+    "Ouvrez wp-config.php et examinez les premières lignes et la fin du fichier. Supprimez tout ce qui n'est pas une constante, un define ou le require habituel, en particulier les longues chaînes encodées, eval ou base64_decode.",
+    "Dans phpMyAdmin ou l'outil de base de données de votre hébergeur, vérifiez siteurl et home dans la table wp_options. S'ils contiennent un domaine étranger, rétablissez l'adresse correcte.",
+    "Désactivez les extensions en renommant le dossier wp-content/plugins, puis testez à nouveau. Si l'admin fonctionne, renommez-le et désactivez les extensions une par une. Faites de même avec le thème si nécessaire.",
+    "Si vous trouvez du code étranger, traitez-le comme une intrusion : copiez les fichiers et la base hors ligne, cherchez les administrateurs inconnus et les fichiers PHP dans uploads, changez tous les mots de passe et régénérez les clés et les salts.",
+    "Si tout est propre et que l'adresse est correcte, videz le cache de l'extension de cache et celui du CDN, et réglez le mode SSL du CDN sur full."
+   ],
+   "faq": [
+    [
+     "Pourquoi mon site s'affiche normalement pour moi mais mes visiteurs sont redirigés ?",
+     "Les pirates cachent souvent la redirection aux utilisateurs connectés et aux visites directes pour éviter d'être repérés. Testez depuis un résultat de recherche, en fenêtre privée ou sur un téléphone."
+    ],
+    [
+     "Une URL erronée dans les Réglages peut-elle me verrouiller l'accès à wp-admin ?",
+     "Oui. Une adresse WordPress ou une adresse de site erronée peut créer une boucle ou vous envoyer vers l'ancien domaine. Vous pouvez définir les bonnes valeurs avec WP_HOME et WP_SITEURL dans wp-config.php, ou dans la base de données."
+    ],
+    [
+     "La redirection a cessé après restauration du .htaccess. Le problème est-il résolu ?",
+     "Pas nécessairement. L'attaquant a peut-être laissé un second fichier qui réécrit le .htaccess. Si la règle revient, il reste une backdoor à trouver."
+    ],
+    [
+     "Dois-je contacter mon hébergeur ?",
+     "En cas de suspicion de piratage, oui : prévenez-le et demandez les journaux d'accès. Ils montrent souvent quel fichier a été modifié et quand."
+    ]
+   ],
+   "pro": "Faire appel à un professionnel se justifie quand vous ne pouvez plus vous connecter du tout, quand la redirection n'apparaît que depuis les résultats de recherche, ou quand la règle dans .htaccess revient après suppression. Dans ces cas, la cause est généralement une backdoor, et sa localisation demande une comparaison fichier par fichier avec des copies propres de WordPress, de vos extensions et de votre thème.",
+   "included": "Le nettoyage à 299 EUR HT couvre la localisation du code de redirection et du point d'entrée, le nettoyage des fichiers et de la base de données, la suppression des administrateurs inconnus, et un rapport écrit de ce qui a été trouvé et modifié. Le suivi à 49 EUR par mois est optionnel."
   }
  }
 }

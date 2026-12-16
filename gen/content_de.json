@@ -564,6 +564,55 @@
    ],
    "pro": "Ein Profi lohnt sich, wenn die Infektion nach einer Bereinigung zurückgekehrt ist, denn der fehlende Schritt ist meist die Suche nach der Backdoor und dem Einstiegspunkt, und genau dort helfen zweite Augen am meisten. Er lohnt sich auch, wenn der Hoster die Seite zweimal gesperrt hat oder Kundendaten betroffen sein könnten.",
    "included": "Wir vergleichen Ihre Dateien mit sauberen Originalen, suchen gezielt nach der Backdoor und unbekannten Administratorkonten, prüfen geplante Tasks und Datenbankoptionen, die Code neu installieren, entfernen die eingeschleusten Dateien und setzen Keys und Passwörter zurück. Anschließend prüfen wir die Adresse gegen Google Safe Browsing und geben Ihnen einen schriftlichen Bericht. Wo wir nicht sicher sein können, dass eine Datei sicher ist, sagt der Bericht das offen. Wir behaupten nicht, dass eine Seite nie wieder infiziert werden kann."
+  },
+  "admin-redirect": {
+   "nav": "Admin-Weiterleitungen",
+   "h1": "WordPress-Admin oder Login leitet auf eine andere Seite oder Website weiter: Hack oder Fehlkonfiguration?",
+   "meta": "wp-admin oder wp-login leitet Sie zur Startseite, einer alten Domain oder einer fremden Website weiter. So unterscheiden Sie eine Weiterleitungsschleife von einem Hack und was Sie zuerst prüfen sollten.",
+   "intro": "Wenn /wp-admin oder /wp-login.php Sie plötzlich zur Startseite, zu einer alten Domain oder zu einer unbekannten Website weiterleitet, können zwei sehr unterschiedliche Dinge vorliegen. Das eine ist ein harmloses Konfigurationsproblem, etwa eine falsche Adresse in den Einstellungen oder eine nach einer Migration vergessene Weiterleitungsregel. Das andere ist ein Angriff, der die Anmeldung umleitet, damit Sie das Dashboard nicht erreichen und die Seite nicht säubern können. Die folgenden Prüfungen trennen beide Fälle in etwa fünfzehn Minuten.",
+   "signs": [
+    "Sie werden zu einer Adresse weitergeleitet, die Sie nicht selbst gewählt haben, und nicht nur zur Startseite. Eine fremde Domain ist ein starkes Anzeichen für eine Manipulation.",
+    "Die Weiterleitung betrifft nur bestimmte Besucher, etwa solche, die von Google oder von einem Smartphone kommen, nicht aber, wenn Sie die Adresse direkt eingeben.",
+    "Der Browser zeigt ERR_TOO_MANY_REDIRECTS nur im Admin-Bereich an, nach einer kürzlichen Migration, einer SSL-Umstellung oder einem Plugin-Update. Das spricht für eine Fehlkonfiguration.",
+    "Weitere Symptome treten hinzu: unbekannte Administratoren, seltsame Dateien, eine Google-Warnung oder eine Nachricht Ihres Hosters."
+   ],
+   "causes": [
+    "Konfiguration: Die WordPress-Adresse und die Website-Adresse unter Einstellungen, Allgemein, oder die Konstanten WP_HOME und WP_SITEURL in wp-config.php stimmen nicht mit der echten Adresse überein (http gegenüber https, www gegenüber ohne www, oder die alte Domain nach einem Umzug).",
+    "Konfiguration: Eine Weiterleitungsregel in .htaccess, in der Serverkonfiguration oder in einem Redirect- oder SSL-Plugin schickt den Admin-Pfad woanders hin oder erzeugt eine Schleife.",
+    "Cache oder CDN: Eine veraltete gecachte Weiterleitung oder ein CDN-SSL-Modus (flexibel gegenüber vollständig) erzeugt eine Schleife auf /wp-admin.",
+    "Hack: Eingefügter Code am Anfang von wp-config.php, index.php, in der functions.php des Themes oder in einem Must-Use-Plugin leitet Besucher um und versteckt die Weiterleitung oft vor dem angemeldeten Inhaber.",
+    "Hack: Bösartige Zeilen in .htaccess, die je nach Referrer oder User-Agent weiterleiten, sodass der Inhaber bei einem direkten Besuch nichts Ungewöhnliches sieht.",
+    "Hack: Der Wert siteurl oder home in der Tabelle wp_options wurde in der Datenbank geändert, wodurch auch die Anmeldung zur Adresse des Angreifers führt."
+   ],
+   "steps": [
+    "Testen Sie von einem sauberen Zustand aus: ein privates Fenster, dann ein Smartphone über mobile Daten, jeweils die Startseite aus einem Google-Suchergebnis öffnen. Tritt die Weiterleitung nur aus Suchergebnissen auf, handelt es sich fast immer um einen Hack.",
+    "Öffnen Sie .htaccess über den Dateimanager Ihres Hostings (nicht über WordPress). Eine Standard-WordPress-Datei ist kurz. Jede Rewrite-Regel, die eine unbekannte Domain, einen Referrer oder einen User-Agent erwähnt, sollten Sie nach dem Sichern einer Kopie entfernen.",
+    "Öffnen Sie wp-config.php und prüfen Sie die ersten Zeilen und das Dateiende. Entfernen Sie alles, was keine Konstante, kein define oder das übliche require ist, insbesondere lange kodierte Zeichenketten, eval oder base64_decode.",
+    "Prüfen Sie in phpMyAdmin oder im Datenbanktool Ihres Hostings die Werte siteurl und home in der Tabelle wp_options. Enthalten sie eine fremde Domain, stellen Sie die richtige Adresse wieder her.",
+    "Deaktivieren Sie Plugins, indem Sie den Ordner wp-content/plugins umbenennen, und testen Sie erneut. Funktioniert das Admin-Bereich, benennen Sie ihn zurück und deaktivieren Sie die Plugins einzeln nacheinander. Verfahren Sie bei Bedarf genauso mit dem Theme.",
+    "Wenn Sie fremden Code finden, behandeln Sie das als Angriff: Sichern Sie Dateien und Datenbank offline, suchen Sie nach unbekannten Administratoren und PHP-Dateien in uploads, ändern Sie alle Passwörter und erzeugen Sie die Schlüssel und Salts neu.",
+    "Wenn alles sauber ist und die Adresse stimmt, leeren Sie den Cache des Cache-Plugins und des CDN und stellen Sie den CDN-SSL-Modus auf vollständig ein."
+   ],
+   "faq": [
+    [
+     "Warum sehe ich meine Website normal, aber meine Besucher werden weitergeleitet?",
+     "Angreifer verstecken die Weiterleitung oft vor angemeldeten Benutzern und vor direkten Besuchen, um unentdeckt zu bleiben. Testen Sie über ein Suchergebnis in einem privaten Fenster oder auf einem Smartphone."
+    ],
+    [
+     "Kann eine falsche URL in den Einstellungen mich aus wp-admin aussperren?",
+     "Ja. Eine falsche WordPress-Adresse oder Website-Adresse kann eine Schleife erzeugen oder Sie zur alten Domain schicken. Die richtigen Werte setzen Sie mit WP_HOME und WP_SITEURL in wp-config.php oder direkt in der Datenbank."
+    ],
+    [
+     "Die Weiterleitung hat aufgehört, nachdem ich .htaccess wiederhergestellt habe. Ist das Problem gelöst?",
+     "Nicht unbedingt. Der Angreifer könnte eine zweite Datei hinterlassen haben, die .htaccess erneut umschreibt. Kommt die Regel zurück, gibt es noch eine Hintertür zu finden."
+    ],
+    [
+     "Soll ich meinen Hoster kontaktieren?",
+     "Wenn Sie einen Hack vermuten, ja: Informieren Sie ihn und fragen Sie nach den Zugriffsprotokollen. Diese zeigen oft, welche Datei wann verändert wurde."
+    ]
+   ],
+   "pro": "Ein Profi lohnt sich, wenn Sie sich gar nicht mehr anmelden können, wenn die Weiterleitung nur aus Suchergebnissen erscheint oder wenn die Regel in .htaccess nach dem Entfernen zurückkehrt. In diesen Fällen steckt meist eine Hintertür dahinter, und ihre Suche erfordert einen Datei-für-Datei-Abgleich mit sauberen Kopien von WordPress, Ihren Plugins und Ihrem Theme.",
+   "included": "Die Bereinigung für 299 EUR HT umfasst das Auffinden des Weiterleitungscodes und des Einstiegspunkts, die Säuberung von Dateien und Datenbank, das Entfernen unbekannter Administratoren sowie eine schriftliche Liste der Funde und Änderungen. Die Betreuung für 49 EUR pro Monat ist optional."
   }
  }
 }

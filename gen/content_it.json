@@ -564,6 +564,55 @@
    ],
    "pro": "Un professionista vale la pena quando l'infezione è tornata dopo una pulizia, perché il passaggio mancato è di solito la ricerca della backdoor e del punto di ingresso, ed è lì che un secondo paio di occhi aiuta di più. Vale la pena anche quando l'host ha sospeso il sito due volte o quando potrebbero essere coinvolti dati dei clienti.",
    "included": "Confrontiamo i tuoi file con copie pulite originali, cerchiamo in modo specifico la backdoor e gli account amministratore sconosciuti, controlliamo le attività pianificate e le opzioni del database che reinstallano codice, rimuoviamo i file iniettati e azzeriamo chiavi e password. Verifichiamo poi l'indirizzo su Google Safe Browsing e ti consegniamo un report scritto. Dove non possiamo essere certi che un file sia sicuro, il report lo dice chiaramente. Non sosteniamo che un sito non possa mai più essere infettato."
+  },
+  "admin-redirect": {
+   "nav": "Redirect dell'admin",
+   "h1": "L'admin o il login di WordPress reindirizza a un'altra pagina o sito: hack o errore di configurazione?",
+   "meta": "wp-admin o wp-login ti rimanda alla homepage, a un vecchio dominio o a un sito sconosciuto. Come distinguere un loop di redirect da un hack e cosa verificare per primo.",
+   "intro": "Quando /wp-admin o /wp-login.php ti rimanda all'improvviso alla homepage, a un vecchio dominio o a un sito che non conosci, possono esserci due situazioni molto diverse. La prima è un banale problema di configurazione, come un indirizzo errato nelle impostazioni o una regola di redirect dimenticata dopo una migrazione. La seconda è un'intrusione che reindirizza il login per impedirti di raggiungere la dashboard e ripulire il sito. Le verifiche qui sotto distinguono i due casi in una quindicina di minuti.",
+   "signs": [
+    "Sei reindirizzato a un indirizzo che non hai scelto tu, non solo alla homepage. Un dominio estraneo è un forte segnale di manomissione.",
+    "Il redirect avviene solo per alcuni visitatori, ad esempio chi arriva da Google o da un telefono, e non quando digiti l'indirizzo direttamente.",
+    "Il browser mostra ERR_TOO_MANY_REDIRECTS solo nell'area admin, dopo una migrazione recente, un cambio SSL o un aggiornamento di plugin. Questo indica un problema di configurazione.",
+    "Compiono altri sintomi: amministratori sconosciuti, file strani, un avviso di Google o una notifica dall'hosting."
+   ],
+   "causes": [
+    "Configurazione: l'indirizzo WordPress e l'indirizzo del sito in Impostazioni, Generali, oppure le costanti WP_HOME e WP_SITEURL in wp-config.php, non corrispondono all'indirizzo reale (http versus https, www versus non-www, oppure il vecchio dominio dopo un trasferimento).",
+    "Configurazione: una regola di redirect in .htaccess, nella configurazione del server o in un plugin di reindirizzamento o SSL manda da qualche altra parte il percorso dell'admin o crea un loop.",
+    "Cache o CDN: un redirect rimasto in cache oppure una modalità SSL del CDN (flessibile versus completa) crea un loop su /wp-admin.",
+    "Hack: codice aggiunto in cima a wp-config.php, index.php, al file functions.php del tema o a un must-use plugin reindirizza i visitatori e spesso nasconde il redirect al proprietario connesso.",
+    "Hack: righe malevole aggiunte a .htaccess che reindirizzano in base al referrer o allo user agent, così il proprietario non vede nulla di strano in una visita diretta.",
+    "Hack: il valore di siteurl o home nella tabella wp_options è stato modificato nel database, il che manda anche il login all'indirizzo dell'attaccante."
+   ],
+   "steps": [
+    "Prova da una situazione pulita: una finestra in privato, poi un telefono su dati mobili, aprendo la homepage da un risultato di ricerca Google. Un redirect che compare solo dai risultati di ricerca è quasi sempre un hack.",
+    "Apri .htaccess tramite il file manager del tuo hosting (non tramite WordPress). Il file predefinito di WordPress è breve. Qualsiasi regola di rewrite che menzioni un dominio che non conosci, un referrer o uno user agent va rimossa dopo aver salvato una copia.",
+    "Apri wp-config.php e controlla le prime righe e la fine del file. Rimuovi tutto ciò che non è una costante, un define o il solito require, in particolare lunghe stringhe codificate, eval o base64_decode.",
+    "In phpMyAdmin o nello strumento database del tuo hosting, controlla siteurl e home nella tabella wp_options. Se contengono un dominio estraneo, ripristina l'indirizzo corretto.",
+    "Disattiva i plugin rinominando la cartella wp-content/plugins, poi prova di nuovo. Se l'admin funziona, rinominala e disattiva i plugin uno alla volta. Fai lo stesso con il tema se necessario.",
+    "Se trovi codice estraneo, trattalo come un'intrusione: copia file e database offline, cerca amministratori sconosciuti e file PHP in uploads, cambia tutte le password e rigenera chiavi e salt.",
+    "Se tutto è pulito e l'indirizzo è corretto, svuota la cache del plugin e quella del CDN e imposta la modalità SSL del CDN su completa."
+   ],
+   "faq": [
+    [
+     "Perché vedo il mio sito normalmente ma i miei visitatori vengono reindirizzati?",
+     "Gli hacker spesso nascondono il redirect agli utenti connessi e alle visite dirette per non farsi notare. Prova da un risultato di ricerca in una finestra in privato o da un telefono."
+    ],
+    [
+     "Un URL errato in Impostazioni può bloccarmi fuori da wp-admin?",
+     "Sì. Un indirizzo WordPress o del sito errato può causare un loop o mandarti al vecchio dominio. Puoi impostare i valori giusti con WP_HOME e WP_SITEURL in wp-config.php, oppure nel database."
+    ],
+    [
+     "Il redirect è scomparso dopo aver ripristinato .htaccess. Il problema è risolto?",
+     "Non necessariamente. L'attaccante potrebbe aver lasciato un secondo file che riscrive .htaccess. Se la regola ricompare, c'è una backdoor da trovare."
+    ],
+    [
+     "Devo contattare il mio hosting?",
+     "Se sospetti un hack, sì, informali e chiedi i log di accesso. Spesso mostrano quale file è stato modificato e quando."
+    ]
+   ],
+   "pro": "Un professionista conviene quando non riesci più a collegarti, quando il redirect compare solo dai risultati di ricerca o quando la regola in .htaccess ricompare dopo averla rimossa. In quei casi la causa è di solito una backdoor, e trovarla richiede un confronto file per file con copie pulite di WordPress, dei tuoi plugin e del tuo tema.",
+   "included": "La pulizia a 299 EUR HT comprende l'individuazione del codice di redirect e del punto di ingresso, la pulizia di file e database, la rimozione degli amministratori sconosciuti e un rapporto scritto di ciò che è stato trovato e modificato. Il follow-up di 49 EUR al mese è facoltativo."
   }
  }
 }

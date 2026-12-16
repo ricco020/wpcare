@@ -564,6 +564,55 @@
    ],
    "pro": "A professional is worth it when the infection returned after one cleanup, because the missing step is usually the search for the backdoor and the entry point, and that is where a second pair of eyes helps most. It is also worth it when the host has suspended the site twice or when customer data may be involved.",
    "included": "We compare your files against clean originals, look specifically for the backdoor and for unknown administrator accounts, check scheduled tasks and database options that reinstall code, remove the injected files, and reset keys and passwords. We then check the address against Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so plainly. We do not claim that a site can never be infected again."
+  },
+  "admin-redirect": {
+   "nav": "Admin redirects",
+   "h1": "WordPress admin or login redirects to another page or site: hack or misconfiguration?",
+   "meta": "wp-admin or wp-login sends you to the homepage, an old domain or a strange site. How to tell a redirect loop from a hack, and what to check first.",
+   "intro": "When /wp-admin or /wp-login.php suddenly sends you to the homepage, to an old domain or to a site you do not know, two very different things can be happening. One is a harmless configuration problem, such as a wrong address in the settings or a redirect rule left after a migration. The other is an intrusion that redirects the login so you cannot reach the dashboard and clean it. The checks below separate the two in about fifteen minutes.",
+   "signs": [
+    "You are redirected to an address you did not choose, not just to the homepage. A foreign domain is a strong sign of tampering.",
+    "The redirect happens only for some visitors, for example those coming from Google or from a phone, and not when you type the address directly.",
+    "The browser shows ERR_TOO_MANY_REDIRECTS only on the admin area, after a recent migration, an SSL change or a plugin update. This points to configuration.",
+    "Other symptoms come with it: unknown administrators, strange files, a Google warning, or a host notice."
+   ],
+   "causes": [
+    "Configuration: WordPress Address and Site Address in Settings, General, or the WP_HOME and WP_SITEURL constants in wp-config.php, do not match the real address (http versus https, www versus non-www, or the old domain after a move).",
+    "Configuration: a redirect rule in .htaccess, in the server configuration or in a redirection or SSL plugin sends the admin path somewhere else or loops.",
+    "Cache or CDN: a stale cached redirect or a CDN SSL mode (flexible versus full) creates a loop on /wp-admin.",
+    "Hack: code added at the top of wp-config.php, index.php, the theme functions.php or a must-use plugin redirects visitors, and often hides the redirect from the logged-in owner.",
+    "Hack: malicious lines added to .htaccess that redirect by referrer or by user agent, so the owner sees nothing wrong from a direct visit.",
+    "Hack: the siteurl or home value in the wp_options table was changed in the database, which also sends the login to the attacker's address."
+   ],
+   "steps": [
+    "Test from a clean situation: a private window, then a phone on mobile data, opening the homepage from a Google search result. A redirect that appears only from search results is almost always a hack.",
+    "Open .htaccess through your hosting file manager (not through WordPress). A default WordPress file is short. Any rewrite rule that mentions a domain you do not know, a referrer or a user agent should be removed after you save a copy.",
+    "Open wp-config.php and look at the first lines and the end of the file. Remove anything that is not a constant, a define or the usual require, in particular long encoded strings, eval or base64_decode.",
+    "In phpMyAdmin or your hosting database tool, check siteurl and home in the wp_options table. If they hold a foreign domain, restore the correct address.",
+    "Disable plugins by renaming the wp-content/plugins folder, then test again. If the admin works, rename it back and disable one plugin at a time. Do the same with the theme if needed.",
+    "If you find foreign code, treat it as an intrusion: copy files and database offline, look for unknown administrators and PHP files in uploads, change every password, and regenerate the keys and salts.",
+    "If everything is clean and the address is correct, clear the cache plugin and the CDN cache, and set the CDN SSL mode to full."
+   ],
+   "faq": [
+    [
+     "Why can I see my site normally but my visitors are redirected?",
+     "Hackers often hide the redirect from logged-in users and from direct visits to avoid being noticed. Test from a search result in a private window or on a phone."
+    ],
+    [
+     "Can a wrong URL in Settings lock me out of wp-admin?",
+     "Yes. A wrong WordPress Address or Site Address can cause a loop or send you to the old domain. You can set the right values with WP_HOME and WP_SITEURL in wp-config.php, or in the database."
+    ],
+    [
+     "The redirect stopped after I restored .htaccess. Is the problem solved?",
+     "Not necessarily. The attacker may have left a second file that rewrites .htaccess again. If the rule comes back, there is a backdoor to find."
+    ],
+    [
+     "Should I contact my host?",
+     "If you suspect a hack, yes, tell them and ask for the access logs. They can often show which file was changed and when."
+    ]
+   ],
+   "pro": "A professional is worth it when you cannot log in at all, when the redirect only shows from search results, or when the rule in .htaccess comes back after you remove it. In those cases the cause is usually a backdoor, and finding it takes a file by file comparison with clean copies of WordPress, your plugins and your theme.",
+   "included": "The 299 EUR HT cleanup covers locating the redirect code and the entry point, cleaning files and database, removing unknown administrators, and a written list of what was found and changed. The 49 EUR per month follow-up is optional."
   }
  }
 }

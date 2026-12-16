@@ -564,6 +564,55 @@
    ],
    "pro": "Een professional is het waard wanneer de infectie na één schoonmaak terugkeerde, omdat de ontbrekende stap meestal het zoeken naar de backdoor en de toegangsweg is, en dat is waar een tweede paar ogen het meest helpt. Het is ook het waard wanneer je host de site twee keer heeft geschorst of wanneer klantgegevens in het geding kunnen zijn.",
    "included": "We vergelijken je bestanden met schone originelen, zoeken specifiek naar de backdoor en naar onbekende beheerdersaccounts, controleren geplande taken en database-opties die code opnieuw installeren, verwijderen de geïnjecteerde bestanden en herstellen keys en wachtwoorden. Daarna controleren we het adres tegen Google Safe Browsing en krijg je een schriftelijk rapport. Waar we niet zeker kunnen zijn dat een bestand veilig is, staat dat er eerlijk in. We beweren niet dat een site nooit meer geïnfecteerd kan raken."
+  },
+  "admin-redirect": {
+   "nav": "Admin-omleidingen",
+   "h1": "WordPress admin of login stuurt door naar een andere pagina of site: hack of verkeerde configuratie?",
+   "meta": "wp-admin of wp-login stuurt u door naar de homepage, een oud domein of een vreemde site. Hoe u een omleidingslus onderscheidt van een hack, en wat u eerst controleert.",
+   "intro": "Als /wp-admin of /wp-login.php u plotseling naar de homepage, een oud domein of een onbekende site stuurt, kunnen er twee zeer verschillende dingen aan de hand zijn. Het ene is een onschuldig configuratieprobleem, zoals een verkeerd adres in de instellingen of een omleidingsregel die na een migratie is achtergebleven. Het andere is een inbraak die de login omleidt, zodat u het dashboard niet meer kunt bereiken en kunt schoonmaken. Met onderstaande controles scheidt u de twee in ongeveer een kwartier.",
+   "signs": [
+    "U wordt omgeleid naar een adres dat u niet hebt gekozen, dus niet alleen naar de homepage. Een vreemd domein is een sterk teken van geknoei.",
+    "De omleiding gebeurt alleen bij sommige bezoekers, bijvoorbeeld die via Google of via een telefoon komen, en niet wanneer u het adres rechtstreeks intypt.",
+    "De browser toont ERR_TOO_MANY_REDIRECTS alleen in het admin-gedeelte, na een recente migratie, een SSL-wijziging of een plugin-update. Dit wijst op een configuratieprobleem.",
+    "Er komen andere symptomen bij: onbekende beheerders, vreemde bestanden, een Google-waarschuwing of een melding van uw hostingprovider."
+   ],
+   "causes": [
+    "Configuratie: WordPress-adres en site-adres onder Instellingen, Algemeen, of de constanten WP_HOME en WP_SITEURL in wp-config.php, komen niet overeen met het echte adres (http versus https, www versus zonder www, of het oude domein na een verhuizing).",
+    "Configuratie: een omleidingsregel in .htaccess, in de serverconfiguratie of in een redirect- of SSL-plugin stuurt het admin-pad ergens anders heen of veroorzaakt een lus.",
+    "Cache of CDN: een verlopen omleiding in de cache of een CDN SSL-modus (flexibel versus volledig) zorgt voor een lus op /wp-admin.",
+    "Hack: code bovenaan wp-config.php, index.php, het functions.php-bestand van uw thema of een must-use plugin leidt bezoekers om, en verbergt de omleiding vaak voor de ingelogde eigenaar.",
+    "Hack: kwaadaardige regels die aan .htaccess zijn toegevoegd en die omleiden op basis van referrer of user agent, zodat de eigenaar bij een rechtstreeks bezoek niets vreemds ziet.",
+    "Hack: de waarde van siteurl of home in de tabel wp_options is in de database gewijzigd, waardoor ook de login naar het adres van de aanvaller wordt gestuurd."
+   ],
+   "steps": [
+    "Test vanaf een schone situatie: een privévenster, daarna een telefoon op mobiele data, waarbij u de homepage opent via een Google-zoekresultaat. Een omleiding die alleen vanuit zoekresultaten verschijnt, is bijna altijd een hack.",
+    "Open .htaccess via de bestandsbeheerder van uw hosting (niet via WordPress). Een standaard WordPress-bestand is kort. Verwijder elke rewrite-regel die een onbekend domein, een referrer of een user agent noemt, nadat u een kopie hebt opgeslagen.",
+    "Open wp-config.php en bekijk de eerste regels en het einde van het bestand. Verwijder alles wat geen constante, define of de gebruikelijke require is, met name lange gecodeerde tekenreeksen, eval of base64_decode.",
+    "Controleer in phpMyAdmin of het databasetool van uw hosting de waarden siteurl en home in de tabel wp_options. Als daar een vreemd domein staat, herstel dan het juiste adres.",
+    "Schakel plugins uit door de map wp-content/plugins te hernoemen en test opnieuw. Werkt het admin-gedeelte, hernoem de map dan terug en schakel plugins één voor één uit. Doe zo nodig hetzelfde met het thema.",
+    "Als u vreemde code vindt, behandel dit dan als een inbraak: kopieer bestanden en database offline, zoek naar onbekende beheerders en PHP-bestanden in uploads, wijzig alle wachtwoorden en genereer de keys en salts opnieuw.",
+    "Is alles schoon en het adres correct, wis dan de cache van de cache-plugin en de CDN-cache, en stel de CDN SSL-modus in op volledig."
+   ],
+   "faq": [
+    [
+     "Waarom zie ik mijn site normaal, maar worden mijn bezoekers omgeleid?",
+     "Hackers verbergen de omleiding vaak voor ingelogde gebruikers en rechtstreekse bezoeken om niet op te vallen. Test vanuit een zoekresultaat in een privévenster of op een telefoon."
+    ],
+    [
+     "Kan een verkeerde URL in de instellingen me buiten wp-admin sluiten?",
+     "Ja. Een verkeerd WordPress-adres of site-adres kan een lus veroorzaken of u naar het oude domein sturen. U stelt de juiste waarden in met WP_HOME en WP_SITEURL in wp-config.php, of in de database."
+    ],
+    [
+     "De omleiding is gestopt nadat ik .htaccess heb hersteld. Is het probleem opgelost?",
+     "Niet noodzakelijk. De aanvaller kan een tweede bestand hebben achtergelaten dat .htaccess opnieuw herschrijft. Komt de regel terug, dan is er een backdoor te vinden."
+    ],
+    [
+     "Moet ik mijn hostingprovider contacteren?",
+     "Bij een vermoeden van een hack, ja. Vertel het hun en vraag de toegangslogbestanden op. Zij kunnen vaak laten zien welk bestand wanneer is gewijzigd."
+    ]
+   ],
+   "pro": "Een professional is het waard wanneer u helemaal niet kunt inloggen, wanneer de omleiding alleen vanuit zoekresultaten verschijnt, of wanneer de regel in .htaccess terugkomt nadat u die hebt verwijderd. In die gevallen is de oorzaak meestal een backdoor, en het vinden ervan vergt een bestand voor bestand vergelijking met schone exemplaren van WordPress, uw plugins en uw thema.",
+   "included": "De opschoning van 299 EUR HT omvat het opsporen van de omleidingscode en het toegangspunt, het schoonmaken van bestanden en database, het verwijderen van onbekende beheerders, en een schriftelijke lijst van wat is gevonden en gewijzigd. De opvolging van 49 EUR per maand is optioneel."
   }
  }
 }
