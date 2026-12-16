@@ -411,31 +411,54 @@
   },
   "host-suspended": {
    "nav": "Site suspenso pelo alojamento",
-   "h1": "O alojamento suspendeu o meu site WordPress por malware",
-   "meta": "O seu alojamento suspendeu a conta por causa de malware. O que perguntar e como voltar a ficar online.",
-   "intro": "O seu alojamento desativou o site ou a conta e enviou um aviso de malware. Precisa de um site limpo antes de o reativarem.",
+   "h1": "O meu fornecedor de alojamento suspendeu o meu site WordPress devido a software malicioso",
+   "meta": "O seu fornecedor de alojamento suspendeu a sua conta devido a software malicioso. Saiba o que lhe deve pedir e como voltar a colocar o site online.",
+   "intro": "O seu fornecedor de alojamento desativou o site ou a conta e enviou-lhe uma notificação sobre a presença de software malicioso. É necessário limpar o site antes de o fornecedor o reativar.",
    "causes": [
-    "Scripts maliciosos a enviar spam ou a atacar outros.",
-    "Consumo elevado de recursos causado por um site sequestrado.",
-    "Páginas de phishing enviadas para a sua conta."
+    "A ferramenta de análise do fornecedor de alojamento detetou software malicioso nos seus ficheiros e suspendeu a conta para proteger os restantes clientes do servidor.",
+    "A conta consumiu muito mais recursos de CPU ou memória do que o plano permite, frequentemente devido a um script que enviava correio eletrónico não solicitado ou minerava criptomoedas.",
+    "O seu servidor enviou uma grande quantidade de mensagens de correio eletrónico não solicitadas, o que originou uma denúncia de utilização abusiva.",
+    "Um problema de pagamento ou renovação, que não está relacionado com a segurança, mas apresenta os mesmos sintomas para quem visita o site."
    ],
    "steps": [
-    "Peça ao alojamento a lista de ficheiros infetados mencionada no aviso.",
-    "Obtenha acesso aos ficheiros, normalmente através do painel de controlo.",
-    "Limpe esses ficheiros e tudo o que a análise não listou.",
-    "Responda ao alojamento indicando o que foi removido e peça a reativação.",
-    "Adicione monitorização para que o alojamento não volte a suspendê-lo."
+    "Leia integralmente a mensagem de correio eletrónico do fornecedor de alojamento. Esta indica se o motivo está relacionado com segurança, consumo de recursos, utilização abusiva ou faturação. Cada situação exige medidas diferentes.",
+    "Se for um problema de faturação, liquide a fatura e solicite a reativação. Não é necessário fazer mais nada.",
+    "Se se tratar de software malicioso, solicite a lista dos ficheiros sinalizados e, se estiver disponível, o relatório de análise. É a forma mais rápida de localizar a infeção.",
+    "Pergunte se o fornecedor de alojamento pode conceder acesso temporário aos ficheiros, através de um modo de quarentena ou exclusivamente por SFTP, para que possa limpar o site sem o tornar acessível ao público.",
+    "Limpe os ficheiros sinalizados e procure outras cópias do código malicioso noutras pastas, uma vez que as ferramentas de análise frequentemente detetam apenas parte da infeção.",
+    "Altere as palavras-passe e as chaves de segurança, remova as extensões que não utiliza e atualize as restantes.",
+    "Responda ao fornecedor de alojamento com um breve resumo do que encontrou e removeu e solicite uma nova análise. Guarde o registo escrito das comunicações."
    ],
    "faq": [
     [
-     "Podem falar com o meu alojamento?",
-     "Damos-lhe um relatório escrito que pode enviar. Continua a ser o titular da conta."
+     "Como posso saber por que motivo o meu fornecedor de alojamento suspendeu a conta?",
+     "Leia atentamente a mensagem de correio eletrónico e consulte o pedido de assistência. Se o motivo não for claro, solicite a identificação exata dos ficheiros afetados ou do tipo de utilização abusiva."
     ],
     [
-     "Precisam da minha palavra-passe do alojamento?",
-     "Preferimos um utilizador FTP ou SSH temporário que possa eliminar depois."
+     "Vou perder os dados do meu site?",
+     "Os fornecedores de alojamento normalmente conservam os ficheiros durante um período limitado. Informe-se sobre o prazo de conservação e solicite uma cópia de segurança antes de tomar qualquer medida."
+    ],
+    [
+     "Posso mudar para outro fornecedor de alojamento?",
+     "Pode, mas transferir ficheiros infetados apenas transfere o problema. Limpe primeiro o site e só depois efetue a migração."
+    ],
+    [
+     "Porque é que, por vezes, a suspensão afeta apenas o correio eletrónico?",
+     "Se o seu site tiver sido utilizado para enviar correio eletrónico não solicitado, os fornecedores de alojamento frequentemente bloqueiam primeiro o envio de mensagens. Este é um sinal de que a segurança do site foi comprometida."
+    ],
+    [
+     "O que deve incluir o relatório destinado ao meu fornecedor de alojamento?",
+     "Os ficheiros removidos, a causa identificada, as alterações efetuadas às palavras-passe e ao software, bem como a data da intervenção. Incluímos estas informações no nosso relatório."
     ]
-   ]
+   ],
+   "signs": [
+    "Ao aceder ao seu domínio, é apresentada uma página do fornecedor de alojamento a indicar que a conta está suspensa ou surge um erro 403 ou 503.",
+    "Recebeu uma mensagem de correio eletrónico do fornecedor de alojamento sobre software malicioso, utilização abusiva, limites de recursos ou violação dos termos de serviço.",
+    "O seu site continua acessível, mas o fornecedor de alojamento desativou determinadas funcionalidades, como o envio de correio eletrónico ou a execução de tarefas agendadas.",
+    "Continua a conseguir iniciar sessão no painel de controlo, mas o gestor de ficheiros ou a base de dados recusa as ligações."
+   ],
+   "pro": "Os fornecedores de alojamento raramente esperam. Procure ajuda profissional quando o fornecedor lhe impuser um prazo, quando a equipa de assistência solicitar provas da limpeza ou quando a sua conta já tiver sido suspensa anteriormente pelo mesmo motivo. Geralmente, a equipa responsável pela gestão de utilizações abusivas pretende receber um relatório que identifique os ficheiros afetados e o ponto de entrada da infeção.",
+   "included": "Partimos da lista de ficheiros sinalizados pelo fornecedor de alojamento, limpamos esses ficheiros e os que não foram detetados durante a análise, eliminamos a via de entrada da infeção e elaboramos um relatório escrito que pode encaminhar para a equipa responsável pela gestão de utilizações abusivas do fornecedor. Cabe ao fornecedor de alojamento decidir se a conta será reativada. Não garantimos essa decisão nem negociamos com o fornecedor de alojamento em seu nome."
   }
  }
 }
