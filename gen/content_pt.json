@@ -459,6 +459,58 @@
    ],
    "pro": "Os fornecedores de alojamento raramente esperam. Procure ajuda profissional quando o fornecedor lhe impuser um prazo, quando a equipa de assistência solicitar provas da limpeza ou quando a sua conta já tiver sido suspensa anteriormente pelo mesmo motivo. Geralmente, a equipa responsável pela gestão de utilizações abusivas pretende receber um relatório que identifique os ficheiros afetados e o ponto de entrada da infeção.",
    "included": "Partimos da lista de ficheiros sinalizados pelo fornecedor de alojamento, limpamos esses ficheiros e os que não foram detetados durante a análise, eliminamos a via de entrada da infeção e elaboramos um relatório escrito que pode encaminhar para a equipa responsável pela gestão de utilizações abusivas do fornecedor. Cabe ao fornecedor de alojamento decidir se a conta será reativada. Não garantimos essa decisão nem negociamos com o fornecedor de alojamento em seu nome."
+  },
+  "redirect-hack": {
+   "nav": "Redirecionamentos para outro site",
+   "h1": "O site WordPress redireciona para outro website: encontrar e remover a causa",
+   "meta": "O seu site WordPress envia os visitantes para sites desconhecidos, pop-ups ou anúncios. Como encontrar o redirecionamento injetado, removê-lo e verificar o que mais ficou para trás.",
+   "intro": "Os visitantes que abrem o seu endereço acabam num website diferente, numa página falsa de prémios, numa rede de anúncios ou numa cadeia de pop-ups. Por vezes, isso acontece apenas em telemóveis, apenas na primeira visita ou apenas a partir do Google. Quase sempre se trata de código injetado, não de uma definição que tenha alterado.",
+   "causes": [
+    "Foi adicionado um snippet de JavaScript ao seu tema, a um ficheiro de um plugin ou a uma opção da base de dados, e ele envia o browser para outro endereço depois de a página carregar.",
+    "O ficheiro .htaccess ou um include de PHP contém uma regra de rewrite ou de redirecionamento por cabeçalho que não escreveu.",
+    "Um plugin ou tema desatualizado, abandonado ou nulled permitiu que um atacante escrevesse ficheiros nas suas pastas.",
+    "Uma palavra-passe de administrador, de alojamento ou de FTP roubada ou reutilizada deu acesso direto, e o atacante editou ficheiros ou as opções siteurl e home na base de dados.",
+    "Um script de terceiros que incorpora (anúncios, um contador, um widget) foi comprometido no próprio servidor e agora serve redirecionamentos aos seus visitantes."
+   ],
+   "steps": [
+    "Copie os ficheiros e a base de dados para um local offline antes de alterar seja o que for, para conservar um registo exato do que lá estava.",
+    "Teste a partir de um telemóvel em dados móveis e a partir de uma janela privada, sem cache. Muitos redirecionamentos ignoram os utilizadores autenticados e os visitantes recorrentes, e é por isso que pode não ver nada.",
+    "Abra o .htaccess na pasta raiz e em wp-content. Procure linhas RewriteRule que apontem para um endereço externo e blocos que testem o user agent ou o referrer. Remova tudo o que não tenha adicionado.",
+    "Na base de dados, abra wp_options e verifique siteurl e home. Depois pesquise em wp_options e wp_posts por tags de script, cadeias base64 e domínios desconhecidos. Anote cada ocorrência antes de a eliminar.",
+    "Compare wp-config.php, index.php, header.php e functions.php com uma cópia limpa da mesma versão do WordPress e do tema. Cadeias que invocam eval, atob ou document.write com texto longo codificado são suspeitas.",
+    "Elimine ficheiros PHP dentro de wp-content/uploads e qualquer plugin que não reconheça. Reinstale o núcleo do WordPress, os plugins e o tema a partir de transferências novas.",
+    "Redefina todas as palavras-passe de administrador, alojamento, base de dados e FTP, regenere as chaves e salts em wp-config.php e remova as contas de administrador que não consiga identificar."
+   ],
+   "faq": [
+    [
+     "Porque é que eu não vejo o redirecionamento?",
+     "O código de redirecionamento costuma ignorar administradores, utilizadores autenticados e visitantes recorrentes, para que o proprietário não note. Teste numa janela privada, em dados móveis, e peça a um amigo noutro país."
+    ],
+    [
+     "É o meu browser ou o meu site?",
+     "Se o redirecionamento também acontecer num segundo dispositivo e numa rede diferente, vem do site. Se acontecer apenas num computador, analise esse computador à procura de uma extensão de browser maliciosa."
+    ],
+    [
+     "Um plugin pode causar o redirecionamento sem estar comprometido?",
+     "Sim. Alguns plugins de redirecionamento ou de SEO têm uma definição que envia o tráfego para outro lugar. Desative os plugins um a um, mas um redirecionamento que apareceu de repente e que não consegue encontrar em nenhuma definição deve ser tratado como uma infeção."
+    ],
+    [
+     "Remover o redirecionamento resolve um aviso do Google?",
+     "Não por si só. Depois de o site estar limpo, verifique se há um problema de segurança no Search Console e peça uma revisão. Os tempos de revisão dependem do Google e não podem ser garantidos."
+    ],
+    [
+     "O redirecionamento pode voltar depois de eu o remover?",
+     "Sim, se permanecer um ficheiro de backdoor ou uma conta de administrador desconhecida, ou se o plugin vulnerável continuar instalado. É por isso que a limpeza inclui procurar o ponto de entrada."
+    ]
+   ],
+   "signs": [
+    "A sua página inicial ou algumas páginas abrem outro domínio, um inquérito falso ou uma cadeia de pop-ups, por vezes apenas no telemóvel.",
+    "Clicar numa ligação do seu site abre um novo separador com anúncios, ou a barra de endereço muda após um segundo.",
+    "Os resultados de pesquisa do seu site mostram títulos sem relação, ou o Google mostra um aviso de que o site pode ter sido comprometido.",
+    "O painel do seu alojamento, um scanner de plugins ou uma ferramenta de antivírus reporta ficheiros modificados ou scripts desconhecidos."
+   ],
+   "pro": "Um profissional vale a pena quando não consegue encontrar o código depois de verificar o .htaccess e a base de dados, quando o redirecionamento volta depois da limpeza, quando o seu alojamento suspendeu o site, ou quando clientes passam pelas suas páginas e podem ter sido enviados para sites prejudiciais. Um registo escrito do que foi encontrado também ajuda caso precise de informar os seus clientes.",
+   "included": "Comparamos os seus ficheiros com originais limpos, removemos scripts e regras de rewrite injetadas, verificamos as opções siteurl e home, procuramos o backdoor e contas de administrador desconhecidas, limpamos a base de dados e redefinimos chaves e palavras-passe. Depois verificamos o endereço no Google Safe Browsing e entregamos-lhe um relatório escrito. Quando não podemos ter a certeza de que um ficheiro é seguro, o relatório diz-o claramente. Não afirmamos que um site nunca possa voltar a ser infetado."
   }
  }
 }

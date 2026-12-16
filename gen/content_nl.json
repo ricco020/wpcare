@@ -459,6 +459,58 @@
    ],
    "pro": "Hosts wachten zelden. Vraag hulp wanneer u een deadline van de host heeft, wanneer het supportteam om bewijs van de schoonmaak vraagt, of wanneer u eerder om dezelfde reden bent geschorst. Een rapport met de namen van de bestanden en het toegangspunt is doorgaans wat het misbruikteam wil lezen.",
    "included": "Wij werken vanuit de lijst met gemarkeerde bestanden van de host, reinigen die en de bestanden die de scan miste, sluiten het toegangspunt af en leveren een schriftelijk rapport dat u kunt doorsturen naar het misbruikteam van de host. De host beslist of het account wordt hersteld. Wij garanderen die beslissing niet en onderhandelen niet namens u met de host."
+  },
+  "redirect-hack": {
+   "nav": "Redirects naar een andere site",
+   "h1": "WordPress site verwijst door naar een andere website: vind en verwijder de oorzaak",
+   "meta": "Je WordPress site stuurt bezoekers naar onbekende sites, pop-ups of advertenties. Zo vind je de geïnjecteerde redirect, verwijder je deze en controleer je wat er verder is achtergelaten.",
+   "intro": "Bezoekers die jouw adres openen belanden op een andere website, een nep-prijspagina, een advertentienetwerk of een pop-upketen. Soms gebeurt het alleen op telefoons, alleen bij het eerste bezoek of alleen vanuit Google. Dit is bijna altijd geïnjecteerde code, geen instelling die je zelf hebt gewijzigd.",
+   "causes": [
+    "Er is een JavaScript-fragment toegevoegd aan je thema, aan een pluginbestand of aan een database-optie, en het stuurt de browser na het laden van de pagina naar een ander adres.",
+    "Het .htaccess-bestand of een PHP-include bevat een rewrite- of header-redirectregel die jij niet hebt geschreven.",
+    "Een verouderde, verwaarloosde of nulled plugin of thema gaf een aanvaller de kans om bestanden in je mappen te schrijven.",
+    "Een gestolen of hergebruikt beheerders-, hosting- of FTP-wachtwoord gaf directe toegang, en de aanvaller paste bestanden aan of de siteurl- en home-opties in de database.",
+    "Een script van een derde partij dat je insluit (advertenties, een teller, een widget) is gecompromitteerd op zijn eigen server en serveert nu redirects aan jouw bezoekers."
+   ],
+   "steps": [
+    "Kopieer de bestanden en de database ergens offline voordat je iets wijzigt, zodat je een bewijs hebt van wat er precies stond.",
+    "Test vanaf een telefoon op mobiele data en vanuit een privévenster, zonder cache. Veel redirects slaan ingelogde gebruikers en terugkerende bezoekers over, daarom zie je zelf misschien niets.",
+    "Open .htaccess in de hoofdmap en in wp-content. Zoek naar RewriteRule-regels die naar een extern adres verwijzen, en naar blokken die de user agent of de referrer controleren. Verwijder alles wat jij niet hebt toegevoegd.",
+    "Open in de database wp_options en controleer siteurl en home. Doorzoek vervolgens wp_options en wp_posts op scripttags, base64-strings en onbekende domeinen. Noteer elke treffer voordat je die verwijdert.",
+    "Vergelijk wp-config.php, index.php, header.php en functions.php met een schone kopie van dezelfde WordPress- en themaversie. Strings die eval, atob of document.write aanroepen met lange gecodeerde tekst zijn verdacht.",
+    "Verwijder PHP-bestanden in wp-content/uploads en elke plugin die je niet herkent. Installeer de WordPress-kern, plugins en thema opnieuw vanuit verse downloads.",
+    "Reset alle beheerders-, hosting-, database- en FTP-wachtwoorden, genereer de keys en salts in wp-config.php opnieuw en verwijder beheerdersaccounts die je niet kunt plaatsen."
+   ],
+   "faq": [
+    [
+     "Waarom zie ik de redirect zelf niet?",
+     "Redirectcode slaat beheerders, ingelogde gebruikers en terugkerende bezoekers vaak over, zodat de eigenaar niets merkt. Test in een privévenster, op mobiele data en vraag een vriend in een ander land om te kijken."
+    ],
+    [
+     "Ligt het aan mijn browser of aan mijn site?",
+     "Als de redirect ook op een tweede apparaat en een ander netwerk gebeurt, komt die van de site. Gebeurt het alleen op één computer, doorzoek die computer dan op een kwaadaardige browserextensie."
+    ],
+    [
+     "Kan een plugin de redirect veroorzaken zonder gehackt te zijn?",
+     "Ja. Sommige redirect- of SEO-plugins hebben een instelling die verkeer ergens anders naartoe stuurt. Schakel plugins één voor één uit, maar een redirect die plotseling verscheen en die je nergens in een instelling kunt vinden, moet je als een infectie behandelen."
+    ],
+    [
+     "Verhelpt het verwijderen van de redirect een Google-waarschuwing?",
+     "Niet vanzelf. Nadat de site schoon is, controleer je Search Console op een beveiligingsprobleem en vraag je een beoordeling aan. De beoordelingstijd ligt bij Google en kan niet worden beloofd."
+    ],
+    [
+     "Kan de redirect terugkomen nadat ik die heb verwijderd?",
+     "Ja, als er een backdoorbestand of een onbekend beheerdersaccount overblijft, of als de kwetsbare plugin nog steeds geïnstalleerd is. Daarom hoort het zoeken naar de toegangsweg bij het opschonen."
+    ]
+   ],
+   "signs": [
+    "Je homepage of bepaalde pagina's openen een ander domein, een nep-enquête of een pop-upketen, soms alleen op mobiel.",
+    "Als je op een link op je site klikt, opent een nieuw tabblad met advertenties, of de adresbalk verandert na een seconde.",
+    "Zoekresultaten voor je site tonen ongerelateerde titels, of Google toont een waarschuwing dat de site mogelijk gehackt is.",
+    "Je hostingpaneel, een pluginscanner of een antivirusprogramma meldt gewijzigde bestanden of onbekende scripts."
+   ],
+   "pro": "Een professional is het waard als je de code niet kunt vinden na het controleren van .htaccess en de database, als de redirect na het opschonen terugkeert, als je host de site heeft geblokkeerd, of als klanten via jouw pagina's gaan en mogelijk naar schadelijke sites zijn gestuurd. Een schriftelijk verslag van wat is gevonden helpt ook als je je klanten moet informeren.",
+   "included": "Wij vergelijken je bestanden met schone originelen, verwijderen geïnjecteerde scripts en rewrite-regels, controleren de opties siteurl en home, zoeken naar de backdoor en naar onbekende beheerdersaccounts, reinigen de database en resetten keys en wachtwoorden. Daarna controleren we het adres tegen Google Safe Browsing en krijg je een schriftelijk rapport. Waar we niet zeker kunnen zijn dat een bestand veilig is, staat dat eerlijk in het rapport. Wij beloven niet dat een site nooit meer geïnfecteerd kan raken."
   }
  }
 }

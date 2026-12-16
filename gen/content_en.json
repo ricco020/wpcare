@@ -459,6 +459,58 @@
    ],
    "pro": "Hosts rarely wait. Get help when you have a deadline from the host, when the support team asks for proof of the cleanup, or when you have previously been suspended for the same cause. A report that names the files and the entry point is generally what the abuse team wants to read.",
    "included": "We work from the host's list of flagged files, clean those and the ones the scan missed, close the entry point and produce a written report that you can forward to the host's abuse team. The host decides whether to reinstate the account. We do not guarantee that decision, and we do not negotiate for you with the host."
+  },
+  "redirect-hack": {
+   "nav": "Redirects to another site",
+   "h1": "WordPress site redirects to another website: find and remove the cause",
+   "meta": "Your WordPress site sends visitors to unknown sites, pop-ups or ads. How to find the injected redirect, remove it and check what else was left behind.",
+   "intro": "Visitors who open your address end up on a different website, a fake prize page, an ad network or a pop-up chain. Sometimes it happens only on phones, only on the first visit or only from Google. This is almost always injected code, not a setting you changed.",
+   "causes": [
+    "A JavaScript snippet was added to your theme, to a plugin file or to a database option, and it sends the browser to another address after the page loads.",
+    "The .htaccess file or a PHP include contains a rewrite or header redirect rule that you did not write.",
+    "An outdated, abandoned or nulled plugin or theme let an attacker write files into your folders.",
+    "A stolen or reused administrator, hosting or FTP password gave direct access, and the attacker edited files or the siteurl and home options in the database.",
+    "A third-party script you embed (ads, a counter, a widget) was compromised on its own server and now serves redirects to your visitors."
+   ],
+   "steps": [
+    "Copy the files and the database somewhere offline before you change anything, so you keep a record of exactly what was there.",
+    "Test from a phone on mobile data and from a private window, with no cache. Many redirects skip logged-in users and repeat visitors, which is why you may see nothing.",
+    "Open .htaccess in the root folder and in wp-content. Look for RewriteRule lines pointing to an external address, and for blocks that test the user agent or the referrer. Remove anything you did not add.",
+    "In the database, open wp_options and check siteurl and home. Then search wp_options and wp_posts for script tags, base64 strings and unknown domains. Note each match before you delete it.",
+    "Compare wp-config.php, index.php, header.php and functions.php with a clean copy of the same WordPress and theme version. Strings that call eval, atob or document.write with long encoded text are suspicious.",
+    "Delete PHP files inside wp-content/uploads and any plugin you do not recognise. Reinstall WordPress core, plugins and theme from fresh downloads.",
+    "Reset every administrator, hosting, database and FTP password, regenerate the keys and salts in wp-config.php, and remove administrator accounts you cannot place."
+   ],
+   "faq": [
+    [
+     "Why do I not see the redirect myself?",
+     "Redirect code often skips administrators, logged-in users and repeat visitors so that the owner does not notice. Test in a private window, on mobile data, and ask a friend in another country."
+    ],
+    [
+     "Is it my browser or my site?",
+     "If the redirect also happens on a second device and a different network, it comes from the site. If it happens only on one computer, scan that computer for a malicious browser extension."
+    ],
+    [
+     "Can a plugin cause the redirect without being hacked?",
+     "Yes. Some redirect or SEO plugins have a setting that sends traffic elsewhere. Disable plugins one at a time, but a redirect that appeared suddenly and that you cannot find in any setting should be treated as an infection."
+    ],
+    [
+     "Will removing the redirect fix a Google warning?",
+     "Not on its own. After the site is clean, check Search Console for a security issue and request a review. Review times depend on Google and cannot be promised."
+    ],
+    [
+     "Can the redirect come back after I remove it?",
+     "Yes, if a backdoor file or an unknown administrator account remains, or if the vulnerable plugin is still installed. This is why the cleanup includes looking for the entry point."
+    ]
+   ],
+   "signs": [
+    "Your homepage or some pages open another domain, a fake survey or a pop-up chain, sometimes only on mobile.",
+    "Clicking a link on your site opens a new tab with ads, or the address bar changes after a second.",
+    "Search results for your site show unrelated titles, or Google shows a warning that the site may be hacked.",
+    "Your hosting panel, a plugin scanner or an antivirus tool reports modified files or unknown scripts."
+   ],
+   "pro": "A professional is worth it when you cannot find the code after checking .htaccess and the database, when the redirect returns after cleanup, when your host has suspended the site, or when customers pass through your pages and may have been sent to harmful sites. A written record of what was found also helps if you need to inform your customers.",
+   "included": "We compare your files against clean originals, remove injected scripts and rewrite rules, check the siteurl and home options, look for the backdoor and for unknown administrator accounts, clean the database and reset keys and passwords. We then check the address against Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so plainly. We do not claim that a site can never be infected again."
   }
  }
 }

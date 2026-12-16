@@ -459,6 +459,58 @@
    ],
    "pro": "Les hébergeurs accordent rarement de longs délais. Faites appel à un professionnel si votre hébergeur vous impose une date limite, si son équipe d'assistance exige une preuve du nettoyage ou si votre compte a déjà été suspendu pour le même motif. L'équipe chargée de la gestion des abus attend généralement un rapport précisant les fichiers concernés et le point d'entrée de l'infection.",
    "included": "Nous nous appuyons sur la liste des fichiers signalés par votre hébergeur pour nettoyer ces fichiers ainsi que ceux qui n'ont pas été détectés lors de l'analyse. Nous neutralisons le point d'entrée de l'infection et rédigeons un rapport que vous pouvez transmettre à l'équipe chargée de la gestion des abus de votre hébergeur. La décision de réactiver votre compte appartient à votre hébergeur. Nous ne garantissons pas cette réactivation et ne négocions pas avec votre hébergeur en votre nom."
+  },
+  "redirect-hack": {
+   "nav": "Redirection vers un autre site",
+   "h1": "Votre site WordPress redirige vers un autre site : trouver et supprimer la cause",
+   "meta": "Votre site WordPress envoie vos visiteurs vers des sites inconnus, des pop-ups ou des publicités. Comment trouver la redirection injectée, la supprimer et vérifier ce qui a pu être laissé d'autre.",
+   "intro": "Les visiteurs qui ouvrent votre adresse se retrouvent sur un site différent, une fausse page de loterie, un réseau publicitaire ou une chaîne de pop-ups. Parfois, cela n'arrive que sur mobile, seulement à la première visite ou uniquement depuis Google. Il s'agit presque toujours de code injecté, et non d'un réglage que vous auriez modifié.",
+   "causes": [
+    "Un extrait JavaScript a été ajouté à votre thème, à un fichier de plugin ou à une option de la base de données, et il envoie le navigateur vers une autre adresse après le chargement de la page.",
+    "Le fichier .htaccess ou un include PHP contient une règle de réécriture ou de redirection d'en-tête que vous n'avez pas écrite.",
+    "Un plugin ou un thème obsolète, abandonné ou piraté (nulled) a permis à un attaquant d'écrire des fichiers dans vos dossiers.",
+    "Un mot de passe administrateur, d'hébergement ou FTP volé ou réutilisé a donné un accès direct, et l'attaquant a modifié des fichiers ou les options siteurl et home dans la base de données.",
+    "Un script tiers que vous intégrez (publicités, compteur, widget) a été compromis sur son propre serveur et sert désormais des redirections à vos visiteurs."
+   ],
+   "steps": [
+    "Copiez les fichiers et la base de données hors ligne avant de modifier quoi que ce soit, afin de conserver une trace exacte de leur état d'origine.",
+    "Testez depuis un téléphone en données mobiles et depuis une fenêtre privée, sans cache. Beaucoup de redirections ignorent les utilisateurs connectés et les visiteurs réguliers, c'est pourquoi vous ne verrez peut-être rien.",
+    "Ouvrez le fichier .htaccess à la racine et dans wp-content. Cherchez des lignes RewriteRule pointant vers une adresse externe, ainsi que des blocs qui testent l'agent utilisateur ou le référent. Supprimez tout ce que vous n'avez pas ajouté vous-même.",
+    "Dans la base de données, ouvrez wp_options et vérifiez siteurl et home. Puis cherchez dans wp_options et wp_posts des balises script, des chaînes base64 et des domaines inconnus. Notez chaque occurrence avant de la supprimer.",
+    "Comparez wp-config.php, index.php, header.php et functions.php avec une copie saine de la même version de WordPress et du même thème. Les chaînes qui appellent eval, atob ou document.write avec un long texte encodé sont suspectes.",
+    "Supprimez les fichiers PHP présents dans wp-content/uploads ainsi que tout plugin que vous ne reconnaissez pas. Réinstallez le cœur de WordPress, vos plugins et votre thème depuis des téléchargements neufs.",
+    "Réinitialisez tous les mots de passe administrateur, d'hébergement, de base de données et FTP, régénérez les clés et les sels dans wp-config.php, et supprimez les comptes administrateur que vous n'identifiez pas."
+   ],
+   "faq": [
+    [
+     "Pourquoi ne vois-je pas la redirection moi-même ?",
+     "Le code de redirection ignore souvent les administrateurs, les utilisateurs connectés et les visiteurs réguliers, pour que le propriétaire ne s'en aperçoive pas. Testez dans une fenêtre privée, en données mobiles, et demandez à un proche dans un autre pays."
+    ],
+    [
+     "Est-ce mon navigateur ou mon site ?",
+     "Si la redirection se produit aussi sur un autre appareil et un autre réseau, elle vient du site. Si elle n'arrive que sur un seul ordinateur, analysez cet ordinateur à la recherche d'une extension de navigateur malveillante."
+    ],
+    [
+     "Un plugin peut-il causer la redirection sans avoir été piraté ?",
+     "Oui. Certains plugins de redirection ou de SEO disposent d'un réglage qui envoie le trafic ailleurs. Désactivez les plugins un par un, mais une redirection apparue soudainement et introuvable dans les réglages doit être traitée comme une infection."
+    ],
+    [
+     "La suppression de la redirection suffira-t-elle à lever l'avertissement de Google ?",
+     "Non, pas à elle seule. Une fois le site nettoyé, vérifiez dans Search Console s'il existe un problème de sécurité et demandez un examen. Les délais d'examen dépendent de Google et ne peuvent pas être garantis."
+    ],
+    [
+     "La redirection peut-elle revenir après sa suppression ?",
+     "Oui, si un fichier de porte dérobée ou un compte administrateur inconnu subsiste, ou si le plugin vulnérable est toujours installé. C'est pourquoi le nettoyage comprend la recherche du point d'entrée."
+    ]
+   ],
+   "signs": [
+    "Votre page d'accueil ou certaines pages ouvrent un autre domaine, un faux sondage ou une chaîne de pop-ups, parfois uniquement sur mobile.",
+    "Cliquer sur un lien de votre site ouvre un nouvel onglet avec des publicités, ou l'adresse change après une seconde.",
+    "Les résultats de recherche de votre site affichent des titres sans rapport, ou Google signale que le site est peut-être piraté.",
+    "Votre panneau d'hébergement, un scanner de plugins ou un antivirus signale des fichiers modifiés ou des scripts inconnus."
+   ],
+   "pro": "Faire appel à un professionnel se justifie lorsque vous ne trouvez pas le code après avoir vérifié .htaccess et la base de données, lorsque la redirection revient après le nettoyage, lorsque votre hébergeur a suspendu le site, ou lorsque des clients passent par vos pages et ont pu être envoyés vers des sites nuisibles. Un compte rendu écrit de ce qui a été trouvé aide aussi si vous devez informer vos clients.",
+   "included": "Nous comparons vos fichiers avec des originaux sains, supprimons les scripts et les règles de réécriture injectés, vérifions les options siteurl et home, cherchons la porte dérobée et les comptes administrateur inconnus, nettoyons la base de données et réinitialisons les clés et les mots de passe. Nous vérifions ensuite votre adresse auprès de Google Safe Browsing et vous remettons un rapport écrit. Lorsque nous ne pouvons pas être certains qu'un fichier est sain, le rapport le dit clairement. Nous ne promettons pas qu'un site ne pourra jamais être infecté à nouveau."
   }
  }
 }

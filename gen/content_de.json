@@ -459,6 +459,58 @@
    ],
    "pro": "Hosting-Anbieter lassen Ihnen in der Regel wenig Zeit. Holen Sie sich professionelle Unterstützung, wenn Ihr Anbieter Ihnen eine Frist gesetzt hat, der Support einen Nachweis über die Bereinigung verlangt oder Ihr Hosting-Konto bereits aus demselben Grund gesperrt wurde. Das für Missbrauchsfälle zuständige Team erwartet in der Regel einen Bericht, in dem die betroffenen Dateien und die Einfallstelle der Schadsoftware aufgeführt sind.",
    "included": "Wir arbeiten anhand der Liste der beanstandeten Dateien Ihres Hosting-Anbieters, bereinigen sowohl diese als auch die beim Scan übersehenen Dateien, schließen die Einfallstelle und erstellen einen schriftlichen Bericht, den Sie an das für Missbrauchsfälle zuständige Team Ihres Hosting-Anbieters weiterleiten können. Ob Ihr Hosting-Konto wieder freigeschaltet wird, entscheidet der Anbieter. Wir garantieren keine Freischaltung und führen keine Verhandlungen mit dem Hosting-Anbieter in Ihrem Namen."
+  },
+  "redirect-hack": {
+   "nav": "Weiterleitung auf eine andere Seite",
+   "h1": "WordPress-Website leitet auf eine andere Website weiter: Ursache finden und entfernen",
+   "meta": "Ihre WordPress-Website schickt Besucher auf unbekannte Seiten, Pop-ups oder Werbung. So finden Sie die eingeschleuste Weiterleitung, entfernen sie und prüfen, was sonst noch zurückgeblieben ist.",
+   "intro": "Besucher, die Ihre Adresse öffnen, landen auf einer anderen Website, einer falschen Gewinnseite, einem Werbenetzwerk oder in einer Pop-up-Kette. Manchmal passiert es nur auf dem Handy, nur beim ersten Besuch oder nur über Google. Fast immer handelt es sich um eingeschleusten Code, nicht um eine Einstellung, die Sie selbst geändert haben.",
+   "causes": [
+    "In Ihrem Theme, in einer Plugindatei oder in einer Datenbankoption wurde ein JavaScript-Schnipsel ergänzt, das den Browser nach dem Laden der Seite auf eine andere Adresse schickt.",
+    "Die .htaccess-Datei oder ein PHP-Include enthält eine Rewrite- oder Header-Weiterleitungsregel, die Sie nicht geschrieben haben.",
+    "Ein veraltetes, aufgegebenes oder geknacktes Plugin oder Theme hat einem Angreifer erlaubt, Dateien in Ihre Ordner zu schreiben.",
+    "Ein gestohlener oder wiederverwendeter Administrator-, Hosting- oder FTP-Zugang ermöglichte direkten Zugriff, und der Angreifer bearbeitete Dateien oder die Optionen siteurl und home in der Datenbank.",
+    "Ein von Ihnen eingebundenes Drittanbieter-Skript (Werbung, ein Zähler, ein Widget) wurde auf dem eigenen Server kompromittiert und liefert Ihren Besuchern nun Weiterleitungen aus."
+   ],
+   "steps": [
+    "Kopieren Sie die Dateien und die Datenbank vor jeder Änderung an einen sicheren Ort offline, damit Sie genau nachvollziehen können, was dort war.",
+    "Testen Sie mit einem Handy über mobile Daten und in einem privaten Fenster ohne Cache. Viele Weiterleitungen überspringen angemeldete Nutzer und wiederkehrende Besucher, weshalb Sie selbst vielleicht nichts sehen.",
+    "Öffnen Sie .htaccess im Hauptordner und in wp-content. Achten Sie auf RewriteRule-Zeilen mit einer externen Adresse und auf Blöcke, die den User-Agent oder den Referrer prüfen. Entfernen Sie alles, was Sie nicht selbst ergänzt haben.",
+    "Öffnen Sie in der Datenbank wp_options und prüfen Sie siteurl und home. Durchsuchen Sie dann wp_options und wp_posts nach Script-Tags, base64-Zeichenketten und unbekannten Domains. Notieren Sie jeden Fund, bevor Sie ihn löschen.",
+    "Vergleichen Sie wp-config.php, index.php, header.php und functions.php mit einer frischen Kopie derselben WordPress- und Theme-Version. Zeichenketten, die eval, atob oder document.write mit langem verschlüsseltem Text aufrufen, sind verdächtig.",
+    "Löschen Sie PHP-Dateien in wp-content/uploads und jedes Plugin, das Sie nicht kennen. Installieren Sie WordPress, Plugins und Theme aus frischen Downloads neu.",
+    "Setzen Sie jedes Administrator-, Hosting-, Datenbank- und FTP-Passwort neu, erzeugen Sie die Schlüssel und Salts in wp-config.php neu und entfernen Sie Administratorkonten, die Sie nicht zuordnen können."
+   ],
+   "faq": [
+    [
+     "Warum sehe ich die Weiterleitung selbst nicht?",
+     "Weiterleitungscode überspringt oft Administratoren, angemeldete Nutzer und wiederkehrende Besucher, damit der Besitzer nichts merkt. Testen Sie in einem privaten Fenster, über mobile Daten, und fragen Sie jemanden in einem anderen Land."
+    ],
+    [
+     "Liegt es an meinem Browser oder an meiner Website?",
+     "Wenn die Weiterleitung auch auf einem zweiten Gerät und in einem anderen Netzwerk auftritt, kommt sie von der Website. Tritt sie nur an einem Computer auf, prüfen Sie dort das Gerät auf eine schädliche Browser-Erweiterung."
+    ],
+    [
+     "Kann ein Plugin die Weiterleitung auslösen, ohne gehackt zu sein?",
+     "Ja. Manche Weiterleitungs- oder SEO-Plugins haben eine Einstellung, die Verkehr woanders hinschickt. Deaktivieren Sie Plugins eines nach dem anderen, doch eine plötzlich aufgetretene Weiterleitung, die sich in keiner Einstellung findet, sollten Sie als Befall behandeln."
+    ],
+    [
+     "Beseitigt das Entfernen der Weiterleitung auch eine Google-Warnung?",
+     "Nicht von allein. Prüfen Sie nach der Säuberung in Search Console, ob ein Sicherheitsproblem vorliegt, und beantragen Sie eine Überprüfung. Die Dauer der Prüfung hängt von Google ab und lässt sich nicht zusagen."
+    ],
+    [
+     "Kann die Weiterleitung zurückkommen, nachdem ich sie entfernt habe?",
+     "Ja, wenn eine Backdoor-Datei oder ein unbekanntes Administratorkonto bleibt oder wenn das verwundbare Plugin noch installiert ist. Deshalb gehört die Suche nach dem Einstiegspunkt zur Säuberung."
+    ]
+   ],
+   "signs": [
+    "Ihre Startseite oder einzelne Seiten öffnen eine andere Domain, eine falsche Umfrage oder eine Pop-up-Kette, manchmal nur auf dem Handy.",
+    "Ein Klick auf einen Link Ihrer Seite öffnet einen neuen Tab mit Werbung, oder die Adresszeile ändert sich nach einer Sekunde.",
+    "Suchergebnisse für Ihre Seite zeigen zusammenhanglose Titel, oder Google zeigt eine Warnung, dass die Seite möglicherweise gehackt ist.",
+    "Ihr Hosting-Panel, ein Plugin-Scanner oder ein Virenschutzprogramm meldet veränderte Dateien oder unbekannte Skripte."
+   ],
+   "pro": "Ein Profi lohnt sich, wenn Sie den Code nach der Prüfung von .htaccess und der Datenbank nicht finden, wenn die Weiterleitung nach der Säuberung zurückkehrt, wenn Ihr Hoster die Seite gesperrt hat oder wenn Kunden durch Ihre Seiten gehen und möglicherweise auf schädliche Seiten geleitet wurden. Ein schriftlicher Bericht über die Funde hilft auch, wenn Sie Ihre Kunden informieren müssen.",
+   "included": "Wir vergleichen Ihre Dateien mit sauberen Originalen, entfernen eingeschleuste Skripte und Rewrite-Regeln, prüfen die Optionen siteurl und home, suchen nach der Backdoor und unbekannten Administratorkonten, säubern die Datenbank und setzen Schlüssel und Passwörter neu. Wir prüfen dann die Adresse gegen Google Safe Browsing und geben Ihnen einen schriftlichen Bericht. Wo wir nicht sicher sein können, dass eine Datei sicher ist, sagt der Bericht das klar. Wir behaupten nicht, dass eine Seite nie wieder befallen werden kann."
   }
  }
 }

@@ -459,6 +459,58 @@
    ],
    "pro": "I provider di hosting raramente concedono molto tempo per intervenire. Si rivolga a un professionista quando il provider Le impone una scadenza, quando il team di assistenza richiede una prova dell'avvenuta bonifica o quando il Suo account è già stato sospeso per lo stesso motivo. In genere, il reparto che gestisce le segnalazioni di abuso richiede un report che identifichi i file coinvolti e il punto di ingresso dell'infezione.",
    "included": "Partiamo dall'elenco dei file segnalati dal provider di hosting, bonifichiamo sia questi sia quelli non rilevati dalla scansione, eliminiamo il punto di ingresso dell'infezione e redigiamo un report scritto che potrà inoltrare al reparto del provider incaricato di gestire le segnalazioni di abuso. Spetta al provider di hosting decidere se riattivare l'account. Non garantiamo la riattivazione e non conduciamo trattative con il provider per Suo conto."
+  },
+  "redirect-hack": {
+   "nav": "Reindirizzamenti verso un altro sito",
+   "h1": "Il sito WordPress reindirizza verso un altro sito web: trova e rimuovi la causa",
+   "meta": "Il tuo sito WordPress manda i visitatori su siti sconosciuti, pop-up o pubblicità. Come trovare il reindirizzamento iniettato, rimuoverlo e verificare che cos'altro è stato lasciato sul sito.",
+   "intro": "Chi apre il tuo indirizzo finisce su un sito diverso, una falsa pagina premio, una rete pubblicitaria o una catena di pop-up. A volte succede solo su telefoni cellulari, solo alla prima visita o solo da Google. Quasi sempre si tratta di codice iniettato, non di un'impostazione che hai modificato tu.",
+   "causes": [
+    "Un frammento JavaScript è stato aggiunto al tema, a un file di un plugin o a un'opzione del database, e dopo il caricamento della pagina invia il browser verso un altro indirizzo.",
+    "Il file .htaccess o un include PHP contiene una regola di rewrite o un redirect via header che non hai scritto tu.",
+    "Un plugin o un tema obsoleto, abbandonato o nulled ha permesso a un attaccante di scrivere file nelle tue cartelle.",
+    "Una password di amministratore, di hosting o FTP rubata o riutilizzata ha dato accesso diretto, e l'attaccante ha modificato file oppure le opzioni siteurl e home nel database.",
+    "Uno script di terze parti che incorpori (pubblicità, un contatore, un widget) è stato compromesso sul suo server e ora serve reindirizzamenti ai tuoi visitatori."
+   ],
+   "steps": [
+    "Copia i file e il database in un posto offline prima di modificare qualsiasi cosa, così conservi una registrazione esatta di ciò che c'era.",
+    "Prova da un telefono con dati mobili e da una finestra privata, senza cache. Molti reindirizzamenti ignorano gli utenti connessi e i visitatori di ritorno, ed è per questo che tu potresti non vedere nulla.",
+    "Apri .htaccess nella cartella principale e in wp-content. Cerca righe RewriteRule che puntano a un indirizzo esterno e blocchi che controllano lo user agent o il referrer. Rimuovi tutto ciò che non hai aggiunto tu.",
+    "Nel database, apri wp_options e controlla siteurl e home. Poi cerca in wp_options e wp_posts tag script, stringhe base64 e domini sconosciuti. Annota ogni corrispondenza prima di eliminarla.",
+    "Confronta wp-config.php, index.php, header.php e functions.php con una copia pulita della stessa versione di WordPress e del tema. Stringhe che chiamano eval, atob o document.write con lunghi testi codificati sono sospette.",
+    "Elimina i file PHP dentro wp-content/uploads e ogni plugin che non riconosci. Reinstalla il core di WordPress, i plugin e il tema da download freschi.",
+    "Reimposta tutte le password di amministratore, hosting, database e FTP, rigenera le chiavi e i salt in wp-config.php e rimuovi gli account amministratore che non riesci a collocare."
+   ],
+   "faq": [
+    [
+     "Perché io non vedo il reindirizzamento?",
+     "Il codice di reindirizzamento spesso ignora gli amministratori, gli utenti connessi e i visitatori di ritorno, così il proprietario non se ne accorge. Prova in una finestra privata, con dati mobili, e chiedi a un amico in un altro paese."
+    ],
+    [
+     "È colpa del mio browser o del mio sito?",
+     "Se il reindirizzamento succede anche su un secondo dispositivo e su una rete diversa, viene dal sito. Se succede solo su un computer, scansiona quel computer alla ricerca di un'estensione del browser dannosa."
+    ],
+    [
+     "Un plugin può causare il reindirizzamento senza essere stato hackerato?",
+     "Sì. Alcuni plugin di reindirizzamento o SEO hanno un'impostazione che manda il traffico altrove. Disattiva i plugin uno alla volta, ma un reindirizzamento comparso all'improvviso e che non trovi in nessuna impostazione va trattato come un'infezione."
+    ],
+    [
+     "Rimuovere il reindirizzamento basta a far sparire l'avviso di Google?",
+     "No, da solo no. Dopo che il sito è pulito, controlla in Search Console se c'è un problema di sicurezza e richiedi una revisione. I tempi di revisione dipendono da Google e non possono essere garantiti."
+    ],
+    [
+     "Il reindirizzamento può tornare dopo che l'ho rimosso?",
+     "Sì, se resta un file backdoor o un account amministratore sconosciuto, o se il plugin vulnerabile è ancora installato. Per questo la pulizia comprende la ricerca del punto di ingresso."
+    ]
+   ],
+   "signs": [
+    "La tua home page o alcune pagine aprono un altro dominio, un falso sondaggio o una catena di pop-up, a volte solo su cellulari.",
+    "Cliccando un link del tuo sito si apre una nuova scheda con pubblicità, oppure la barra degli indirizzi cambia dopo un secondo.",
+    "I risultati di ricerca per il tuo sito mostrano titoli non pertinenti, oppure Google mostra un avviso che il sito potrebbe essere stato hackerato.",
+    "Il pannello di hosting, uno scanner di plugin o un antivirus segnala file modificati o script sconosciuti."
+   ],
+   "pro": "Un professionista vale la pena quando non trovi il codice dopo aver controllato .htaccess e il database, quando il reindirizzamento torna dopo la pulizia, quando l'host ha sospeso il sito, oppure quando i clienti passano dalle tue pagine e potrebbero essere stati mandati su siti dannosi. Una registrazione scritta di ciò che è stato trovato aiuta anche se devi informare i tuoi clienti.",
+   "included": "Confrontiamo i tuoi file con gli originali puliti, rimuoviamo script e regole di rewrite iniettate, controlliamo le opzioni siteurl e home, cerchiamo la backdoor e gli account amministratore sconosciuti, puliamo il database e reimpostiamo chiavi e password. Poi verifichiamo l'indirizzo su Google Safe Browsing e ti consegniamo un rapporto scritto. Dove non possiamo essere certi che un file sia sicuro, il rapporto lo dice chiaramente. Non garantiamo che un sito non possa mai più essere infettato."
   }
  }
 }
