@@ -511,6 +511,59 @@
    ],
    "pro": "Un profesional merece la pena cuando no encuentras el código tras revisar .htaccess y la base de datos, cuando la redirección vuelve después de la limpieza, cuando tu host ha suspendido el sitio, o cuando tus clientes pasan por tus páginas y pueden haber sido enviados a sitios dañinos. Un informe escrito de lo encontrado también ayuda si tienes que avisar a tus clientes.",
    "included": "Comparamos tus archivos con originales limpios, eliminamos los scripts y las reglas de reescritura inyectadas, comprobamos las opciones siteurl y home, buscamos la puerta trasera y las cuentas de administrador desconocidas, limpiamos la base de datos y restablecemos claves y contraseñas. Después comprobamos la dirección en Google Safe Browsing y te entregamos un informe escrito. Donde no podemos asegurar que un archivo sea seguro, el informe lo dice sin rodeos. No prometemos que un sitio no pueda volver a infectarse."
+  },
+  "hacked-again": {
+   "nav": "Hackeado de nuevo",
+   "h1": "WordPress hackeado de nuevo tras la limpieza: por qué la infección vuelve una y otra vez",
+   "meta": "Tu sitio WordPress fue limpiado y se infectó de nuevo en cuestión de días. Las causas habituales (backdoors, administradores fraudulentos, contraseñas antiguas) y cómo cerrarlas definitivamente.",
+   "intro": "Eliminaste el malware, la advertencia desapareció y unos días después el mismo redireccionamiento, las páginas de spam o los archivos desconocidos han vuelto. Una segunda infección casi nunca es mala suerte. Significa que la primera limpieza eliminó el daño visible pero dejó abierta la vía de entrada.",
+   "causes": [
+    "Quedó un archivo backdoor, a menudo un pequeño archivo PHP con un nombre inocente dentro de wp-content/uploads, una carpeta de plugins o la carpeta de must-use plugins, que permite al atacante volver a subirlo todo.",
+    "El plugin o tema vulnerable que permitió la primera intrusión sigue instalado y sin actualizar, así que se usa el mismo agujero otra vez.",
+    "No se eliminó una cuenta de administrador añadida por el atacante, o se reutilizó la contraseña de una cuenta real desde otro sitio filtrado.",
+    "La contraseña del hosting, FTP, SSH o de la base de datos nunca se cambió, y las claves y sales de wp-config.php siguen siendo las antiguas, así que las sesiones robadas siguen siendo válidas.",
+    "Otro sitio en la misma cuenta de hosting está infectado y recontamina el tuyo, algo que ocurre cuando varios sitios comparten una cuenta sin aislamiento.",
+    "Una tarea programada (entrada de WP-Cron o cron job del servidor) o una opción de la base de datos reinstala el código malicioso cada pocas horas."
+   ],
+   "steps": [
+    "Pon el sitio en modo mantenimiento y copia archivos y base de datos sin conexión, para poder comparar la nueva infección con la primera.",
+    "Lista los archivos PHP modificados o creados en los últimos 30 días, y todos los archivos PHP dentro de wp-content/uploads, donde no debería haber ninguno. Revisa también wp-content/mu-plugins, una carpeta que muchos propietarios nunca abren.",
+    "Compara el núcleo de WordPress, los plugins y el tema con descargas nuevas de las mismas versiones y elimina cualquier archivo que no coincida o que no pertenezca.",
+    "En Usuarios, elimina todos los administradores que no puedas identificar. En la base de datos, revisa wp_users y wp_usermeta buscando cuentas que no aparecen en el panel.",
+    "Revisa las tareas programadas. Busca en la opción cron de wp_options los hooks que no reconozcas, y en el panel de tu hosting los cron jobs que llamen a curl, wget o un script desconocido.",
+    "Actualiza o elimina todos los plugins y temas con una vulnerabilidad conocida, y borra los que ya no uses, incluidos los inactivos.",
+    "Cambia todas las contraseñas (WordPress, hosting, FTP, SSH, base de datos), regenera las claves y sales de wp-config.php, y revisa los demás sitios de la misma cuenta de hosting."
+   ],
+   "faq": [
+    [
+     "¿Cuánto tiempo pasa antes de considerar seguro un sitio limpiado?",
+     "No hay un plazo fijo. Una comprobación útil es monitorizar los archivos modificados y las cuentas de administrador durante unas semanas después de la limpieza. Un sitio que permanece sin cambios durante ese periodo y no tiene ningún componente desactualizado está en una posición mucho mejor."
+    ],
+    [
+     "¿Restaurar una copia de seguridad elimina la infección?",
+     "Solo si la copia es anterior a la primera intrusión y si además cierras el punto de entrada. Una copia hecha después de la intrusión restaura el backdoor con ella. Compara la fecha de la copia con la primera señal del problema."
+    ],
+    [
+     "¿Un plugin de seguridad evita una segunda infección?",
+     "Un escáner puede detectar cambios, pero no elimina una vulnerabilidad sin parchear ni una contraseña robada. Trátalo como una alarma, no como la solución."
+    ],
+    [
+     "¿Mi hosting es responsable de la reinfección?",
+     "A veces. Si varios sitios comparten una cuenta, una infección en un sitio olvidado puede propagarse. Pregunta a tu hosting si tu sitio está aislado, y elimina los sitios que ya no uses."
+    ],
+    [
+     "¿Pueden prometer que no volverá a ocurrir?",
+     "Nadie puede. Lo que sí podemos hacer es buscar el punto de entrada y no solo el daño visible, y decirte con claridad qué sigue siendo incierto."
+    ]
+   ],
+   "signs": [
+    "El mismo redireccionamiento malicioso, la página de spam o la advertencia vuelve a los pocos días de una limpieza.",
+    "Archivos que eliminaste reaparecen, o aparecen nuevos archivos PHP en uploads o en carpetas de plugins.",
+    "Una cuenta de administrador que eliminaste ha vuelto, o aparecen otras nuevas.",
+    "Tu hosting o Google marca de nuevo el sitio, o tu hosting lo suspende por segunda vez."
+   ],
+   "pro": "Un profesional merece la pena cuando la infección volvió después de una limpieza, porque el paso que falta suele ser la búsqueda del backdoor y del punto de entrada, y ahí es donde una segunda mirada ayuda más. También merece la pena cuando el hosting ha suspendido el sitio dos veces o cuando puede haber datos de clientes implicados.",
+   "included": "Comparamos tus archivos con copias limpias originales, buscamos específicamente el backdoor y las cuentas de administrador desconocidas, revisamos las tareas programadas y las opciones de la base de datos que reinstalan código, eliminamos los archivos inyectados y restablecemos claves y contraseñas. Después comprobamos la dirección contra Google Safe Browsing y te entregamos un informe por escrito. Donde no podemos estar seguros de que un archivo es seguro, el informe lo dice claramente. No afirmamos que un sitio no pueda volver a infectarse nunca."
   }
  }
 }

@@ -511,6 +511,59 @@
    ],
    "pro": "Faire appel à un professionnel se justifie lorsque vous ne trouvez pas le code après avoir vérifié .htaccess et la base de données, lorsque la redirection revient après le nettoyage, lorsque votre hébergeur a suspendu le site, ou lorsque des clients passent par vos pages et ont pu être envoyés vers des sites nuisibles. Un compte rendu écrit de ce qui a été trouvé aide aussi si vous devez informer vos clients.",
    "included": "Nous comparons vos fichiers avec des originaux sains, supprimons les scripts et les règles de réécriture injectés, vérifions les options siteurl et home, cherchons la porte dérobée et les comptes administrateur inconnus, nettoyons la base de données et réinitialisons les clés et les mots de passe. Nous vérifions ensuite votre adresse auprès de Google Safe Browsing et vous remettons un rapport écrit. Lorsque nous ne pouvons pas être certains qu'un fichier est sain, le rapport le dit clairement. Nous ne promettons pas qu'un site ne pourra jamais être infecté à nouveau."
+  },
+  "hacked-again": {
+   "nav": "Piraté à nouveau",
+   "h1": "WordPress piraté à nouveau après nettoyage : pourquoi l'infection revient toujours",
+   "meta": "Votre site WordPress a été nettoyé puis infecté à nouveau en quelques jours. Les causes habituelles (backdoors, administrateurs indésirables, mots de passe inchangés) et comment les éliminer durablement.",
+   "intro": "Vous avez supprimé le malware, l'avertissement a disparu, et quelques jours plus tard la même redirection, les mêmes pages de spam ou les mêmes fichiers inconnus sont de retour. Une seconde infection ne relève presque jamais de la malchance. Elle signifie que le premier nettoyage a supprimé les dégâts visibles mais a laissé ouvert le chemin d'entrée.",
+   "causes": [
+    "Un fichier backdoor a été laissé sur place, souvent un petit fichier PHP au nom anodin dans wp-content/uploads, un dossier de plugin ou un dossier de must-use plugin, qui permet à l'attaquant de tout réinstaller.",
+    "Le plugin ou le thème vulnérable qui a permis la première intrusion est encore installé et toujours pas mis à jour, donc la même faille est réutilisée.",
+    "Un compte administrateur créé par l'attaquant n'a pas été supprimé, ou le mot de passe d'un compte légitime a été réutilisé depuis un autre site victime d'une fuite.",
+    "Le mot de passe de l'hébergement, du FTP, du SSH ou de la base de données n'a jamais été changé, et les clés et salts de wp-config.php sont les anciens, donc les sessions volées restent valides.",
+    "Un autre site sur le même compte d'hébergement est infecté et recontamine le vôtre, ce qui arrive quand plusieurs sites partagent un même compte sans isolation.",
+    "Une tâche planifiée (entrée WP-Cron ou tâche cron du serveur) ou une option de la base de données réinstalle le code malveillant toutes les quelques heures."
+   ],
+   "steps": [
+    "Mettez le site en mode maintenance et copiez les fichiers et la base de données hors ligne, pour pouvoir comparer la nouvelle infection avec la première.",
+    "Listez les fichiers PHP modifiés ou créés au cours des 30 derniers jours, ainsi que tous les fichiers PHP dans wp-content/uploads, qui ne devrait en contenir aucun. Vérifiez aussi wp-content/mu-plugins, que beaucoup de propriétaires n'ouvrent jamais.",
+    "Comparez le cœur de WordPress, les plugins et le thème avec des téléchargements neufs des mêmes versions, et supprimez tout fichier qui ne correspond pas ou qui n'a rien à faire là.",
+    "Dans Utilisateurs, supprimez chaque administrateur que vous ne pouvez pas identifier. Dans la base de données, vérifiez wp_users et wp_usermeta pour repérer des comptes qui n'apparaissent pas dans le tableau de bord.",
+    "Vérifiez les tâches planifiées. Cherchez dans l'option cron de wp_options des hooks que vous ne reconnaissez pas, et dans le panneau de votre hébergeur des tâches cron qui appellent curl, wget ou un script inconnu.",
+    "Mettez à jour ou supprimez chaque plugin et thème présentant une vulnérabilité connue, et supprimez ceux que vous n'utilisez plus, y compris les inactifs.",
+    "Changez tous les mots de passe (WordPress, hébergement, FTP, SSH, base de données), régénérez les clés et salts de wp-config.php, et vérifiez les autres sites du même compte d'hébergement."
+   ],
+   "faq": [
+    [
+     "Combien de temps après un nettoyage un site est-il considéré comme sûr ?",
+     "Il n'y a pas de délai fixe. Une vérification utile consiste à surveiller les fichiers modifiés et les comptes administrateurs pendant quelques semaines après le nettoyage. Un site qui reste inchangé pendant cette période et qui ne comporte aucun composant obsolète est dans une bien meilleure position."
+    ],
+    [
+     "Restaurer une sauvegarde peut-elle éliminer l'infection ?",
+     "Uniquement si la sauvegarde est antérieure à la première intrusion, et si vous fermez aussi le point d'entrée. Une sauvegarde réalisée après l'intrusion restaure la backdoor avec elle. Comparez la date de la sauvegarde avec le premier signe du problème."
+    ],
+    [
+     "Un plugin de sécurité peut-il empêcher une seconde infection ?",
+     "Un scanner peut détecter des changements, mais il ne supprime pas une vulnérabilité non corrigée ni un mot de passe volé. Considérez-le comme une alarme, pas comme la solution."
+    ],
+    [
+     "Mon hébergeur est-il responsable de la réinfection ?",
+     "Parfois. Si plusieurs sites partagent un même compte, une infection sur un site oublié peut se propager. Demandez à votre hébergeur si votre site est isolé, et supprimez les sites que vous n'utilisez plus."
+    ],
+    [
+     "Pouvez-vous garantir que cela n'arrivera plus jamais ?",
+     "Personne ne le peut. Ce que nous pouvons faire, c'est chercher le point d'entrée et pas seulement les dégâts visibles, et vous dire clairement ce qui reste incertain."
+    ]
+   ],
+   "signs": [
+    "La même redirection malveillante, page de spam ou alerte revient dans les jours qui suivent un nettoyage.",
+    "Des fichiers que vous avez supprimés réapparaissent, ou de nouveaux fichiers PHP apparaissent dans uploads ou les dossiers de plugins.",
+    "Un compte administrateur que vous aviez supprimé est revenu, ou de nouveaux apparaissent.",
+    "Votre hébergeur ou Google signale à nouveau le site, ou votre hébergeur le suspend une seconde fois."
+   ],
+   "pro": "Faire appel à un professionnel se justifie quand l'infection est revenue après un premier nettoyage, car l'étape manquante est généralement la recherche de la backdoor et du point d'entrée, et c'est là qu'un second regard aide le plus. Cela se justifie aussi quand l'hébergeur a suspendu le site deux fois ou quand des données clients peuvent être en jeu.",
+   "included": "Nous comparons vos fichiers avec des originaux sains, cherchons spécifiquement la backdoor et les comptes administrateurs inconnus, vérifions les tâches planifiées et les options de base de données qui réinstallent du code, supprimons les fichiers injectés, et réinitialisons clés et mots de passe. Nous vérifions ensuite l'adresse auprès de Google Safe Browsing et vous remettons un rapport écrit. Là où nous ne pouvons pas être certains qu'un fichier est sain, le rapport le dit clairement. Nous ne prétendons pas qu'un site ne pourra jamais être infecté à nouveau."
   }
  }
 }

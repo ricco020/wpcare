@@ -511,6 +511,59 @@
    ],
    "pro": "A professional is worth it when you cannot find the code after checking .htaccess and the database, when the redirect returns after cleanup, when your host has suspended the site, or when customers pass through your pages and may have been sent to harmful sites. A written record of what was found also helps if you need to inform your customers.",
    "included": "We compare your files against clean originals, remove injected scripts and rewrite rules, check the siteurl and home options, look for the backdoor and for unknown administrator accounts, clean the database and reset keys and passwords. We then check the address against Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so plainly. We do not claim that a site can never be infected again."
+  },
+  "hacked-again": {
+   "nav": "Hacked again",
+   "h1": "WordPress hacked again after cleanup: why the infection keeps coming back",
+   "meta": "Your WordPress site was cleaned and got infected again within days. The usual reasons (backdoors, rogue admins, old passwords) and how to close them for good.",
+   "intro": "You removed the malware, the warning disappeared, and a few days later the same redirect, spam pages or unknown files are back. A second infection almost never means bad luck. It means the first cleanup removed the visible damage but left the way in.",
+   "causes": [
+    "A backdoor file was left behind, often a small PHP file with an innocent name inside wp-content/uploads, a plugin folder or a must-use plugin folder, that lets the attacker re-upload everything.",
+    "The vulnerable plugin or theme that allowed the first intrusion is still installed and still outdated, so the same hole is used again.",
+    "An administrator account added by the attacker was not removed, or a real account password was reused from another leaked site.",
+    "The hosting, FTP, SSH or database password was never changed, and the keys and salts in wp-config.php are the old ones, so stolen sessions stay valid.",
+    "Another site on the same hosting account is infected and re-contaminates yours, which happens when several sites share one account with no isolation.",
+    "A scheduled task (WP-Cron entry or server cron job) or a database option reinstalls the malicious code every few hours."
+   ],
+   "steps": [
+    "Put the site in maintenance mode and copy files and database offline, so you can compare the new infection with the first one.",
+    "List PHP files modified or created in the last 30 days, and every PHP file inside wp-content/uploads, which should contain none. Also check wp-content/mu-plugins, which many owners never open.",
+    "Compare WordPress core, plugins and theme with fresh downloads of the same versions and delete any file that does not match or does not belong.",
+    "In Users, remove every administrator you cannot place. In the database, check wp_users and wp_usermeta for accounts that do not show in the dashboard.",
+    "Check scheduled tasks. Look in the cron option of wp_options for hooks you do not recognise, and in your hosting panel for cron jobs that call curl, wget or an unknown script.",
+    "Update or remove every plugin and theme with a known vulnerability, and delete the ones you no longer use, including inactive ones.",
+    "Change every password (WordPress, hosting, FTP, SSH, database), regenerate the keys and salts in wp-config.php, and check other sites on the same hosting account."
+   ],
+   "faq": [
+    [
+     "How long before a cleaned site is considered safe?",
+     "There is no fixed delay. A useful check is to monitor modified files and administrator accounts for a few weeks after cleanup. A site that stays unchanged during that period and has no outdated component is in a much better position."
+    ],
+    [
+     "Can restoring a backup remove the infection?",
+     "Only if the backup predates the first intrusion, and if you also close the entry point. A backup made after the intrusion restores the backdoor with it. Check the backup date against the first sign of the problem."
+    ],
+    [
+     "Does a security plugin prevent a second infection?",
+     "A scanner can detect changes, but it does not remove an unpatched vulnerability or a stolen password. Treat it as an alarm, not as the fix."
+    ],
+    [
+     "Is my host responsible for the reinfection?",
+     "Sometimes. If several sites share one account, an infection on a forgotten site can spread. Ask your host whether your site is isolated, and delete sites you no longer use."
+    ],
+    [
+     "Can you promise it will never happen again?",
+     "No one can. What we can do is look for the entry point and not only for the visible damage, and tell you plainly what remains uncertain."
+    ]
+   ],
+   "signs": [
+    "The same malicious redirect, spam page or warning returns within days of a cleanup.",
+    "Files you deleted reappear, or new PHP files appear in uploads or plugin folders.",
+    "An administrator account you removed is back, or new ones appear.",
+    "Your host or Google flags the site again, or your host suspends it a second time."
+   ],
+   "pro": "A professional is worth it when the infection returned after one cleanup, because the missing step is usually the search for the backdoor and the entry point, and that is where a second pair of eyes helps most. It is also worth it when the host has suspended the site twice or when customer data may be involved.",
+   "included": "We compare your files against clean originals, look specifically for the backdoor and for unknown administrator accounts, check scheduled tasks and database options that reinstall code, remove the injected files, and reset keys and passwords. We then check the address against Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so plainly. We do not claim that a site can never be infected again."
   }
  }
 }

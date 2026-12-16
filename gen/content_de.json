@@ -511,6 +511,59 @@
    ],
    "pro": "Ein Profi lohnt sich, wenn Sie den Code nach der Prüfung von .htaccess und der Datenbank nicht finden, wenn die Weiterleitung nach der Säuberung zurückkehrt, wenn Ihr Hoster die Seite gesperrt hat oder wenn Kunden durch Ihre Seiten gehen und möglicherweise auf schädliche Seiten geleitet wurden. Ein schriftlicher Bericht über die Funde hilft auch, wenn Sie Ihre Kunden informieren müssen.",
    "included": "Wir vergleichen Ihre Dateien mit sauberen Originalen, entfernen eingeschleuste Skripte und Rewrite-Regeln, prüfen die Optionen siteurl und home, suchen nach der Backdoor und unbekannten Administratorkonten, säubern die Datenbank und setzen Schlüssel und Passwörter neu. Wir prüfen dann die Adresse gegen Google Safe Browsing und geben Ihnen einen schriftlichen Bericht. Wo wir nicht sicher sein können, dass eine Datei sicher ist, sagt der Bericht das klar. Wir behaupten nicht, dass eine Seite nie wieder befallen werden kann."
+  },
+  "hacked-again": {
+   "nav": "Wieder gehackt",
+   "h1": "WordPress nach der Bereinigung erneut gehackt: Warum die Infektion immer wiederkehrt",
+   "meta": "Ihre WordPress-Seite wurde gereinigt und war wenige Tage später erneut infiziert. Die üblichen Ursachen (Backdoors, fremde Admin-Konten, alte Passwörter) und wie Sie sie dauerhaft schließen.",
+   "intro": "Sie haben die Malware entfernt, die Warnung ist verschwunden, und wenige Tage später sind dieselbe Weiterleitung, die Spam-Seiten oder unbekannte Dateien wieder da. Eine zweite Infektion bedeutet fast nie Pech. Sie bedeutet, dass die erste Bereinigung den sichtbaren Schaden beseitigt, den Weg hinein aber offengelassen hat.",
+   "causes": [
+    "Eine Backdoor-Datei wurde übersehen, oft eine kleine PHP-Datei mit unauffälligem Namen in wp-content/uploads, einem Plugin-Ordner oder einem Must-Use-Plugin-Ordner, über die der Angreifer alles erneut hochladen kann.",
+    "Das Plugin oder Theme mit der Sicherheitslücke, die den ersten Angriff ermöglicht hat, ist noch installiert und noch veraltet, sodass dieselbe Lücke erneut ausgenutzt wird.",
+    "Ein vom Angreifer angelegtes Administratorkonto wurde nicht entfernt, oder ein echtes Kontopasswort wurde von einer anderen geleakten Seite wiederverwendet.",
+    "Das Hosting-, FTP-, SSH- oder Datenbankpasswort wurde nie geändert, und die Keys und Salts in wp-config.php sind noch die alten, sodass gestohlene Sessions gültig bleiben.",
+    "Eine andere Seite auf demselben Hosting-Konto ist infiziert und steckt Ihre Seite erneut an, was passiert, wenn mehrere Seiten ein Konto ohne Isolation teilen.",
+    "Ein geplanter Task (WP-Cron-Eintrag oder Server-Cronjob) oder eine Datenbankoption installiert den schädlichen Code alle paar Stunden neu ein."
+   ],
+   "steps": [
+    "Setzen Sie die Seite in den Wartungsmodus und kopieren Sie Dateien und Datenbank offline, damit Sie die neue Infektion mit der ersten vergleichen können.",
+    "Listen Sie PHP-Dateien auf, die in den letzten 30 Tagen geändert oder erstellt wurden, und jede PHP-Datei in wp-content/uploads, in der keine enthalten sein sollte. Prüfen Sie auch wp-content/mu-plugins, das viele Betreiber nie öffnen.",
+    "Vergleichen Sie WordPress Core, Plugins und Theme mit frischen Downloads derselben Versionen und löschen Sie jede Datei, die nicht übereinstimmt oder nicht dorthin gehört.",
+    "Entfernen Sie unter Benutzer jeden Administrator, den Sie nicht zuordnen können. Prüfen Sie in der Datenbank wp_users und wp_usermeta auf Konten, die im Dashboard nicht angezeigt werden.",
+    "Prüfen Sie die geplanten Tasks. Suchen Sie in der Cron-Option von wp_options nach Hooks, die Sie nicht erkennen, und im Hosting-Panel nach Cronjobs, die curl, wget oder ein unbekanntes Skript aufrufen.",
+    "Aktualisieren oder entfernen Sie jedes Plugin und Theme mit einer bekannten Sicherheitslücke und löschen Sie diejenigen, die Sie nicht mehr nutzen, auch inaktive.",
+    "Ändern Sie jedes Passwort (WordPress, Hosting, FTP, SSH, Datenbank), erzeugen Sie die Keys und Salts in wp-config.php neu und prüfen Sie die anderen Seiten auf demselben Hosting-Konto."
+   ],
+   "faq": [
+    [
+     "Wie lange gilt eine gereinigte Seite als sicher?",
+     "Es gibt keine feste Frist. Ein sinnvoller Check ist, geänderte Dateien und Administratorkonten einige Wochen nach der Bereinigung zu beobachten. Eine Seite, die in diesem Zeitraum unverändert bleibt und keine veraltete Komponente hat, ist deutlich besser aufgestellt."
+    ],
+    [
+     "Kann die Wiederherstellung eines Backups die Infektion entfernen?",
+     "Nur wenn das Backup vor dem ersten Angriff erstellt wurde und Sie den Einstiegspunkt ebenfalls schließen. Ein Backup von nach dem Angriff stellt auch die Backdoor wieder her. Gleichen Sie das Backupdate mit dem ersten Anzeichen des Problems ab."
+    ],
+    [
+     "Verhindert ein Security-Plugin eine zweite Infektion?",
+     "Ein Scanner kann Änderungen erkennen, aber er beseitigt weder eine ungepatchte Sicherheitslücke noch ein gestohlenes Passwort. Betrachten Sie ihn als Alarmanlage, nicht als Lösung."
+    ],
+    [
+     "Ist mein Hoster für die Reinfektion verantwortlich?",
+     "Manchmal. Wenn mehrere Seiten ein Konto teilen, kann sich eine Infektion auf einer vergessenen Seite ausbreiten. Fragen Sie Ihren Hoster, ob Ihre Seite isoliert ist, und löschen Sie Seiten, die Sie nicht mehr nutzen."
+    ],
+    [
+     "Können Sie versprechen, dass es nie wieder passiert?",
+     "Das kann niemand. Was wir tun können: nicht nur den sichtbaren Schaden, sondern auch den Einstiegspunkt suchen und Ihnen offen sagen, was ungewiss bleibt."
+    ]
+   ],
+   "signs": [
+    "Dieselbe schädliche Weiterleitung, Spam-Seite oder Warnung kehrt wenige Tage nach einer Bereinigung zurück.",
+    "Dateien, die Sie gelöscht haben, tauchen wieder auf, oder neue PHP-Dateien erscheinen in Upload- oder Plugin-Ordnern.",
+    "Ein Administratorkonto, das Sie entfernt haben, ist zurück, oder neue erscheinen.",
+    "Ihr Hoster oder Google markiert die Seite erneut, oder Ihr Hoster sperrt sie ein zweites Mal."
+   ],
+   "pro": "Ein Profi lohnt sich, wenn die Infektion nach einer Bereinigung zurückgekehrt ist, denn der fehlende Schritt ist meist die Suche nach der Backdoor und dem Einstiegspunkt, und genau dort helfen zweite Augen am meisten. Er lohnt sich auch, wenn der Hoster die Seite zweimal gesperrt hat oder Kundendaten betroffen sein könnten.",
+   "included": "Wir vergleichen Ihre Dateien mit sauberen Originalen, suchen gezielt nach der Backdoor und unbekannten Administratorkonten, prüfen geplante Tasks und Datenbankoptionen, die Code neu installieren, entfernen die eingeschleusten Dateien und setzen Keys und Passwörter zurück. Anschließend prüfen wir die Adresse gegen Google Safe Browsing und geben Ihnen einen schriftlichen Bericht. Wo wir nicht sicher sein können, dass eine Datei sicher ist, sagt der Bericht das offen. Wir behaupten nicht, dass eine Seite nie wieder infiziert werden kann."
   }
  }
 }

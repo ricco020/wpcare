@@ -511,6 +511,59 @@
    ],
    "pro": "Een professional is het waard als je de code niet kunt vinden na het controleren van .htaccess en de database, als de redirect na het opschonen terugkeert, als je host de site heeft geblokkeerd, of als klanten via jouw pagina's gaan en mogelijk naar schadelijke sites zijn gestuurd. Een schriftelijk verslag van wat is gevonden helpt ook als je je klanten moet informeren.",
    "included": "Wij vergelijken je bestanden met schone originelen, verwijderen geïnjecteerde scripts en rewrite-regels, controleren de opties siteurl en home, zoeken naar de backdoor en naar onbekende beheerdersaccounts, reinigen de database en resetten keys en wachtwoorden. Daarna controleren we het adres tegen Google Safe Browsing en krijg je een schriftelijk rapport. Waar we niet zeker kunnen zijn dat een bestand veilig is, staat dat eerlijk in het rapport. Wij beloven niet dat een site nooit meer geïnfecteerd kan raken."
+  },
+  "hacked-again": {
+   "nav": "Opnieuw gehackt",
+   "h1": "WordPress opnieuw gehackt na opschoning: waarom de infectie steeds terugkomt",
+   "meta": "Je WordPress-site is schoongemaakt en binnen enkele dagen opnieuw geïnfecteerd. De gebruikelijke oorzaken (backdoors, onbekende admins, oude wachtwoorden) en hoe je ze definitief sluit.",
+   "intro": "Je hebt de malware verwijderd, de waarschuwing verdween, en enkele dagen later is dezelfde redirect, spampagina of onbekende bestanden weer terug. Een tweede infectie betekent vrijwel nooit pech. Het betekent dat de eerste schoonmaak de zichtbare schade verwijderde, maar de toegangsweg liet staan.",
+   "causes": [
+    "Er is een backdoorbestand achtergebleven, vaak een klein PHP-bestand met een onschuldige naam in wp-content/uploads, een pluginmap of een must-use pluginmap, waarmee de aanvaller alles opnieuw kan uploaden.",
+    "De kwetsbare plugin of het kwetsbare thema dat de eerste inbraak mogelijk maakte, staat er nog steeds en is nog steeds verouderd, waardoor hetzelfde gat opnieuw wordt gebruikt.",
+    "Een door de aanvaller aangemaakt beheerdersaccount is niet verwijderd, of een wachtwoord van een echt account is hergebruikt van een andere gelekte site.",
+    "Het wachtwoord van de hosting, FTP, SSH of de database is nooit gewijzigd, en de keys en salts in wp-config.php zijn nog de oude, waardoor gestolen sessies geldig blijven.",
+    "Een andere site op hetzelfde hostingaccount is geïnfecteerd en besmet de jouwe opnieuw, wat gebeurt wanneer meerdere sites één account delen zonder isolatie.",
+    "Een geplande taak (WP-Cron-item of server-cronjob) of een database-optie installeert de schadelijke code elke paar uur opnieuw."
+   ],
+   "steps": [
+    "Zet de site in onderhoudsmodus en kopieer bestanden en database offline, zodat je de nieuwe infectie kunt vergelijken met de eerste.",
+    "Maak een lijst van PHP-bestanden die in de laatste 30 dagen zijn gewijzigd of aangemaakt, en van elk PHP-bestand in wp-content/uploads, waar er geen mogen staan. Controleer ook wp-content/mu-plugins, een map die veel eigenaren nooit openen.",
+    "Vergelijk de WordPress core, plugins en het thema met verse downloads van dezelfde versies en verwijder elk bestand dat niet overeenkomt of er niet thuishoort.",
+    "Verwijder bij Gebruikers elke beheerder die je niet kunt plaatsen. Controleer in de database wp_users en wp_usermeta op accounts die niet in het dashboard verschijnen.",
+    "Controleer geplande taken. Bekijk de cron-optie in wp_options op hooks die je niet herkent, en je hostingpaneel op cronjobs die curl, wget of een onbekend script aanroepen.",
+    "Werk elke plugin en elk thema met een bekende kwetsbaarheid bij of verwijder ze, en verwijder degene die je niet meer gebruikt, inclusief inactieve.",
+    "Wijzig elk wachtwoord (WordPress, hosting, FTP, SSH, database), genereer nieuwe keys en salts in wp-config.php, en controleer andere sites op hetzelfde hostingaccount."
+   ],
+   "faq": [
+    [
+     "Hoe lang duurt het voordat een schoongemaakte site als veilig geldt?",
+     "Er is geen vaste termijn. Een nuttige controle is het monitoren van gewijzigde bestanden en beheerdersaccounts gedurende enkele weken na de schoonmaak. Een site die in die periode ongewijzigd blijft en geen verouderd onderdeel heeft, staat er veel beter voor."
+    ],
+    [
+     "Kan het terugzetten van een backup de infectie verwijderen?",
+     "Alleen als de backup ouder is dan de eerste inbraak, en als je de toegangsweg ook sluit. Een backup die na de inbraak is gemaakt, herstelt de backdoor mee. Vergelijk de backupdate met het eerste teken van het probleem."
+    ],
+    [
+     "Voorkomt een beveiligingsplugin een tweede infectie?",
+     "Een scanner kan wijzigingen detecteren, maar verwijdert geen onherstelde kwetsbaarheid of gestolen wachtwoord. Beschouw het als een alarm, niet als de oplossing."
+    ],
+    [
+     "Is mijn host verantwoordelijk voor de herinfectie?",
+     "Soms. Als meerdere sites één account delen, kan een infectie op een vergeten site zich verspreiden. Vraag je host of je site geïsoleerd is, en verwijder sites die je niet meer gebruikt."
+    ],
+    [
+     "Kunnen jullie beloven dat het nooit meer gebeurt?",
+     "Dat kan niemand. Wat we wel kunnen doen, is zoeken naar de toegangsweg en niet alleen naar de zichtbare schade, en je eerlijk vertellen wat onzeker blijft."
+    ]
+   ],
+   "signs": [
+    "Dezelfde schadelijke redirect, spampagina of waarschuwing keert binnen enkele dagen na een schoonmaak terug.",
+    "Bestanden die je verwijderde verschijnen opnieuw, of er duiken nieuwe PHP-bestanden op in uploads of pluginmappen.",
+    "Een beheerdersaccount dat je verwijderde is terug, of er verschijnen nieuwe.",
+    "Je host of Google markeert de site opnieuw, of je host schorst hem voor de tweede keer."
+   ],
+   "pro": "Een professional is het waard wanneer de infectie na één schoonmaak terugkeerde, omdat de ontbrekende stap meestal het zoeken naar de backdoor en de toegangsweg is, en dat is waar een tweede paar ogen het meest helpt. Het is ook het waard wanneer je host de site twee keer heeft geschorst of wanneer klantgegevens in het geding kunnen zijn.",
+   "included": "We vergelijken je bestanden met schone originelen, zoeken specifiek naar de backdoor en naar onbekende beheerdersaccounts, controleren geplande taken en database-opties die code opnieuw installeren, verwijderen de geïnjecteerde bestanden en herstellen keys en wachtwoorden. Daarna controleren we het adres tegen Google Safe Browsing en krijg je een schriftelijk rapport. Waar we niet zeker kunnen zijn dat een bestand veilig is, staat dat er eerlijk in. We beweren niet dat een site nooit meer geïnfecteerd kan raken."
   }
  }
 }
