@@ -1,9 +1,9 @@
 const http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'public'),PORT=process.env.PORT||3000;
 const SITE=(process.env.SITE_URL||'').replace(/\/$/,'');
-const LANGS=['fr','en','es','de','it','pt'];
+const LANGS=['fr','en','es','de','it','pt','nl'];
 const T={'.html':'text/html;charset=utf-8','.xml':'application/xml','.txt':'text/plain;charset=utf-8','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript'};
-const MSG={fr:'Nettoyage WordPress Wpcare',en:'Wpcare WordPress cleanup',es:'Limpieza WordPress Wpcare',de:'Wpcare WordPress Bereinigung',it:'Pulizia WordPress Wpcare',pt:'Limpeza WordPress Wpcare'};
+const MSG={fr:'Nettoyage WordPress Wpcare',en:'Wpcare WordPress cleanup',es:'Limpieza WordPress Wpcare',de:'Wpcare WordPress Bereinigung',it:'Pulizia WordPress Wpcare',pt:'Limpeza WordPress Wpcare',nl:'Wpcare WordPress-reiniging'};
 function pick(h){for(const p of (h||'').split(',')){const l=p.trim().slice(0,2).toLowerCase();if(LANGS.includes(l))return l}return 'en'}
 async function checkout(req,res){let b='';for await(const c of req){b+=c;if(b.length>5000)break}
  const f=new URLSearchParams(b);const lang=LANGS.includes(f.get('lang'))?f.get('lang'):'en';const site=(f.get('site')||'').slice(0,200);

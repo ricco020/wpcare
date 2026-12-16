@@ -1,5 +1,5 @@
 # Wpcare
-WordPress malware cleanup, 299 EUR excl. VAT, maintenance 49 EUR/month. Languages: fr, en, es, de, it, pt.
+WordPress malware cleanup, 299 EUR excl. VAT, maintenance 49 EUR/month. Languages: fr, en, es, de, it, pt, nl.
 https://wpcarerescue.com/fr/
 https://wpcarerescue.com/fr/offer/
 https://wpcarerescue.com/fr/report/
@@ -72,3 +72,15 @@ https://wpcarerescue.com/pt/google-warning/
 https://wpcarerescue.com/pt/unknown-admin/
 https://wpcarerescue.com/pt/pharma-spam/
 https://wpcarerescue.com/pt/host-suspended/
+https://wpcarerescue.com/nl/
+https://wpcarerescue.com/nl/offer/
+https://wpcarerescue.com/nl/report/
+https://wpcarerescue.com/nl/start/
+https://wpcarerescue.com/nl/japanese-redirect/
+https://wpcarerescue.com/nl/critical-error/
+https://wpcarerescue.com/nl/malware/
+https://wpcarerescue.com/nl/hacked-site/
+https://wpcarerescue.com/nl/google-warning/
+https://wpcarerescue.com/nl/unknown-admin/
+https://wpcarerescue.com/nl/pharma-spam/
+https://wpcarerescue.com/nl/host-suspended/

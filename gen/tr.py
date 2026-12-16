@@ -1,5 +1,5 @@
 import json,subprocess,sys,re
-lang,name=sys.argv[1],{'fr':'French','de':'German','es':'Spanish','it':'Italian','pt':'European Portuguese'}[sys.argv[1]]
+lang,name=sys.argv[1],{'fr':'French','de':'German','es':'Spanish','it':'Italian','pt':'European Portuguese','nl':'Dutch'}[sys.argv[1]]
 d=json.load(open('content_en.json'))
 cases=list(d['cases'].items())
 chunks=[{'ui':d['ui']},{'cases':dict(cases[:3])},{'cases':dict(cases[3:6])},{'cases':dict(cases[6:])}]

@@ -1,0 +1,464 @@
+{
+ "ui": {
+  "brand": "Wpcare",
+  "nav_cases": "Symptomen",
+  "nav_offer": "Aanbod",
+  "nav_cta": "Maak mijn site schoon",
+  "hero_h1": "Gehackte WordPress site? Binnen 24 uur schoongemaakt voor 299 EUR.",
+  "hero_p": "Doorverwijzingen, spamlinks, kritieke fouten, waarschuwingen van Google. Wij vinden de besmetting, verwijderen die, sluiten de deur waar ze doorheen kwam, en geven u een schriftelijk rapport.",
+  "cta": "Start de schoonmaak",
+  "cta_sub": "299 EUR excl. btw, eenmalig. Onderhoud is optioneel.",
+  "offer_h1": "Eén prijs voor de schoonmaak. Optionele zorg daarna.",
+  "offer_clean": "Schoonmaak",
+  "offer_clean_price": "299 EUR excl. btw, eenmalig",
+  "offer_clean_list": [
+   "Verwijderen van malware en backdoors uit bestanden en database",
+   "Verwijderen van onbekende admin gebruikers en kwaadaardige plugins",
+   "Reset van wachtwoorden, keys en salts",
+   "Schoongemaakte site gecontroleerd tegen Google Safe Browsing",
+   "Schriftelijk rapport van wat er gevonden en opgelost is"
+  ],
+  "offer_care": "Onderhoud",
+  "offer_care_price": "49 EUR excl. btw per maand",
+  "offer_care_list": [
+   "Updates van core, thema en plugins na een backup",
+   "Dagelijkse off-site backups",
+   "Monitoring van uptime en bestandswijzigingen",
+   "Herstel bij hervallen inbegrepen zolang u ingeschreven bent"
+  ],
+  "offer_note": "Niet inbegrepen: garanties op herstel van verloren rankings, herontwerp, het schrijven van content. Wij zeggen vooraf wat we wel en niet kunnen, voordat u betaalt.",
+  "symptoms_h2": "Vind uw symptoom",
+  "related": "Gerelateerde symptomen",
+  "faq": "Vragen",
+  "steps": "Wat wij doen, stap voor stap",
+  "causes": "Veelvoorkomende oorzaken",
+  "footer": "Wpcare, WordPress malware cleanup. Prijzen in EUR excl. btw.",
+  "how_h2": "Hoe het werkt",
+  "how": [
+   "U geeft ons uw website adres en wat u ziet.",
+   "Wij controleren de toegangsmogelijkheden en bevestigen de prijs voordat er betaald wordt.",
+   "Wij maken schoon, beveiligen en testen. U krijgt het rapport."
+  ],
+  "lang": "Taal",
+  "order_h1": "Start uw schoonmaak",
+  "order_p": "Vul uw website adres in. U betaalt 299 EUR excl. btw per kaart via Stripe. Er wordt niets in rekening gebracht voordat u bevestigt.",
+  "order_url": "Uw website adres",
+  "order_btn": "Ga verder naar betaling",
+  "order_ok": "Aanvraag genoteerd. Betaallink volgt.",
+  "skip": "Direct naar de inhoud"
+ },
+ "cases": {
+  "japanese-redirect": {
+   "nav": "Japanse redirect",
+   "h1": "WordPress stuurt bezoekers door naar Japanse spampagina's",
+   "meta": "Je WordPress site stuur bezoekers of Google door naar Japanse winkelpagina's. Oorzaken, opruimstappen en wat je eerst moet controleren.",
+   "intro": "Bezoekers, of alleen mensen die via Google komen, belanden op Japanse winkel- of namaakpagina's. Zoekresultaten voor jouw domein tonen Japanse titels. Dit is de Japanese keyword hack, een veelvoorkomende WordPress-infectie.",
+   "causes": [
+    "Een verouderde of nulled plugin of theme bevatte een bestand waarmee een aanvaller PHP in je mappen kon schrijven.",
+    "Een gestolen of hergebruikt administrator- of FTP-wachtwoord gaf iemand directe toegang om bestanden te uploaden.",
+    "Spampagina's werden gegenereerd door een script in wp-content/uploads of een verborgen map en daarna gepubliceerd via een nep-sitemap.",
+    "Rewrite-regels of een kleine PHP-include worden pas actief als de bezoeker via een zoekmachine komt, en daarom ziet de eigenaar het probleem zelden zelf."
+   ],
+   "steps": [
+    "Kopieer de volledige site en de database eerst naar een offline locatie voordat je iets verandert. Als de infectie zich verder verspreidt, wil je een nauwkeurig verslag hebben van wat er stond.",
+    "Open .htaccess in de hoofdmap. Zoek naar lange reeksen rewrite-regels die HTTP_REFERER of een lijst met zoekmachinenamen noemen. Heb jij ze niet toegevoegd, dan horen ze daar niet thuis.",
+    "Vergelijk wp-config.php, index.php en functions.php met een schone kopie van dezelfde WordPress-versie. Alles wat base64-strings decodeert of eval aanroept is verdacht.",
+    "Open de sitemap en de uploads-map. Verwijder PHP-bestanden in uploads en verwijder elk sitemapbestand dat je niet zelf hebt aangemaakt.",
+    "Zoek in de database in wp_posts en wp_options naar Japanse tekens of links naar onbekende winkels. Verwijder spamberichten, maar maak eerst een dump.",
+    "Wijzig alle wachtwoorden, genereer de keys en salts in wp-config.php opnieuw en verwijder administrator-accounts die je niet kunt plaatsen.",
+    "Vervang de WordPress-kern, plugins en theme door verse downloads. Dien daarna in Search Console de schone sitemap in en vraag een herbeoordeling aan van het beveiligingsprobleem als daar een genoemd wordt."
+   ],
+   "faq": [
+    [
+     "Waarom zie ik de Japanse pagina's alleen via Google?",
+     "De malafide code controleert meestal de referrer of de user agent. Zoekmachinebezoekers en crawlers zien spam, alle anderen, jij dus ook, een normale pagina."
+    ],
+    [
+     "Verdwijnen de Japanse resultaten uit Google?",
+     "Zodra de pagina's een 404 of 410 teruggeven, verwijdert Google ze geleidelijk. Hoe lang dat duurt hangt af van het aantal geïndexeerde URL's, en niemand kan een precieze datum geven."
+    ],
+    [
+     "Is het verwijderen van de spamberichten genoeg?",
+     "Nee. De spam is het symptoom. Blijft de toegang, meestal een kwetsbare plugin of een gestolen wachtwoord, open, dan worden de berichten opnieuw aangemaakt."
+    ],
+    [
+     "Kan ik gewoon de backup van vorige maand terugzetten?",
+     "Alleen als je zeker weet dat de infectie ná die backup is begonnen. Anders zet je de malware samen met de inhoud terug. Controleer de backup eerst op dezelfde signalen."
+    ],
+    [
+     "Moet ik mijn sitemap-plugin uitschakelen?",
+     "Zet hem uit tijdens het opruimen en genereer daarna een verse sitemap. Zo voorkom je dat Google opnieuw spamadressen aangereikt krijgt."
+    ]
+   ],
+   "signs": [
+    "Zoekresultaten voor je eigen domein tonen Japanse producttitels, merknamen of winkelomschrijvingen, ook al heb je die nooit geschreven.",
+    "Je opent de site direct en alles ziet er normaal uit, maar een zoekresultaat in Google stuur je naar een vreemde winkel of een nep-kortingspagina.",
+    "Search Console toont een plotselinge stijging van geïndexeerde pagina's, vaak duizenden, met URL's van willekeurige cijfers of query-strings zoals ?p=123456.",
+    "Een site:-zoekopdracht op je domein toont pagina's die je niet herkent, en de sitemap bevat adressen die je theme nooit heeft aangemaakt."
+   ],
+   "pro": "Schakel iemand in als de spam binnen enkele dagen na je schoonmaakactie terugkeurt, als je bestanden op meerdere plekken vindt die je niet kunt verklaren, of als de database tienduizenden spamberichten bevat die lastig van echte inhoud te onderscheiden zijn. Een herinfectie betekent bijna altijd dat er een backdoor is gemist, en dat zijn met het blote oog de moeilijkste dingen om te vinden.",
+   "included": "Bij deze infectie doorzoeken we elk bestand op vervalsde PHP en rewrite-regels, verwijderen we spamberichten en nep-sitemapvermeldingen uit de database, sluiten we de gevonden toegang af en zetten we alle keys opnieuw. Daarna ontvang je een schriftelijk rapport met elk bestand en elk record dat we hebben aangepast. We beloven niet dat Google je oude rankings teruggeeft, want dat bepaalt Google, niet wij."
+  },
+  "critical-error": {
+   "nav": "Kritieke fout",
+   "h1": "Er heeft zich een kritieke fout voorgedaan op deze website",
+   "meta": "WordPress toont een melding van een kritieke fout. Hoe je de oorzaak vindt, wanneer het een hack is en wanneer een plugin-conflict.",
+   "intro": "De voorpagina of het beheer toont de melding dat er zich een kritieke fout heeft voorgedaan op deze website. WordPress stuurt ook een e-mail naar het beheeradres met een link naar de herstelmodus.",
+   "causes": [
+    "Een plugin- of theme-update is niet compatibel met jouw PHP-versie, waardoor één bestand een fatale fout geeft.",
+    "De site raakte zonder geheugen tijdens het laden van een zware plugin, en PHP stopte halverwege.",
+    "Een bestand is tijdens een overdracht afgebroken, waardoor een PHP-bestand een syntaxfout bevat.",
+    "Er is malafide code aan een bestand toegevoegd met daarin een fout, waardoor de pagina niet meer draait. In dat geval is de fout een bijwerking van een aanval."
+   ],
+   "steps": [
+    "Lees de e-mail die WordPress naar het beheeradres stuurde. Daarin staat welke plugin of theme faalde en staat een privaat herstellink.",
+    "Open die link en log in. De herstelmodus zet de falende plugin stil zodat je bij het dashboard kunt.",
+    "Is er geen e-mail gekomen, maak dan via FTP of de bestandsbeheerder verbinding en bekijk wp-content/debug.log nadat je define('WP_DEBUG_LOG', true); aan wp-config.php hebt toegevoegd.",
+    "De logregel eindigt met een bestandspad en een regelnummer. De mapnaam in dat pad vertelt je welke plugin of theme verantwoordelijk is.",
+    "Hernoem die map, bijvoorbeeld door -off aan de naam toe te voegen. WordPress negeert hem dan en de site laadt meestal weer gewoon.",
+    "Controleer de PHP-versie in het paneel van je host. Veel pluginfouten verdwijnen zodra je één versie omhoog of omlaag gaat.",
+    "Voordat je iets opnieuw activeert, kijk je naar het bestand waar de fout naartoe wees. Bevat het vervormde code die jij niet schreef, behandel de zaak dan als infectie en niet als compatibiliteitsprobleem."
+   ],
+   "faq": [
+    [
+     "Komt een kritieke fout altijd door een hack?",
+     "Nee. De meeste worden veroorzaakt door een incompatibele update of een gewijzigde PHP-versie. De controle die telt is of het falende bestand code bevat die jij niet hebt geschreven."
+    ],
+    [
+     "Ik kan de voorkant noch het dashboard bereiken. Wat nu?",
+     "Gebruik FTP of de bestandsbeheerder van je host. De map plugins hernoemen naar plugins-off zet alle plugins in één keer uit, wat de site vaak terugbrengt zodat je de schuldige kunt opsporen."
+    ],
+    [
+     "Verliest de site hierbij gegevens?",
+     "De database blijft meestal onaangeroerd. De fout stopt PHP, hij wist geen berichten of orders."
+    ],
+    [
+     "Welke PHP-versie moet ik gebruiken?",
+     "De versie die je theme en plugins als ondersteund vermelden. Controleer elke pluginpagina in plaats van te gokken, want het juiste antwoord verschilt per site."
+    ],
+    [
+     "De herstel-e-mail is nooit aangekomen. Waarom?",
+     "Mail van WordPress belandt vaak in spam of gaat naar een oud beheeradres. Je kunt de oorzaak nog steeds lezen in debug.log."
+    ]
+   ],
+   "signs": [
+    "De voorkant van de site en het dashboard tonen beide de melding 'Er heeft zich een kritieke fout voorgedaan op deze website'.",
+    "Je ontvangt een e-mail van WordPress met als onderwerp 'Your Site is Experiencing a Technical Issue' en een link naar de herstelmodus.",
+    "Alleen sommige pagina's falen, bijvoorbeeld de afrekenpagina of een pagina die een specifieke plugin gebruikt, terwijl de homepage nog laadt.",
+    "Er verschijnt een wit scherm nadat je een plugin hebt bijgewerkt, het theme hebt gewisseld of de PHP-versie in je hostingpaneel hebt veranderd."
+   ],
+   "pro": "Vraag hulp als het logboek niets bruikbaars toont, als de fout telkens terugkeurt zodra je een plugin activeert die je nodig hebt, of als het bestand dat in de fout genoemd wordt code bevat die je niet herkent. Het tweede geval telt: een kapotte site die ook door een aanvaller is gewijzigd vraagt om een beveiligingsschoonmaak en niet alleen om een pluginwissel.",
+   "included": "Bij een kritieke fout zoeken we het falende bestand op, bepalen we of de oorzaak gewone incompatibiliteit is of geïnjecteerde code, en herstellen we de site in beide gevallen. Vinden we malware, dan geldt de volledige schoonmaak van 299 EUR en eindigt die met een schriftelijk rapport. Is de oorzaak een onschuldig conflict, dan melden we dat in het rapport en leggen we uit hoe een herhaling te voorkomen is."
+  },
+  "malware": {
+   "nav": "Malware gevonden",
+   "h1": "Malware gevonden op je WordPress site",
+   "meta": "Een scanner of je host meldt malware in WordPress. Wat dat betekent en hoe een echte schoonmaak werkt.",
+   "intro": "Een beveiligingsplugin, je host of een externe scanner meldt malware. Soms ziet de site er nog normaal uit terwijl er code op de achtergrond draait.",
+   "causes": [
+    "Een plugin of theme met een bekend lek kreeg geen updates, en bots misbruiken zulke lekken automatisch.",
+    "Premium plugins die van informele sites zijn gedownload bevatten verborgen code van de persoon die ze verspreidde.",
+    "Een wachtwoord was zwak, hergebruikt vanuit een andere gelekte dienst of getypt op een geïnfecteerde computer.",
+    "Een andere site op hetzelfde gedeelde account was eerder geïnfecteerd, en de infectie sloeg over via gedeelde bestandsrechten."
+   ],
+   "steps": [
+    "Zet de site in onderhoudsmodus of blokkeer de openbare toegang, zodat bezoekers tijdens je werk geen schadelijke pagina's meer te zien krijgen.",
+    "Maak een offline kopie van bestanden en database en wijzig daarna de wachtwoorden van hosting, FTP, database en WordPress vanaf een computer die je vertrouwt.",
+    "Download verse kopieën van WordPress, je plugins en je theme van hun officiële bronnen. Vergelijk de bestandslijsten met de live site en noteer elk extra bestand.",
+    "Verwijder de extra bestanden. Let vooral op PHP in wp-content/uploads, bestanden die heten als afbeeldingen maar eindigen op .php, en recent gewijzigde bestanden in de kernmappen.",
+    "Controleer de gebruikerstabel op administrators die je niet hebt aangemaakt en verwijder ze. Bekijk de geplande taken en de lijst met actieve plugins.",
+    "Overschrijf de kern, plugins en theme met de verse kopieën. Kopieer niets terug uit de geïnfecteerde mappen behalve de media in uploads, nadat je die hebt gescand.",
+    "Scan opnieuw met een tweede tool en controleer daarna je adres op Google Safe Browsing. Verschijnt er een waarschuwing, vraag dan een herbeoordeling aan zodra de site schoon is."
+   ],
+   "faq": [
+    [
+     "Hoe is malware op mijn site terechtgekomen?",
+     "Meestal via een verouderde plugin, een nulled premium plugin of een zwak wachtwoord. Het schoonmaakrapport vertelt je welke toegang we hebben gevonden, als we er een vinden."
+    ],
+    [
+     "Is het verwijderen van de geïnfecteerde bestanden genoeg?",
+     "Zelden. Aanvallers laten meerdere verborgen kopieën achter en een weg terug naar binnen. Ruim je alleen het zichtbare bestand op, dan komt de infectie vaak terug."
+    ],
+    [
+     "Zet mijn host het account weer aan?",
+     "Hosts beslissen volgens hun eigen voorwaarden. Een schone scan en een kort schriftelijk verslag van het werk helpen meestal, en voor dat doel leveren wij het rapport aan."
+    ],
+    [
+     "Moet ik mijn bezoekers informeren?",
+     "Als persoonsgegevens mogelijk zijn blootgesteld, kan melding verplicht zijn onder regels zoals de AVG. Wij beschrijven wat we hebben gevonden, en jij beslist met de feiten in handen."
+    ],
+    [
+     "Kan een beveiligingsplugin dit alleen oplossen?",
+     "Een scanner kan bestanden markeren, maar niet altijd zeggen waarom ze er stonden of of er nog een backdoor is. Het helpt, het vervangt geen controle door een mens."
+    ],
+    [
+     "Hoe lang duurt de schoonmaak?",
+     "Dat hangt af van de omvang van de site en het aantal geïnfecteerde bestanden. Wij geven geen vaste tijd, want de omvang van de infectie is onbekend tot we hebben gekeken."
+    ]
+   ],
+   "signs": [
+    "Je hostingbedrijf schorst het account of stuurt een bericht dat er malafide bestanden zijn gevonden.",
+    "Bezoekers zien een rode browserwaarschuwing, of antivirussoftware op hun apparaten blokkeert je pagina's.",
+    "De site verstuurt spammail die jij niet schreef, en je mailserver duikt op op blocklists.",
+    "Bestanden veranderen vanzelf, je vindt nieuwe PHP-bestanden met willekeurige namen, of het CPU-gebruik stijgt zonder meer verkeer."
+   ],
+   "pro": "Een professional is het waard als je host de site al heeft geschorst, als je originele bestanden niet van geïnjecteerde kunt onderscheiden, of als klantgegevens mogelijk zijn blootgesteld. Verwerk je betalingen of persoonsgegevens, dan zijn een zorgvuldige schoonmaak en een schriftelijk verslag van wat er is gebeurd ook nuttig voor je eigen wettelijke verplichtingen.",
+   "included": "Wij vergelijken je bestanden met schone originelen, verwijderen geïnjecteerde code, zoeken naar de backdoor die de toegang mogelijk maakte, reinigen de database en zetten keys en wachtwoorden opnieuw. Daarna controleren we het adres op Google Safe Browsing en krijg je een schriftelijk rapport. Waar we niet zeker weten dat een bestand veilig is, staat dat gewoon in het rapport. Wij claimen niet dat een site nooit meer geïnfecteerd kan raken."
+  },
+  "hacked-site": {
+   "nav": "Gehackte site",
+   "h1": "Mijn WordPress site is gehackt, wat nu",
+   "meta": "Eerste stappen na een WordPress hack en wat een professionele schoonmaak inhoudt.",
+   "intro": "Je pagina's zijn vervangen, de inhoud is aangepast of je kunt niet meer inloggen. De eerste uren tellen: beperk de schade en verwijder daarna de oorzaak.",
+   "causes": [
+    "Een zwak of hergebruikt wachtwoord is geraden of afkomstig uit een datalek.",
+    "Een plugin met een publiek bekende kwetsbaarheid liet een aanvaller een bestand uploaden zonder in te loggen.",
+    "Een gecompromitteerd e-mailaccount stelde de aanvaller in staat je WordPress wachtwoord te resetten.",
+    "Je hostingpaneel of FTP account is benaderd met gestolen inloggegevens."
+   ],
+   "steps": [
+    "Blijf kalm en verwijder niet meteen alles. Noteer eerst wat je ziet en maak screenshots, want die helpen later bij Google en je host.",
+    "Neem contact op met je host en vraag of ze een schone backup hebben van vóór de datum waarop de wijzigingen begonnen. Vraag ook om het access log van die periode.",
+    "Wijzig eerst het wachtwoord van je e-mailaccount en daarna van hosting, FTP, de database en WordPress. Een aanvaller die je e-mail beheert, kan elke andere wijziging ongedaan maken.",
+    "Kun je het dashboard nog bereiken, controleer dan Users en verwijder accounts die niet van jou zijn. Open daarna Plugins en verwijder alles wat je niet herkent.",
+    "Kun je niet inloggen, maak dan een nieuwe administrator aan direct in de database via phpMyAdmin en gebruik die om de site te controleren.",
+    "Update de core, plugins en het thema. Een bekende kwetsbaarheid die blijft zitten, laat de aanvaller meteen weer binnen.",
+    "Doorzoek de bestanden op recente wijzigingen en op code die strings decodeert. Verwijder die code, draai daarna een scan en beoordeel de site in Google Search Console."
+   ],
+   "faq": [
+    [
+     "Moet ik meteen een backup terugzetten?",
+     "Alleen na controle van de datum. Een backup die is gemaakt nadat de aanvaller binnenkwam, zet het probleem samen met de inhoud terug."
+    ],
+    [
+     "De aanvaller heeft mijn wachtwoord gewijzigd. Kunnen jullie nog helpen?",
+     "Ja. Toegang kan worden herwonnen via het hostpaneel of de database, en daarom vragen we die gegevens op via een veilig kanaal."
+    ],
+    [
+     "Moet ik mijn klanten waarschuwen?",
+     "Als accounts, bestellingen of persoonsgegevens bereikbaar waren, kan een waarschuwing wettelijk verplicht zijn in jouw land. Vraag bij twijfel een jurist."
+    ],
+    [
+     "Komt de hack terug?",
+     "Dat kan, zolang de oorspronkelijke toegangsweg open blijft. Daarom benoemt het rapport wat we hebben aangetroffen en wat je up-to-date moet houden."
+    ],
+    [
+     "Is mijn e-mailaccount ook in gevaar?",
+     "Dat kan, als hetzelfde wachtwoord is gebruikt. Wijzig het eerst en schakel verificatie in twee stappen in waar dat wordt aangeboden."
+    ]
+   ],
+   "signs": [
+    "De homepage is vervangen door een bericht van een aanvaller of door een pagina met inhoud die er niet hoort.",
+    "Je kunt niet meer inloggen en de e-mail om je wachtwoord te resetten komt nooit aan of gaat naar een ander adres.",
+    "Er verschijnen nieuwe administrator accounts, berichten of pagina's die niemand in je team heeft aangemaakt.",
+    "Links in je pagina's wijzen nu naar casino, pil of pornosites die je nooit hebt gekozen."
+   ],
+   "pro": "Vraag hulp als je buitengesloten bent, als je host de site niet herstelt, of als je signalen ziet dat de aanvaller ook bij andere accounts kon, zoals e-mail of betaalgereedschap. Tijd telt hier: hoe langer een gewijzigde site online blijft, hoe meer schade hij je bezoekers en je reputatie kan toebrengen.",
+   "included": "Wij herstellen de controle over de site, verwijderen de bestanden en accounts van de aanvaller, sluiten de toegangsweg af en herstellen vertrouwen met een schone scan. Het geschreven rapport somt de bevindingen en de genomen stappen op, zodat je je host, je verzekeraar of je eigen klanten kunt laten zien wat er is gebeurd. Wij garanderen geen positie in de zoekresultaten."
+  },
+  "google-warning": {
+   "nav": "Google waarschuwing",
+   "h1": "Misleidende site: waarschuwing van Google of Chrome op WordPress",
+   "meta": "Chrome toont een rode waarschuwing op je site. Waarom dat gebeurt en hoe je de waarschuwing laat verwijderen.",
+   "intro": "Bezoekers zien een rood scherm met de melding dat de site gevaarlijk of misleidend is. Search Console vermeldt mogelijk beveiligingsproblemen voor je property.",
+   "causes": [
+    "De crawler van Google vond malware, phishingpagina's of geïnjecteerde spamlinks op je domein.",
+    "Een bestand op je site, bijvoorbeeld een download of een script, is door Safe Browsing als schadelijk gemarkeerd.",
+    "Je site linkt naar, of laadt bronnen van, een ander domein dat zelf is gemarkeerd.",
+    "Een hack die inhoud voor jou verbergt maar wel aan crawlers toont, zodat jij nooit iets fout zag."
+   ],
+   "steps": [
+    "Open Search Console en lees het rapport over beveiligingsproblemen. Het noemt voorbeeld-URL's en dat zijn de eerste pagina's om te onderzoeken.",
+    "Haal die voorbeeld-URL's op zoals een crawler dat doet, bijvoorbeeld met een andere user agent, want de schadelijke inhoud kan voor jouw normale browser verborgen zijn.",
+    "Zoek de oorzaak op en verwijder die: geïnjecteerde scripts, spamlinks, ongewenste bestanden of redirects. De waarschuwing verdwijnt niet zolang daar nog iets van over is.",
+    "Controleer scripts van derden, advertenties en ingesloten widgets. Verwijder alles wat vanaf een domein laadt dat je niet vertrouwt.",
+    "Repareer de toegangsweg door software te updaten en wachtwoorden te resetten, zodat hetzelfde probleem na de beoordeling niet terugkomt.",
+    "Vink in het rapport over beveiligingsproblemen het vakje aan dat zegt dat je de problemen hebt opgelost en dien het verzoek tot herbeoordeling in. Beschrijf kort wat je hebt verwijderd.",
+    "Wacht op het antwoord van Google, dat meestal binnen enkele dagen komt, al geeft Google geen termijn. Verwijder de site ondertussen niet van je hosting."
+   ],
+   "faq": [
+    [
+     "Hoe lang doet Google over het verwijderen van de waarschuwing?",
+     "Google zegt dat beoordelingen enkele dagen tot een paar weken kunnen duren. Zonder garantie, en daarom is een grondige schoonmaak vóór het verzoek belangrijk."
+    ],
+    [
+     "Mijn site ziet er prima uit. Waarom dan een waarschuwing?",
+     "Schadelijke code is vaak alleen zichtbaar voor crawlers of voor bezoekers via zoekresultaten. Gebruik de voorbeeld-URL's in Search Console om te zien wat Google zag."
+    ],
+    [
+     "Kan ik de herbeoordeling meteen indienen?",
+     "Dat kan, maar een afgekeurd verzoek kost je tijd. Dien pas in als je elk probleem hebt verwijderd en de toegangsweg hebt dichtgezet."
+    ],
+    [
+     "Komen mijn rankings terug nadat de waarschuwing is opgeheven?",
+     "Vaak gedeeltelijk, maar niemand kan dat beloven. Rankings hangen af van veel factoren buiten de waarschuwing."
+    ],
+    [
+     "Verdwijnt de browserwaarschuwing op hetzelfde moment?",
+     "Die volgt meestal de Safe Browsing status, die wordt ververst na een geslaagde beoordeling. Andere browsers hebben soms iets meer tijd nodig."
+    ]
+   ],
+   "signs": [
+    "Chrome toont een volledige rode pagina met 'Deceptive site ahead' of 'The site ahead contains malware' voordat je pagina laadt.",
+    "In zoekresultaten staat 'This site may be hacked' of 'This site may harm your computer' onder je vermelding.",
+    "Search Console meldt een beveiligingsprobleem, zoals 'Hacked content' of 'Malware', in het gedeelte Beveiliging en handmatige acties.",
+    "Verkeer via Google daalt binnen enkele uren, terwijl directe bezoeken vergelijkbaar blijven."
+   ],
+   "pro": "Specialistische hulp is nuttig wanneer Search Console problemen meldt maar jij geen schadelijke code vindt, wanneer een eerste herbeoordeling is afgekeurd, of wanneer de waarschuwing blijft terugkomen. Een afgekeurde beoordeling betekent dat Google nog iets ziet. Wij zoeken het vanuit dezelfde hoek als een crawler.",
+   "included": "Bij een Google waarschuwing vinden we de inhoud die de waarschuwing veroorzaakte, ruimen die en de onderliggende infectie op en controleren daarna het adres met de Safe Browsing check. Je krijgt een geschreven rapport dat je kunt gebruiken voor het herbeoordelingsverzoek. De uitkomst van de beoordeling is de beslissing van Google. Wij beloven geen datum en geen specifieke ranking daarna."
+  },
+  "unknown-admin": {
+   "nav": "Onbekende admin user",
+   "h1": "Onbekende administrator verschenen in WordPress",
+   "meta": "Een WordPress admin user die jij niet hebt aangemaakt. Hoe je die veilig verwijdert en ontdekt hoe hij is toegevoegd.",
+   "intro": "In de gebruikerslijst staat een administrator die jij nooit hebt aangemaakt, of je eigen rol is verlaagd.",
+   "causes": [
+    "Een aanvaller gebruikte een kwetsbare plugin om een functie uit te voeren die direct gebruikers in de database aanmaakt.",
+    "Iemand logde in met een gestolen wachtwoord en voegde een tweede account toe om toegang te houden als jij het eerste wachtwoord wijzigt.",
+    "Een account van een voormalige ontwikkelaar of agency is nooit verwijderd en is sindsdien van eigenaar veranderd of buiten controle geraakt.",
+    "Een bot registreerde zichzelf op een site waar open registratie was aangezet met de standaardrol administrator of editor."
+   ],
+   "steps": [
+    "Noteer vóór het verwijderen van het account de gebruikersnaam, het e-mailadres, de aanmaakdatum en de laatste login. Bekijk in de database user_registered en de usermeta rijen van het account.",
+    "Controleer de lijst met administrators een voor een. Stel van elke resterende persoon vast dat het een echt lid van je team is.",
+    "Wijzig de rol van het onbekende account eerst naar Abonnee als je het voor analyse wilt bewaren, of verwijder het als je het bewijs niet nodig hebt.",
+    "Zoek in Plugins naar installaties die jij niet hebt gedaan en in het bestandssysteem naar bestanden met recente datums in wp-content en de hoofdmap van de site.",
+    "Bekijk de geplande taken. Aanvallers voegen vaak een taak toe die het account om de paar uur opnieuw aanmaakt.",
+    "Reset alle wachtwoorden, maak sessies ongeldig door de salts in wp-config.php te wijzigen en schakel verificatie in twee stappen in voor administrators.",
+    "Controleer onder Instellingen, Algemeen dat lidmaatschap uit staat of dat de standaardrol Abonnee is. Update daarna alles."
+   ],
+   "faq": [
+    [
+     "Kan ik de onbekende administrator gewoon verwijderen?",
+     "Dat kan, maar als het account terugkomt, is er nog een backdoor actief. Verwijderen alleen pakt alleen het symptoom aan."
+    ],
+    [
+     "Kan het een collega of een plugin zijn?",
+     "Ja, sommige plugins maken service accounts aan. Overleg met je team en bekijk de documentatie van de plugin voordat je iets verwijdert."
+    ],
+    [
+     "Hoe zie ik wanneer het account is toegevoegd?",
+     "Het veld user_registered in de tabel users toont het aanmaakmoment. Vergelijk het met bestandswijzigingen rond dezelfde datum."
+    ],
+    [
+     "Moet ik mijn eigen wachtwoord ook wijzigen?",
+     "Ja, en ook het wachtwoord van het e-mailadres dat aan het account gekoppeld is, want daarmee kan je WordPress login gereset worden."
+    ],
+    [
+     "Helpt verificatie in twee stappen hier?",
+     "Het voorkomt dat een gestolen wachtwoord genoeg is, maar het stopt geen account dat via een pluginfout is aangemaakt. De schoonmaak blijft nodig."
+    ]
+   ],
+   "signs": [
+    "In het scherm Users staat een administrator met een naam of e-mailadres die niemand in je team herkent.",
+    "Je ontvangt een melding dat een nieuw account is aangemaakt, of een wachtwoordreset die je niet hebt aangevraagd.",
+    "Instellingen, plugins of thema's zijn gewijzigd zonder dat iemand in team er iets aan heeft gedaan.",
+    "Het account heeft een generieke naam zoals 'support', 'wpadmin' of een reeks willekeurige letters."
+   ],
+   "pro": "Schakel een specialist in wanneer het account na verwijdering terugkomt, want dat bewijst dat er nog een backdoor is, wanneer je meerdere onbekende administrators hebt, of wanneer je ziet dat het account inhoud of instellingen heeft gewijzigd. In die gevallen verbergt het verwijderen van de gebruiker alleen het zichtbare deel van de inbraak.",
+   "included": "Wij traceren hoe het account is aangemaakt, verwijderen het en eventuele tweelingaccounts, vinden de code die het opnieuw aanmaakt en schonen aangetaste bestanden en opties op. We vervangen sleutels en wachtwoorden en geven je een geschreven rapport met de accountgegevens die we vonden en wat er is gedaan. Wij zeggen niet wie de aanvaller was, want het bewijs laat dat zelden toe."
+  },
+  "pharma-spam": {
+   "nav": "Pharma- en casinospam",
+   "h1": "Pharma- of casinospamlinks op WordPress",
+   "meta": "Verborgen links of pagina's over pillen en casino's op uw site. Zo ontdekt en verwijdert u ze.",
+   "intro": "In de zoekresultaten voor uw site verschijnen pagina's over pillen, casino's of leningen die u nooit hebt geschreven, of er duiken verborgen links op die alleen voor crawlers zichtbaar zijn.",
+   "causes": [
+    "Een kwetsbare plugin stelde een aanvaller in staat om content te injecteren in berichten, widgets of de footer van het thema.",
+    "Malicious code in de themabestanden toont verborgen links alleen wanneer een crawler de pagina opvraagt.",
+    "Toevoegingen aan de optiestabel in de database, die de spam bevatten en bij elke pagina worden geladen.",
+    "Oudere sites met achtergebleven thema's of plugins die niet meer worden onderhouden maar nog wel op de server staan en nog steeds bereikbaar zijn."
+   ],
+   "steps": [
+    "Bekijk de broncode van een pagina en zoek dan naar woorden als viagra, cialis of pharmacy, en naar CSS die tekst verbergt met een grote negatieve positie.",
+    "Haal de pagina op zoals Googlebot dat doet, met de URL-inspectie in Search Console, en vergelijk de gerenderde tekst met wat u in uw browser ziet.",
+    "Doorzoek de themamap, vooral footer.php, header.php en functions.php, op base64, eval, gzinflate of onbekende include-regels.",
+    "Zoek in de database in berichten, widgets en opties naar dezelfde woorden. Verwijder items zorgvuldig en maak eerst een dump van de tabel.",
+    "Verwijder thema's en plugins die u niet gebruikt. Ongebruikte code is een veelvoorkomende route voor dit soort injecties.",
+    "Wijzig alle wachtwoorden, werk alles bij en scan opnieuw. Controleer of de broncode van de pagina de verborgen tekst niet meer bevat.",
+    "Vraag Google via URL-inspectie om de belangrijkste pagina's opnieuw te crawlen en laat de cache de dagen erna verversen."
+   ],
+   "faq": [
+    [
+     "Waarom zie ik de pharmalinks niet op mijn pagina?",
+     "Ze worden verborgen met CSS of alleen aan crawlers getoond. De broncode inspecteren of de pagina als Googlebot ophalen maakt ze zichtbaar."
+    ],
+    [
+     "Krijgt mijn site hiervoor een penalty van Google?",
+     "Google kan getroffen pagina's lager positioneren of de site markeren als gehackt. Opschonen en een beoordeling aanvragen lost dit op."
+    ],
+    [
+     "Is het genoeg om de verdachte plugin te verwijderen?",
+     "Niet altijd. Bekijk ook het thema en de database, want de injectie kan blijven bestaan nadat de oorspronkelijke plugin weg is."
+    ],
+    [
+     "Hoe lang blijven de oude resultaten in Google staan?",
+     "Ze blijven staan tot Google de pagina's opnieuw crawlt. U kunt dit versnellen met URL-inspectie, maar niemand beheerst het schema."
+    ],
+    [
+     "Kan de spam in mijn widgets verstopt zitten?",
+     "Ja. Tekst- en custom HTML-widgets zijn een gebruikelijke schuilplaats, dus controleer ze allemaal."
+    ]
+   ],
+   "signs": [
+    "In de zoekresultaten voor uw pagina's staan titels over pillen, medicijnen of luxeartikelen die u nooit hebt gepubliceerd.",
+    "Wanneer u uw gecachte pagina in Google opent, ziet u verborgen links naar pharmacysites die uw bezoekers niet kunnen zien.",
+    "De broncode van uw pagina bevat tekstblokken die buiten het beeld zijn gepositioneerd of in piepklein witte letters staan, vol met productnamen.",
+    "Google Search Console toont zoekwoorden waarop u scoort, zoals namen van medicijnen, terwijl uw site er helemaal niet over gaat."
+   ],
+   "pro": "Vraag om hulp wanneer de spam alleen voor Googlebot zichtbaar is en u deze niet kunt reproduceren, wanneer ze terugkeert na het reinigen van het thema, of wanneer veel pagina's zijn getroffen. Dit soort injecties is ontworpen om onopgemerkt te blijven, dus een handmatige controle faalt vaak.",
+   "included": "Wij reproduceren wat Google ziet, traceren de injectie naar de bestanden en database-items die haar voortbrengen, verwijderen ze en sluiten de toegangsweg af. Het schriftelijke rapport vermeldt waar de verborgen tekst vandaan kwam en wat er is gewijzigd. Wij beloven geen hersteldatum voor uw zoekresultaten, want Google bepaalt wanneer uw pagina's opnieuw worden verwerkt."
+  },
+  "host-suspended": {
+   "nav": "Host schorste site",
+   "h1": "Hosting heeft mijn WordPress-site geschorst wegens malware",
+   "meta": "Uw host heeft uw account geschorst wegens malware. Wat u hen moet vragen en hoe u weer online komt.",
+   "intro": "Uw host heeft de site of het account uitgeschakeld en een malwarmelding gestuurd. U heeft een schone site nodig voordat ze u heractiveren.",
+   "causes": [
+    "De scanner van de host vond malware in uw bestanden en schorste het account om andere klanten op de server te beschermen.",
+    "Het account gebruikte veel meer CPU of geheugen dan het pakket toestaat, vaak omdat een script spam verstuurde of munten minete.",
+    "Uw server verstuurde een grote hoeveelheid ongevraagde e-mail, wat tot een misbruikmelding leidde.",
+    "Een betaal- of verlengingsprobleem, wat geen beveiligingsprobleem is maar van buitenaf identiek oogt."
+   ],
+   "steps": [
+    "Lees de e-mail van de host volledig. Daarin staat of de reden beveiliging, resources, misbruik of facturering is, en dat vraagt elk om een andere aanpak.",
+    "Is het facturering, betaal dan de factuur en vraag om heractivering. Verder is niets nodig.",
+    "Is het malware, vraag dan de lijst met gemarkeerde bestanden op en, indien beschikbaar, het scanrapport. Dat is de snelste weg naar de infectie.",
+    "Vraag of de host tijdelijk bestandstoegang kan geven, zoals een quarantainemodus of alleen SFTP, zodat u de site kunt reinigen zonder dat deze publiek bereikbaar is.",
+    "Reinig de gemarkeerde bestanden en zoek dan naar kopieën in andere mappen, want scanners rapporteren vaak maar een deel van de infectie.",
+    "Herstel wachtwoorden en sleutels, verwijder ongebruikte plugins en werk de rest bij.",
+    "Beantwoord de host met een korte samenvatting van wat u vond en verwijderde, en vraag om een nieuwe scan. Bewaar de schriftelijke melding."
+   ],
+   "faq": [
+    [
+     "Hoe kom ik erachter waarom mijn host het account heeft geschorst?",
+     "Lees de e-mail zorgvuldig en open het supportticket. Is de reden vaag, vraag dan naar de exacte bestanden of het type misbruik."
+    ],
+    [
+     "Verlies ik mijn sitedata?",
+     "Hosts bewaren de bestanden doorgaans een beperkte periode. Vraag naar de bewaartermijn en vraag een backup aan voordat u iets doet."
+    ],
+    [
+     "Kan ik in plaats daarvan naar een andere host verhuizen?",
+     "Dat kan, maar verhuizen met geïnfecteerde bestanden verplaatst alleen het probleem. Reinig eerst en migreer daarna."
+    ],
+    [
+     "Waarom treft de schorsing soms alleen e-mail?",
+     "Werd uw site gebruikt om spam te versturen, dan blokkeren hosts vaak eerst uitgaande e-mail, en dat is een teken van misbruik."
+    ],
+    [
+     "Wat moet het rapport aan mijn host bevatten?",
+     "De verwijderde bestanden, de gevonden oorzaak, de wijzigingen aan wachtwoorden en software, en de datum. Wij schrijven dit in ons rapport."
+    ]
+   ],
+   "signs": [
+    "Een bezoek aan uw domein toont een hostingpagina die meldt dat het account is geschorst, of geeft een 403- of 503-fout.",
+    "U heeft een e-mail van uw host ontvangen over malware, misbruik, resourcelimieten of een schending van de voorwaarden.",
+    "Uw site werkt, maar de host heeft bepaalde functies uitgeschakeld, zoals e-mail versturen of geplande taken uitvoeren.",
+    "De login op het controlepaneel werkt nog, maar de bestandsbeheerder of de database weigert verbindingen."
+   ],
+   "pro": "Hosts wachten zelden. Vraag hulp wanneer u een deadline van de host heeft, wanneer het supportteam om bewijs van de schoonmaak vraagt, of wanneer u eerder om dezelfde reden bent geschorst. Een rapport met de namen van de bestanden en het toegangspunt is doorgaans wat het misbruikteam wil lezen.",
+   "included": "Wij werken vanuit de lijst met gemarkeerde bestanden van de host, reinigen die en de bestanden die de scan miste, sluiten het toegangspunt af en leveren een schriftelijk rapport dat u kunt doorsturen naar het misbruikteam van de host. De host beslist of het account wordt hersteld. Wij garanderen die beslissing niet en onderhandelen niet namens u met de host."
+  }
+ }
+}

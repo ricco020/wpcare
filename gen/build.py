@@ -1,10 +1,10 @@
 import json,os,html,shutil
 SITE=os.environ.get('SITE','https://wpcarerescue.com').rstrip('/')
-LANGS=['fr','en','es','de','it','pt']
+LANGS=['fr','en','es','de','it','pt','nl']
 OUT='public'
 D={l:json.load(open(f'gen/content_{l}.json' if os.path.exists(f'gen/content_{l}.json') else 'gen/content_en.json')) for l in LANGS}
 SLUGS=list(D['en']['cases'].keys())
-LABEL={'fr':'FR','en':'EN','es':'ES','de':'DE','it':'IT','pt':'PT'}
+LABEL={'fr':'FR','en':'EN','es':'ES','de':'DE','it':'IT','pt':'PT','nl':'NL'}
 e=html.escape
 CARE={'fr':'Ajouter la maintenance Wpcare : 49 EUR par mois, résiliable à tout moment (surveillance, mises à jour, sauvegardes)','en':'Add Wpcare monthly care: 49 EUR per month, cancel any time (monitoring, updates, backups)','es':'Añadir el mantenimiento Wpcare: 49 EUR al mes, cancelable en cualquier momento (supervisión, actualizaciones, copias)','de':'Wpcare-Wartung hinzufügen: 49 EUR pro Monat, jederzeit kündbar (Überwachung, Updates, Backups)','it':'Aggiungi la manutenzione Wpcare: 49 EUR al mese, disdetta in qualsiasi momento (monitoraggio, aggiornamenti, backup)','pt':'Adicionar a manutenção Wpcare: 49 EUR por mês, cancelável a qualquer momento (monitorização, atualizações, backups)'}
 CSS=open('gen/style.css').read()
@@ -39,6 +39,10 @@ REP={
 }
 SEC={'en':{'signs':'How to recognise it','pro':'When to call a professional','included':'What the 299 EUR cleanup covers for this case'},
 'fr':{'signs': 'Comment le reconnaître', 'pro': 'Quand faire appel à un professionnel', 'included': 'Ce que couvre le nettoyage à 299 EUR pour ce cas'},'es':{'signs': 'Cómo reconocerlo', 'pro': 'Cuándo acudir a un profesional', 'included': 'Qué cubre la limpieza de 299 EUR en este caso'},'de':{'signs': 'So erkennen Sie es', 'pro': 'Wann Sie einen Fachmann hinzuziehen sollten', 'included': 'Was die Bereinigung für 299 EUR in diesem Fall umfasst'},'it':{'signs': 'Come riconoscerlo', 'pro': 'Quando rivolgersi a un professionista', 'included': 'Cosa copre la pulizia da 299 EUR in questo caso'},'pt':{'signs': 'Como o reconhecer', 'pro': 'Quando recorrer a um profissional', 'included': 'O que cobre a limpeza de 299 EUR neste caso'}}
+CARE['nl']='Wpcare-onderhoud toevoegen: 49 EUR per maand, op elk moment opzegbaar (bewaking, updates, back-ups)'
+NEXT['nl']=('Wat er daarna gebeurt',['Veilige kaartbetaling via Stripe.','We mailen naar het adres dat u bij Stripe opgaf om een veilige manier af te spreken voor het delen van de toegangsgegevens.','We reinigen de site en controleren die met Google Safe Browsing.','U ontvangt een schriftelijk rapport over wat is gevonden en hersteld.'],'Kaartbetaling via Stripe. Schriftelijk rapport inbegrepen. Geen beloftes over posities in Google.')
+REP['nl']=('Wat het schriftelijke rapport bevat','Dit is de structuur van het rapport na een reiniging. Het is een formaat, geen klantcase: we publiceren geen klantnamen en geen verzonnen resultaten.',['Omvang: siteadres, WordPress- en PHP-versies, datum en tijd van ontvangst.','Bestanden: elk geïnfecteerd of gewijzigd bestand met pad, wat het deed en wat wij ermee deden.','Database: onbekende beheerders, geïnjecteerde opties of berichten, verdachte geplande taken.','Acties: wat is verwijderd, hersteld en welke wachtwoorden, sleutels en salts zijn vervangen.','Controle: status in Google Safe Browsing en een nieuwe scan na de reiniging.','Resterende risico\'s: verouderde plugins of thema\'s en de volgorde van bijwerken.'],'Bekijk het aanbod')
+SEC['nl']={'signs':'Zo herkent u het','pro':'Wanneer u een specialist inschakelt','included':'Wat de reiniging van 299 EUR in dit geval omvat'}
 def sec(l,key,k,kind):
     if key not in k or key not in SEC.get(l,{}): return ''
     h=f'<h2>{e(SEC[l][key])}</h2>'
