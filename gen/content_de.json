@@ -613,6 +613,57 @@
    ],
    "pro": "Ein Profi lohnt sich, wenn Sie sich gar nicht mehr anmelden können, wenn die Weiterleitung nur aus Suchergebnissen erscheint oder wenn die Regel in .htaccess nach dem Entfernen zurückkehrt. In diesen Fällen steckt meist eine Hintertür dahinter, und ihre Suche erfordert einen Datei-für-Datei-Abgleich mit sauberen Kopien von WordPress, Ihren Plugins und Ihrem Theme.",
    "included": "Die Bereinigung für 299 EUR HT umfasst das Auffinden des Weiterleitungscodes und des Einstiegspunkts, die Säuberung von Dateien und Datenbank, das Entfernen unbekannter Administratoren sowie eine schriftliche Liste der Funde und Änderungen. Die Betreuung für 49 EUR pro Monat ist optional."
+  },
+  "wp-rocket-cve-2026-125812": {
+   "nav": "WP Rocket CVE-2026-125812",
+   "h1": "WP Rocket CVE-2026-125812: kritische Remote-Code-Ausführung, prüfen und handeln",
+   "meta": "WP Rocket 3.24.1 und älter: Remote-Code-Ausführung ohne Anmeldung (CVSS 9,8), aktiv ausgenutzt. Auf 3.24.2 aktualisieren, dann auf Backdoors prüfen.",
+   "intro": "CVE-2026-125812 ist eine kritische Schwachstelle im Plugin WP Rocket (CVSS 9,8). Ohne Anmeldung kann ein Angreifer die Seite dazu bringen, eine Nutzlast herunterzuladen, als PHP-Datei zu speichern und auszuführen. Die Korrektur ist WP Rocket 3.24.2 vom 19. November 2026. Angriffe wurden seit Anfang Dezember gemeldet (SecurityWeek, 1. Dezember), ein spätes Update beweist also nicht, dass die Seite sauber ist.",
+   "causes": [
+    "Der Hinweis von WP Rocket nennt die Versionen 3.15 bis 3.24.1. Der CVE-Eintrag ist weiter gefasst: alle Versionen vor 3.24.2.",
+    "Betroffen ist eine Seite, wenn LazyLoad für CSS-Hintergrundbilder oder Self-host Google Fonts aktiviert ist. Beides ist standardmäßig aus, prüfen Sie beide Einstellungen.",
+    "Das Plugin validiert URLs, die ihm bei der Seitenoptimierung gemeldet werden, nicht ausreichend. So kann ein Angreifer eine PHP-Datei schreiben und ausführen.",
+    "Das Update schließt die Lücke, entfernt aber keine bereits abgelegte Datei. Lief Ihre Seite nach dem 23. November mit einer betroffenen Version, behandeln Sie sie als möglicherweise kompromittiert."
+   ],
+   "steps": [
+    "Öffnen Sie Plugins und lesen Sie die WP-Rocket-Version. Aktualisieren Sie sofort auf 3.24.2 oder neuer. Geht das nicht, folgen Sie den Schritten im offiziellen Hinweis von WP Rocket.",
+    "Prüfen Sie unter Einstellungen, Dateioptimierung, ob LazyLoad für CSS-Hintergrundbilder oder Self-host Google Fonts aktiv war.",
+    "Listen Sie PHP-Dateien auf, die seit dem 19. November erstellt oder geändert wurden, besonders in wp-content/uploads, wp-content/cache und wp-content/wp-rocket-config. Dort sollte keine unbekannte PHP-Datei liegen.",
+    "Vergleichen Sie WordPress-Core, Plugins und Theme mit frischen Downloads derselben Versionen und löschen Sie abweichende Dateien.",
+    "Entfernen Sie unter Benutzer unbekannte Administratoren und prüfen Sie wp_users und wp_usermeta in der Datenbank.",
+    "Prüfen Sie geplante Aufgaben (cron-Option in wp_options, Cronjobs im Hosting-Panel) und ändern Sie WordPress-, Hosting-, FTP- und Datenbankpasswörter sowie Keys und Salts in wp-config.php.",
+    "Prüfen Sie die Adresse mit Google Safe Browsing und beobachten Sie Dateiänderungen einige Wochen."
+   ],
+   "faq": [
+    [
+     "Welche WP-Rocket-Versionen sind betroffen?",
+     "Laut Hersteller 3.15 bis 3.24.1, laut CVE-Eintrag alles vor 3.24.2. Korrigiert in 3.24.2. Quelle: offizieller Hinweis von WP Rocket."
+    ],
+    [
+     "Bin ich betroffen, wenn ich nur WP Rocket nutze?",
+     "Laut Hersteller nur, wenn LazyLoad für CSS-Hintergrundbilder oder Self-host Google Fonts aktiviert ist. Beides ist standardmäßig aus. Aktualisieren Sie trotzdem."
+    ],
+    [
+     "Ich habe auf 3.24.2 aktualisiert, bin ich sicher?",
+     "Das Update stoppt neue Angriffe über diese Lücke, löscht aber keine zuvor abgelegte PHP-Datei. Suchen Sie nach unbekannten Dateien und Konten."
+    ],
+    [
+     "Wird die Lücke ausgenutzt?",
+     "Ja. Patchstack und SecurityWeek meldeten Ausnutzung Anfang Dezember 2026."
+    ],
+    [
+     "Können Sie meine Seite prüfen?",
+     "Ja. Die schriftliche Diagnose für 29 EUR sucht nach solchen Backdoors und wird bei Bestellung der Bereinigung (299 EUR) innerhalb von 30 Tagen angerechnet. Wir versprechen nicht, dass eine Seite nie wieder infiziert wird."
+    ]
+   ],
+   "signs": [
+    "Unbekannte PHP-Dateien in wp-content/uploads oder Cache-Ordnern mit Datum nach dem 19. November.",
+    "Neue Administratoren oder Plugins, die Sie nicht installiert haben.",
+    "Weiterleitungen, Spam-Seiten oder eine Safe-Browsing-Warnung bei WP Rocket 3.24.1 oder älter.",
+    "Hoster meldet ungewöhnliche ausgehende Anfragen oder CPU-Last."
+   ],
+   "pro": "Holen Sie Hilfe, wenn die Seite mit einer betroffenen Version und einer der beiden Optionen lief und Sie eine abgelegte Datei nicht ausschließen können, denn ein Update findet keine Backdoor. Auch sinnvoll bei Sperrung durch den Hoster oder wenn Kundendaten betroffen sein könnten.",
+   "included": "Wir prüfen Ihre Dateien gegen saubere Originale, suchen über diese Lücke abgelegtes PHP und unbekannte Administratoren, prüfen geplante Aufgaben, entfernen eingeschleuste Dateien, setzen Keys und Passwörter zurück, prüfen die Adresse mit Google Safe Browsing und liefern einen schriftlichen Bericht. Wo wir eine Datei nicht sicher bewerten können, steht das im Bericht."
   }
  }
 }

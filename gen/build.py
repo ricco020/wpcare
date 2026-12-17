@@ -60,7 +60,7 @@ def sec(l,key,k,kind):
 urls=[]
 def case_list(l,cur=None):
     c=D[l]['cases']
-    return ''.join(f'<li><a href="/{l}/{s}/"><span class="code">WP-{i+1:02d}</span><span>{e(c[s]["nav"])}</span></a></li>' for i,s in enumerate(SLUGS) if s!=cur)
+    return ''.join(f'<li><a href="/{l}/{s}/"><span class="code">WP-{i+1:02d}</span><span>{e(c[s]["nav"])}</span></a></li>' for i,s in enumerate(SLUGS) if s!=cur and s in c)
 for l in LANGS:
     u=D[l]['ui']; c=D[l]['cases']
     # home
@@ -79,6 +79,7 @@ for l in LANGS:
     body=f'''<section class="page start"><div class="start-h"><h1>{e(u['order_h1'])}</h1><p class="amt">{e(u['offer_clean_price'])}</p><p>{e(u['order_p'])}</p></div><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><label class="care"><input type="checkbox" name="care" value="1"> {e(CARE[l])}</label><button class="btn" type="submit">{e(u['order_btn'])}</button></form><section class="diag" id="diag"><h2>{e(DIAG[l][0])}</h2><p>{e(DIAG[l][2])}</p><form method="post" action="/checkout"><input type="hidden" name="lang" value="{l}"><input type="hidden" name="diag" value="1"><label>{e(u['order_url'])}<input name="site" type="url" required placeholder="https://"></label><button class="btn" type="submit">{e(DIAG[l][1])}</button></form></section>{nxt(l)[1]}{nxt(l)[0]}</section>'''
     write(f'{OUT}/{l}/start/index.html',head(l,u['order_h1']+' | Wpcare',u['order_p'],'/start/')+chrome(l,'/start/',body).replace('<head>','<head>',1)); urls.append(f'/{l}/start/')
     for i,s in enumerate(SLUGS):
+        if s not in c: continue
         k=c[s]
         faq=[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in k['faq']]
         ld=lj({"@context":"https://schema.org","@graph":[{"@type":"Article","headline":k['h1'],"inLanguage":l,"author":{"@type":"Organization","name":"Wpcare"},"mainEntityOfPage":f"{SITE}/{l}/{s}/"},{"@type":"FAQPage","mainEntity":faq},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Wpcare","item":f"{SITE}/{l}/"},{"@type":"ListItem","position":2,"name":k['nav'],"item":f"{SITE}/{l}/{s}/"}]}]})

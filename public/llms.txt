@@ -30,6 +30,7 @@ https://wpcarerescue.com/en/host-suspended/
 https://wpcarerescue.com/en/redirect-hack/
 https://wpcarerescue.com/en/hacked-again/
 https://wpcarerescue.com/en/admin-redirect/
+https://wpcarerescue.com/en/wp-rocket-cve-2026-125812/
 https://wpcarerescue.com/es/
 https://wpcarerescue.com/es/offer/
 https://wpcarerescue.com/es/report/
@@ -60,6 +61,7 @@ https://wpcarerescue.com/de/host-suspended/
 https://wpcarerescue.com/de/redirect-hack/
 https://wpcarerescue.com/de/hacked-again/
 https://wpcarerescue.com/de/admin-redirect/
+https://wpcarerescue.com/de/wp-rocket-cve-2026-125812/
 https://wpcarerescue.com/it/
 https://wpcarerescue.com/it/offer/
 https://wpcarerescue.com/it/report/

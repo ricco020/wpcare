@@ -613,6 +613,57 @@
    ],
    "pro": "A professional is worth it when you cannot log in at all, when the redirect only shows from search results, or when the rule in .htaccess comes back after you remove it. In those cases the cause is usually a backdoor, and finding it takes a file by file comparison with clean copies of WordPress, your plugins and your theme.",
    "included": "The 299 EUR HT cleanup covers locating the redirect code and the entry point, cleaning files and database, removing unknown administrators, and a written list of what was found and changed. The 49 EUR per month follow-up is optional."
+  },
+  "wp-rocket-cve-2026-125812": {
+   "nav": "WP Rocket CVE-2026-125812",
+   "h1": "WP Rocket CVE-2026-125812: critical remote code execution, how to check and what to do",
+   "meta": "WP Rocket 3.24.1 and earlier: unauthenticated remote code execution (CVSS 9.8), exploited in the wild. Update to 3.24.2, then check for a backdoor. Steps and signs.",
+   "intro": "CVE-2026-125812 is a critical flaw in the WP Rocket plugin (CVSS 9.8). Without logging in, an attacker can make the site download a payload, save it as a PHP file and run it. The fix is WP Rocket 3.24.2, released on 19 November 2026. Attacks in the wild have been reported since early December (SecurityWeek, 1 December), so updating late does not prove the site is clean.",
+   "causes": [
+    "The WP Rocket advisory lists versions 3.15 to 3.24.1. The CVE record is broader and says every version before 3.24.2.",
+    "A site is exposed when LazyLoad for CSS background images or Self-host Google Fonts is enabled. Both are off by default, so check both settings.",
+    "The plugin does not sufficiently validate URLs reported to it during page optimization, which lets an attacker write a PHP file and execute it.",
+    "Updating closes the hole but does not remove a file that was already dropped. If your site ran an affected version after 23 November, treat it as possibly compromised."
+   ],
+   "steps": [
+    "Open Plugins and read the WP Rocket version. Update to 3.24.2 or later now. If you cannot update, follow the mitigation steps in the official WP Rocket advisory.",
+    "Check Settings, File Optimization: note whether LazyLoad for CSS background images and Self-host Google Fonts were enabled, it tells you whether you were exposed.",
+    "List PHP files created or modified since 19 November, especially inside wp-content/uploads, wp-content/cache and wp-content/wp-rocket-config. Cache and upload folders should hold no unknown PHP.",
+    "Compare WordPress core, plugins and theme against fresh downloads of the same versions and delete files that do not match.",
+    "In Users, remove administrators you cannot place, then check wp_users and wp_usermeta in the database.",
+    "Check scheduled tasks (cron option in wp_options, cron jobs in your hosting panel) and change WordPress, hosting, FTP and database passwords, plus the keys and salts in wp-config.php.",
+    "Check the address with Google Safe Browsing and keep watching file changes for a few weeks."
+   ],
+   "faq": [
+    [
+     "Which WP Rocket versions are affected?",
+     "The vendor advisory says 3.15 through 3.24.1, the CVE record says everything before 3.24.2. The fixed version is 3.24.2. Source: the official WP Rocket advisory."
+    ],
+    [
+     "Is my site vulnerable if I just use WP Rocket?",
+     "The advisory says exposure requires LazyLoad for CSS background images or Self-host Google Fonts to be enabled. Both are off by default. Update anyway."
+    ],
+    [
+     "I updated to 3.24.2, am I safe?",
+     "The update stops new attacks through this flaw. It does not delete a PHP file dropped earlier, so check for unknown files and accounts."
+    ],
+    [
+     "Is it being exploited?",
+     "Yes. Patchstack and SecurityWeek reported exploitation in early December 2026."
+    ],
+    [
+     "Can you check my site?",
+     "Yes. The 29 EUR written diagnostic looks for this kind of backdoor and is deducted from the 299 EUR cleanup if you order it within 30 days. We do not promise a site can never be infected again."
+    ]
+   ],
+   "signs": [
+    "Unknown PHP files in wp-content/uploads or cache folders, dated after 19 November.",
+    "New administrator accounts or plugins you did not install.",
+    "Redirects, spam pages or a Google Safe Browsing warning on a site that runs WP Rocket 3.24.1 or earlier.",
+    "Hosting alert about unusual outgoing requests or CPU load."
+   ],
+   "pro": "Call a professional if the site ran an affected version with one of the two options enabled and you cannot rule out a dropped file, since updating alone does not find a backdoor. It is also worth it if the host has suspended the site or customer data is involved.",
+   "included": "We check your files against clean originals, look for PHP dropped through this flaw and for unknown administrators, check scheduled tasks, remove injected files, reset keys and passwords, then check the address with Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so."
   }
  }
 }
