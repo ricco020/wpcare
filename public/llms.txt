@@ -107,3 +107,8 @@ https://wpcarerescue.com/nl/host-suspended/
 https://wpcarerescue.com/nl/redirect-hack/
 https://wpcarerescue.com/nl/hacked-again/
 https://wpcarerescue.com/nl/admin-redirect/
+https://wpcarerescue.com/fr/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/es/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/it/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/pt/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/nl/wp-rocket-cve-2026-125812/
