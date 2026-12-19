@@ -15,6 +15,7 @@ https://wpcarerescue.com/fr/host-suspended/
 https://wpcarerescue.com/fr/redirect-hack/
 https://wpcarerescue.com/fr/hacked-again/
 https://wpcarerescue.com/fr/admin-redirect/
+https://wpcarerescue.com/fr/cleanup-cost/
 https://wpcarerescue.com/en/
 https://wpcarerescue.com/en/offer/
 https://wpcarerescue.com/en/report/
@@ -31,6 +32,17 @@ https://wpcarerescue.com/en/redirect-hack/
 https://wpcarerescue.com/en/hacked-again/
 https://wpcarerescue.com/en/admin-redirect/
 https://wpcarerescue.com/en/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/en/cleanup-cost/
+https://wpcarerescue.com/en/woocommerce-malware-removal/
+https://wpcarerescue.com/en/wordpress-malware-removal-agencies/
+https://wpcarerescue.com/en/wordpress-malware-removal-small-business/
+https://wpcarerescue.com/en/wordpress-malware-removal-freelancers/
+https://wpcarerescue.com/en/wordpress-malware-removal-membership-lms/
+https://wpcarerescue.com/en/wordpress-malware-removal-nonprofit/
+https://wpcarerescue.com/en/wordpress-malware-removal-uk/
+https://wpcarerescue.com/en/wordpress-malware-removal-australia/
+https://wpcarerescue.com/en/wordpress-malware-removal-canada/
+https://wpcarerescue.com/en/wordpress-malware-removal-usa/
 https://wpcarerescue.com/es/
 https://wpcarerescue.com/es/offer/
 https://wpcarerescue.com/es/report/
@@ -46,6 +58,7 @@ https://wpcarerescue.com/es/host-suspended/
 https://wpcarerescue.com/es/redirect-hack/
 https://wpcarerescue.com/es/hacked-again/
 https://wpcarerescue.com/es/admin-redirect/
+https://wpcarerescue.com/es/cleanup-cost/
 https://wpcarerescue.com/de/
 https://wpcarerescue.com/de/offer/
 https://wpcarerescue.com/de/report/
@@ -62,6 +75,7 @@ https://wpcarerescue.com/de/redirect-hack/
 https://wpcarerescue.com/de/hacked-again/
 https://wpcarerescue.com/de/admin-redirect/
 https://wpcarerescue.com/de/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/de/cleanup-cost/
 https://wpcarerescue.com/it/
 https://wpcarerescue.com/it/offer/
 https://wpcarerescue.com/it/report/
@@ -77,6 +91,7 @@ https://wpcarerescue.com/it/host-suspended/
 https://wpcarerescue.com/it/redirect-hack/
 https://wpcarerescue.com/it/hacked-again/
 https://wpcarerescue.com/it/admin-redirect/
+https://wpcarerescue.com/it/cleanup-cost/
 https://wpcarerescue.com/pt/
 https://wpcarerescue.com/pt/offer/
 https://wpcarerescue.com/pt/report/
@@ -92,6 +107,7 @@ https://wpcarerescue.com/pt/host-suspended/
 https://wpcarerescue.com/pt/redirect-hack/
 https://wpcarerescue.com/pt/hacked-again/
 https://wpcarerescue.com/pt/admin-redirect/
+https://wpcarerescue.com/pt/cleanup-cost/
 https://wpcarerescue.com/nl/
 https://wpcarerescue.com/nl/offer/
 https://wpcarerescue.com/nl/report/
@@ -107,15 +123,4 @@ https://wpcarerescue.com/nl/host-suspended/
 https://wpcarerescue.com/nl/redirect-hack/
 https://wpcarerescue.com/nl/hacked-again/
 https://wpcarerescue.com/nl/admin-redirect/
-https://wpcarerescue.com/fr/wp-rocket-cve-2026-125812/
-https://wpcarerescue.com/es/wp-rocket-cve-2026-125812/
-https://wpcarerescue.com/it/wp-rocket-cve-2026-125812/
-https://wpcarerescue.com/pt/wp-rocket-cve-2026-125812/
-https://wpcarerescue.com/nl/wp-rocket-cve-2026-125812/
-https://wpcarerescue.com/fr/cleanup-cost/
-https://wpcarerescue.com/en/cleanup-cost/
-https://wpcarerescue.com/es/cleanup-cost/
-https://wpcarerescue.com/de/cleanup-cost/
-https://wpcarerescue.com/it/cleanup-cost/
-https://wpcarerescue.com/pt/cleanup-cost/
 https://wpcarerescue.com/nl/cleanup-cost/

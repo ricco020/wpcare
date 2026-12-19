@@ -716,6 +716,376 @@
    ],
    "pro": "Compare on total cost over twelve months, not on the headline number. A yearly plan is the better choice if you want continuous scanning on several sites. A one-off cleanup is the better choice if you have a single site, want it fixed now and do not want a renewal. If you are unsure whether the site is even infected, the 29 EUR diagnostic answers that first.",
    "included": "The 299 EUR cleanup covers one WordPress site: comparison of core, plugins and theme with clean originals, removal of injected files and unknown administrators, check of scheduled tasks and database options, reset of keys and passwords, a Google Safe Browsing check, and a written report. Where we cannot be sure a file is safe, the report says so."
+  },
+  "woocommerce-malware-removal": {
+   "nav": "WooCommerce store",
+   "h1": "Hacked WooCommerce store: malware removal without losing orders",
+   "meta": "WooCommerce store infected? Card skimmers, fake checkout fields and spam orders need a different cleanup than a blog. What to check and what a 299 EUR one-off cleanup covers.",
+   "intro": "A hacked blog loses traffic. A hacked WooCommerce store can lose customers money. Attackers who get into a shop often add a script to the checkout page that copies card details, or redirect buyers to a lookalike payment page. The shop can look normal while this runs, so the first job is to know whether the checkout was touched, not only whether the homepage is clean.",
+   "h_causes": "What is different about an infected shop",
+   "h_steps": "What to do, in order",
+   "causes": [
+    "Checkout and cart templates are the usual target: a few added lines of JavaScript are enough to send card fields to another server.",
+    "Admin accounts with the shop manager role are created to keep access after the visible malware is removed.",
+    "Orders and customer tables can hold spam entries or fake accounts that no file scanner sees.",
+    "Payment plugin settings can be changed so that payouts or redirects go elsewhere. Compare them with your payment provider dashboard.",
+    "If the shop takes cards on its own page, card data exposure may trigger duties toward your payment provider and customers."
+   ],
+   "steps": [
+    "Put the shop in maintenance mode or pause card checkout until you know the checkout is clean. A short pause costs less than one skimmed order batch.",
+    "Check your payment provider dashboard for payouts, webhooks or API keys you do not recognise, and rotate the API keys after cleanup.",
+    "List administrator and shop manager accounts and remove any you did not create.",
+    "Compare checkout, cart and theme files with a fresh copy of the same plugin and theme versions, and look at scripts loaded only on the checkout page.",
+    "Have the cleanup done by someone who also checks the database, then change every password and update every plugin. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Do I have to tell my customers?",
+     "It depends on whether personal or card data was exposed and on where you and your customers are. Ask your payment provider first, they will tell you their own rules. This is not legal advice."
+    ],
+    [
+     "Can you tell me whether card data was taken?",
+     "The written report states what was found on the checkout path and in the files and database we could read. It cannot prove that nothing was copied before the site was inspected, and we do not claim it."
+    ],
+    [
+     "Will my orders be lost?",
+     "The cleanup targets files and injected database rows, not your real orders. Keep a backup before any work starts, which is part of the written steps."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-agencies": {
+   "nav": "Agencies",
+   "h1": "WordPress malware removal for agencies: one client site, one fixed price",
+   "meta": "An agency client site is hacked: fixed 299 EUR per site cleanup with a written report you can forward to the client. No retainer, no seat licence.",
+   "intro": "When a client site is hacked, the agency is the one the client calls. You need the site cleaned, a written explanation to forward, and a price you can quote before you start. This page describes how Wpcare works for that case: one site, one price, a report written for the site owner.",
+   "h_causes": "What agencies usually need",
+   "h_steps": "How a handover works",
+   "causes": [
+    "A price per site that does not depend on a yearly plan you would have to resell.",
+    "A report the client can read: what was found, where, what was removed, what was updated.",
+    "Clear boundaries: Wpcare cleans and reports, you stay the contact for the client.",
+    "Several client sites on the same hosting account, where one infection may have reached them all.",
+    "A way to receive access without sending passwords in plain email."
+   ],
+   "steps": [
+    "Order the 299 EUR cleanup for the infected site, or the 29 EUR diagnostic first if you are not sure it is hacked.",
+    "We write to the address used at checkout to agree how access is shared safely.",
+    "We clean, check against Google Safe Browsing and write the report.",
+    "You forward the report to your client and decide whether to add the 49 EUR per month care for that site.",
+    "For several sites on one account, order one cleanup per site and mention it, so the infection path is checked across them. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Is there an agency discount?",
+     "No volume discount is published. The price is 299 EUR excluding VAT per site."
+    ],
+    [
+     "Can the report carry my agency name?",
+     "The report is written for the site owner and is not white-labelled. You can forward it as it is."
+    ],
+    [
+     "Do you contact my client directly?",
+     "No, we write to the email used at checkout."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-small-business": {
+   "nav": "Small business",
+   "h1": "Small business WordPress site hacked: what it costs and what to do first",
+   "meta": "Your small business website shows spam, redirects or a Google warning. A plain explanation of what to do today and a fixed 299 EUR one-off cleanup.",
+   "intro": "If your business website is your shopfront, a hack means customers see a warning or a stranger's spam instead of your opening hours. You do not need to understand malware. You need to know what to do first, what it should cost and what to ask for.",
+   "h_causes": "What small businesses ask first",
+   "h_steps": "First steps",
+   "causes": [
+    "Is the site safe for customers to visit today, or should it be taken down for a few hours.",
+    "Who has to be told, for example your host, your payment provider or your customers.",
+    "Whether the cleanup will hold or the same hack comes back next week.",
+    "What it costs, and whether it is a subscription.",
+    "Whether you will understand the answer, in writing, afterwards."
+   ],
+   "steps": [
+    "Do not log in from a shared or public computer, and change your email password first.",
+    "Ask your host whether the account is suspended, and keep their message.",
+    "Take a copy of the site if your host allows it, so nothing is lost while it is cleaned.",
+    "Order the 29 EUR diagnostic if you only want to know what is wrong, or the 299 EUR cleanup if the site is clearly hacked.",
+    "You receive a written report in plain language, and the 49 EUR per month care is optional. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Is 299 EUR a monthly price?",
+     "No. It is a one-off payment for one site. The 49 EUR per month care is optional and can be cancelled any time."
+    ],
+    [
+     "Will the hack come back?",
+     "We cannot promise it will not. The report says where the entry point was found, which is what decides whether it comes back."
+    ],
+    [
+     "Do I need to give you my hosting password?",
+     "You share the access needed to clean the site, in a way agreed by email, not in the order form."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-freelancers": {
+   "nav": "Freelancers",
+   "h1": "Freelance web developer: when to outsource a WordPress malware cleanup",
+   "meta": "A freelancer with a hacked client site: when it is faster to outsource the cleanup, what to hand over and what the written report gives you.",
+   "intro": "You can clean most infections yourself. It stops being worth it when the infection returns, when a backdoor is hidden in the database, or when a client waits while you learn malware forensics on their site. This page is for the freelancer deciding whether to outsource one cleanup.",
+   "h_causes": "When outsourcing makes sense",
+   "h_steps": "What to hand over",
+   "causes": [
+    "The infection came back after you restored a backup.",
+    "Files look clean but the site still redirects some visitors, often only from Google or on mobile.",
+    "The host suspended the account and the client wants it back today.",
+    "You have no time to check the database for injected rows and admin users.",
+    "You want a second pair of eyes before telling the client it is fixed."
+   ],
+   "steps": [
+    "Tell us the site address, the symptom and what you already tried, in the first message after checkout.",
+    "Share access in the way agreed by email, ideally a temporary admin and file access you remove afterwards.",
+    "Keep your own backup of the site before we start.",
+    "Receive the report and compare it with your own findings.",
+    "Keep ownership of the client relationship. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Do you replace my own cleanup?",
+     "Only if you want. You can also order the 29 EUR diagnostic to confirm your own findings."
+    ],
+    [
+     "Can I check the work?",
+     "The report lists what changed, so you can verify it."
+    ],
+    [
+     "Do I pay per site?",
+     "Yes, 299 EUR excluding VAT per site."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-membership-lms": {
+   "nav": "Membership and course sites",
+   "h1": "Hacked membership or course site (LMS): protect members and access",
+   "meta": "Membership or online course site hacked: fake members, leaked emails, admin takeover. What to check and how a one-off cleanup works.",
+   "intro": "Membership and course sites store more about people than a brochure site: names, emails, order history, sometimes course progress. A hack here is about the member list and who can log in as an administrator, not only about spam pages.",
+   "h_causes": "What to check on a membership site",
+   "h_steps": "What to do",
+   "causes": [
+    "New members or instructors you did not approve, created to keep access.",
+    "Course or membership plugins updated by someone else, or old plugins left vulnerable.",
+    "Member exports downloaded: check admin logs and your host's access log if available.",
+    "Emails or newsletters sent from the site without your action.",
+    "Payment webhooks pointing to an unknown address."
+   ],
+   "steps": [
+    "Force a password reset for admins and instructors first, members next.",
+    "List users created in the last 60 days and remove the ones you cannot explain.",
+    "Check scheduled tasks and installed plugins for anything you did not add.",
+    "Decide, with your legal contact if needed, whether members must be told. This is not legal advice.",
+    "Order the cleanup. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Will members lose progress?",
+     "Cleanup works on injected code and rows, not on legitimate progress data. A backup is kept before work."
+    ],
+    [
+     "Do you remove fake users?",
+     "The report lists the suspicious accounts found, and they are removed with your agreement."
+    ],
+    [
+     "Can you tell if member emails were exported?",
+     "Only if the logs available to us show it. We state what we could and could not see."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-nonprofit": {
+   "nav": "Nonprofits and associations",
+   "h1": "Nonprofit or association WordPress site hacked: low-cost, one-off cleanup",
+   "meta": "Association or nonprofit website hacked? Donation forms and member lists need care. A fixed 299 EUR one-off cleanup, no subscription needed.",
+   "intro": "An association site often has one volunteer who set it up and no budget for a yearly security plan. A fixed one-off price helps because there is nothing to renew. This page covers what matters most for a donation or member site.",
+   "h_causes": "What matters for associations",
+   "h_steps": "Steps",
+   "causes": [
+    "Donation buttons or payment links altered to point to another account.",
+    "Member and volunteer lists exposed through forms and exports.",
+    "Volunteers with admin access who have left.",
+    "Old plugins nobody remembers installing.",
+    "A small budget: a one-off payment instead of a yearly plan."
+   ],
+   "steps": [
+    "Check donation links and payment plugin settings against your real account.",
+    "Remove admin access for people who no longer help.",
+    "Keep a backup, then order the cleanup or the 29 EUR diagnostic.",
+    "Ask your board or treasurer to approve a fixed one-off cost, which is easier than a subscription.",
+    "Optional care is 49 EUR per month and can be refused. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Is there a nonprofit price?",
+     "No special price is published. The fixed price is 299 EUR excluding VAT."
+    ],
+    [
+     "Is a diagnostic cheaper?",
+     "The diagnostic is 29 EUR and is deducted from the cleanup if ordered within 30 days."
+    ],
+    [
+     "Do we need a subscription?",
+     "No."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-uk": {
+   "nav": "United Kingdom",
+   "h1": "WordPress site hacked in the UK: cleanup and what to report",
+   "meta": "UK WordPress site hacked: cleanup for 299 EUR excluding VAT, written report, and what UK GDPR says about reporting a personal data breach within 72 hours.",
+   "intro": "If you run a WordPress site in the UK and it was hacked, there are two jobs: clean the site, and decide whether the incident counts as a personal data breach that must be reported. The ICO states that a breach likely to risk people's rights must be reported to it within 72 hours of becoming aware. This is general information, not legal advice.",
+   "h_causes": "UK points to keep in mind",
+   "h_steps": "What to do",
+   "causes": [
+    "The 72 hours start when you become aware of a breach, so note the time you found the infection.",
+    "A site that only shows spam may not be a personal data breach, a shop or member site more likely is.",
+    "Our prices are in euros, excluding VAT, paid by card through Stripe, so your bank converts from pounds.",
+    "The written report can be kept as a record of what was found.",
+    "You remain responsible for deciding whether to report."
+   ],
+   "steps": [
+    "Write down when and how you found the problem.",
+    "Check whether personal data (customers, members, form entries) was reachable.",
+    "Read the ICO guidance on personal data breaches and decide.",
+    "Order the cleanup or the 29 EUR diagnostic. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days.",
+    "Change passwords and keep the report with your records."
+   ],
+   "faq": [
+    [
+     "Do you work with UK hosts?",
+     "The cleanup works on any WordPress site we can access, wherever it is hosted."
+    ],
+    [
+     "Can you file the ICO report for me?",
+     "No. That decision and report are yours."
+    ],
+    [
+     "Is VAT added?",
+     "Prices are shown excluding VAT."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-australia": {
+   "nav": "Australia",
+   "h1": "Hacked WordPress site in Australia: cleanup and the Notifiable Data Breaches scheme",
+   "meta": "Australian WordPress site hacked: 299 EUR one-off cleanup with a written report, and a plain note on the Notifiable Data Breaches scheme.",
+   "intro": "The query 'wordpress malware removal australia' shows people looking for local help. Cleanup does not depend on the country of the server, but reporting duties can. Under the Notifiable Data Breaches scheme, some organisations must notify the OAIC and affected people about eligible breaches likely to cause serious harm. This is general information, not legal advice.",
+   "h_causes": "Australian points to keep in mind",
+   "h_steps": "What to do",
+   "causes": [
+    "Not every business is covered by the scheme, check the OAIC guidance for yours.",
+    "An eligible breach involves personal information and likely serious harm.",
+    "Time zone: orders placed during the Australian day may be answered in the European working day.",
+    "Prices are in euros excluding GST or VAT, paid by card through Stripe.",
+    "The written report documents what was found."
+   ],
+   "steps": [
+    "Note the time you found the problem.",
+    "Check whether personal information was exposed.",
+    "Read the OAIC guidance and decide whether notification applies.",
+    "Order the cleanup or the 29 EUR diagnostic. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days.",
+    "Keep the report with your records."
+   ],
+   "faq": [
+    [
+     "Is the diagnostic report really within 24 hours?",
+     "It is within 24 hours of payment and receipt of access, so time zones can matter."
+    ],
+    [
+     "Do I pay in AUD?",
+     "No, prices are in euros and converted by your bank."
+    ],
+    [
+     "Do you help with the OAIC notice?",
+     "No, we clean and report on the technical side."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-canada": {
+   "nav": "Canada",
+   "h1": "Hacked WordPress site in Canada: cleanup and PIPEDA breach reporting",
+   "meta": "Canadian WordPress site hacked: 299 EUR one-off cleanup, written report, and a note on PIPEDA breach reporting for real risk of significant harm.",
+   "intro": "In Canada, organisations covered by PIPEDA must report breaches of security safeguards involving personal information to the Privacy Commissioner when there is a real risk of significant harm, and keep records of breaches. Provincial laws can add duties. This is general information, not legal advice.",
+   "h_causes": "Canadian points to keep in mind",
+   "h_steps": "What to do",
+   "causes": [
+    "Keep a record of each breach, even those you do not report.",
+    "Quebec and some other provinces have their own rules.",
+    "Prices are in euros excluding taxes, paid by card through Stripe.",
+    "Time zone: answers come in the European working day.",
+    "Our report can serve as technical record."
+   ],
+   "steps": [
+    "Note when you found the issue.",
+    "Check whether personal information was involved.",
+    "Read the Privacy Commissioner guidance.",
+    "Order the cleanup or the 29 EUR diagnostic. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days.",
+    "Store the report."
+   ],
+   "faq": [
+    [
+     "Do you serve Canadian sites?",
+     "Yes, any WordPress site we can get access to."
+    ],
+    [
+     "Is it available in French?",
+     "Yes, the site has a French version, though this page is currently in English."
+    ],
+    [
+     "Do you file reports for me?",
+     "No."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-removal-usa": {
+   "nav": "United States",
+   "h1": "Hacked WordPress site in the US: cleanup and state breach notification laws",
+   "meta": "US WordPress site hacked: 299 EUR one-off cleanup with a written report. State data breach laws vary: what to check before you decide.",
+   "intro": "There is no single US law on website breaches. Every state has its own breach notification statute with its own definitions and deadlines, and some sectors have federal rules. If customer data may have been exposed, check your state rules or ask a lawyer. This is general information, not legal advice.",
+   "h_causes": "US points to keep in mind",
+   "h_steps": "What to do",
+   "causes": [
+    "Rules depend on the state of your customers, not only your own.",
+    "Card data sits under your payment provider and PCI rules.",
+    "Prices are in euros excluding taxes, paid by card through Stripe.",
+    "Time zone: answers come in the European working day.",
+    "The report records the technical findings."
+   ],
+   "steps": [
+    "Note when you found the issue.",
+    "Check what data could have been reached.",
+    "Ask your payment provider and your lawyer if needed.",
+    "Order the cleanup or the 29 EUR diagnostic. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days.",
+    "Keep the report."
+   ],
+   "faq": [
+    [
+     "Is the price in dollars?",
+     "No, euros."
+    ],
+    [
+     "Do you handle legal notices?",
+     "No."
+    ],
+    [
+     "Can you clean before I decide about notices?",
+     "Yes, but keep a backup so evidence is not lost."
+    ]
+   ],
+   "group": "aud"
   }
  }
 }
