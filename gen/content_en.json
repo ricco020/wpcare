@@ -1086,6 +1086,80 @@
     ]
    ],
    "group": "aud"
+  },
+  "wordpress-malware-removal-plugin-free": {
+   "nav": "Free plugin or service",
+   "h1": "WordPress malware removal plugin (free): what it can clean and when it cannot",
+   "meta": "Free WordPress malware plugins find known infections but often stop at detection. What a plugin can do, where it fails and when a one-off cleanup is cheaper.",
+   "intro": "A free security plugin is a good first step: it tells you which files differ from a clean WordPress install. The limit is that it runs inside the site that is already compromised, so an attacker with admin rights or a backdoor can hide from it or switch it off. This page helps you decide, in a few minutes, whether the plugin is enough.",
+   "h_causes": "When a free plugin is enough, and when it is not",
+   "h_steps": "A safe order of work",
+   "causes": [
+    "Enough: the scan flags one or two modified files, the infection is recent, you have a clean backup from before it and you can restore it.",
+    "Not enough: the scan comes back clean but visitors still get redirected, often only from Google results or on mobile.",
+    "Not enough: an admin user you did not create appears, or the infection returns within days of a cleanup.",
+    "Not enough: the plugin shows the problem but cleaning the files is a paid or manual step you cannot do safely.",
+    "Not enough: the host suspended the account or Google Search Console reports a security issue."
+   ],
+   "steps": [
+    "Take a full copy of files and database before touching anything.",
+    "Run the plugin scan and keep the list of flagged files. Compare core files with the official WordPress download for your exact version.",
+    "Check Users for unknown administrators, then change every admin, hosting, database and FTP password and regenerate the keys in wp-config.php.",
+    "Remove plugins and themes you do not use and reinstall the others from their official source, not from the backup.",
+    "If the symptoms come back after this, stop repeating the scan. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Can a free malware plugin remove everything?",
+     "Not reliably. A plugin finds known patterns inside the site. Backdoors stored in the database or in files that look normal can survive, which is why reinfection is common."
+    ],
+    [
+     "Is it safe to run a scan on a hacked site?",
+     "Yes for reading. But do not trust a clean result alone if the symptoms continue, because malware can hide from tools running on the same site."
+    ],
+    [
+     "What does the Wpcare diagnostic add?",
+     "A written report from outside the site, for 29 EUR, deducted from the 299 EUR cleanup if you order it within 30 days."
+    ]
+   ],
+   "group": "aud"
+  },
+  "wordpress-malware-scanner-online": {
+   "nav": "Malware scanner",
+   "h1": "WordPress malware scanner: what an online scan shows and what it misses",
+   "meta": "An online WordPress malware scanner only sees what a visitor sees. Learn what it can detect, what stays invisible and the next step when it says clean.",
+   "intro": "An online scanner fetches your pages from outside, like a visitor or a search bot. It is fast and needs no install, but it cannot read your server files or your database. A clean result means no visible infection on the pages it fetched, not that the site is clean.",
+   "h_causes": "What an external scan can and cannot see",
+   "h_steps": "What to do with the result",
+   "causes": [
+    "Can see: injected scripts and links in the HTML, known bad domains, blacklist status in public lists.",
+    "Can miss: redirects shown only to visitors arriving from Google, only on mobile, or only once per visitor.",
+    "Cannot see: backdoor files, rogue admin users and malicious rows in the database.",
+    "Cannot see: spam pages created under unusual URLs that are not linked from your site.",
+    "Cannot see: a pharma or casino spam that is served only to search engine bots."
+   ],
+   "steps": [
+    "If the scan flags something, treat it as real and take a full backup before changing anything.",
+    "If it says clean but you see odd redirects, spam in Google results or a security warning, believe the symptom, not the scan.",
+    "Search Google for site:yourdomain.com and look for pages you did not write.",
+    "Check Google Search Console for security issues and manual actions.",
+    "If the symptom persists, get a check from inside the site. Wpcare, one-off: 299 EUR excluding VAT for one site, written report included. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days."
+   ],
+   "faq": [
+    [
+     "Is a clean online scan proof that my site is safe?",
+     "No. It only covers what is served to the scanner. Server-side backdoors and conditional redirects can pass unseen."
+    ],
+    [
+     "Which is better, a scanner plugin or an online scanner?",
+     "They are complementary. The plugin sees files, the online scan sees what visitors get. Neither replaces a manual check when symptoms continue."
+    ],
+    [
+     "How fast is the Wpcare diagnostic?",
+     "The written report is delivered within 24 hours of payment and access, for 29 EUR deducted from the cleanup."
+    ]
+   ],
+   "group": "aud"
   }
  }
 }
