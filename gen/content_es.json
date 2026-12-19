@@ -613,6 +613,58 @@
    ],
    "pro": "Un profesional merece la pena cuando no puedes iniciar sesión en absoluto, cuando la redirección solo aparece desde los resultados de búsqueda o cuando la regla en .htaccess reaparece tras eliminarla. En esos casos la causa suele ser una puerta trasera, y encontrarla exige comparar archivo por archivo con copias limpias de WordPress, tus plugins y tu tema.",
    "included": "La limpieza de 299 EUR HT incluye localizar el código de redirección y el punto de entrada, limpiar los archivos y la base de datos, eliminar los administradores desconocidos y entregar una lista escrita de lo encontrado y lo modificado. El seguimiento de 49 EUR al mes es opcional."
+  },
+  "cleanup-cost": {
+   "nav": "Coste de la limpieza",
+   "h1": "Coste de la eliminación de malware en WordPress: limpieza puntual o plan anual",
+   "meta": "Lo que cuesta realmente limpiar un sitio WordPress hackeado: hágalo usted mismo, plan de seguridad anual con limpieza (MalCare 299 USD verificado) o limpieza puntual de 299 EUR. Cuál es más barato para un sitio o para varios.",
+   "intro": "Los precios para limpiar un sitio WordPress hackeado son difíciles de comparar porque algunos son puntuales y otros son suscripciones anuales. La tabla siguiente los pone en el mismo plano: qué paga, durante cuánto tiempo y qué está y no está incluido. Los precios de otros proveedores se leyeron en sus propias páginas de precios el 19 de diciembre de 2026 y cambiarán.",
+   "h_causes": "Qué cambia el precio de una limpieza",
+   "h_steps": "Las opciones comparadas",
+   "causes": [
+    "El número de sitios en la misma cuenta de alojamiento: un sitio infectado a menudo significa que todos lo están, y un precio por sitio se multiplica.",
+    "Si hay una puerta trasera oculta, lo cual determina si la limpieza se mantiene o la infección vuelve en cuestión de días.",
+    "Si el proveedor de alojamiento ya ha suspendido la cuenta, lo que añade el trabajo de conseguir que la reactive.",
+    "El tamaño de la base de datos, cuando se inyectaron páginas de spam o usuarios falsos allí y no solo en los archivos.",
+    "Si necesita una reparación puntual hoy o protección durante todo un año, que son productos distintos con precios distintos."
+   ],
+   "steps": [
+    "Hágalo usted mismo, 0 EUR: los escáneres gratuitos y nuestras guías paso a paso bastan para una infección simple. El riesgo es la puerta trasera que pasa por alto, y entonces paga dos veces, en tiempo y en una segunda infección.",
+    "Plan anual con limpieza incluida: MalCare Repair cuesta 299 USD por sitio y por año (5 sitios 899 USD), facturado anualmente, con la eliminación de malware y los escaneos incluidos. Su plan Protect más barato (99 USD por sitio y por año) no incluye la eliminación de malware. Fuente: malcare.com/pricing, leído el 19/12/2026.",
+    "Otras plataformas de seguridad (Sucuri, Wordfence Care y similares): se venden como suscripciones anuales que agrupan cortafuegos y limpieza. No citamos aquí sus precios porque no pudimos confirmarlos hoy en las páginas oficiales, verifíquelos antes de comparar.",
+    "Servicio de limpieza del proveedor de alojamiento: algunos proveedores limpian por una tarifa o solo restauran una copia de seguridad, lo que también restaura la vulnerabilidad. Pregunte si buscan el punto de entrada.",
+    "Wpcare, limpieza puntual: 299 EUR sin IVA para un sitio, con un informe escrito. Un diagnóstico escrito de 29 EUR se descuenta de los 299 EUR si encarga la limpieza en un plazo de 30 días. El mantenimiento opcional cuesta 49 EUR al mes, cancelable en cualquier momento."
+   ],
+   "faq": [
+    [
+     "¿Un plan anual es más barato que una limpieza puntual?",
+     "Para un sitio que se limpia una sola vez, una limpieza puntual de 299 EUR es un pago único, mientras que un plan anual a un precio similar también mantiene el escaneo durante un año. Si gestiona varios sitios, o espera ser atacado de nuevo, el plan anual puede ser una mejor inversión. Si solo necesita una limpieza, un pago puntual evita una renovación."
+    ],
+    [
+     "¿Por qué no simplemente restaurar una copia de seguridad?",
+     "Una copia de seguridad tomada después de la intrusión contiene la puerta trasera, y una tomada antes contiene el plugin vulnerable. Restaurar es útil solo si también encuentra el punto de entrada y lo actualiza."
+    ],
+    [
+     "¿Ofrecen una garantía de que el sitio no será hackeado de nuevo?",
+     "No. Nadie puede prometer eso honestamente. El informe enumera lo que se encontró, lo que se eliminó y qué actualizar para que el mismo agujero quede cerrado."
+    ],
+    [
+     "¿El precio de 299 EUR es por sitio?",
+     "Sí, para un sitio WordPress. Para varios sitios en una misma cuenta, escríbanos a través del formulario de pedido y le prepararemos un presupuesto según el trabajo real."
+    ],
+    [
+     "¿Por qué el diagnóstico cuesta 29 EUR?",
+     "Le dice si el sitio está infectado y dónde, antes de comprometerse con una limpieza. Se descuenta de los 299 EUR si encarga la limpieza en un plazo de 30 días."
+    ]
+   ],
+   "signs": [
+    "Está comparando un precio puntual con un precio anual y no sabe cuál es más barato.",
+    "Gestiona más de un sitio WordPress.",
+    "El sitio ya fue limpiado antes y volvió a infectarse.",
+    "No sabe siquiera si el sitio está infectado."
+   ],
+   "pro": "Compare por el coste total en doce meses, no por la cifra del titular. Un plan anual es la mejor opción si quiere un escaneo continuo en varios sitios. Una limpieza puntual es la mejor opción si tiene un solo sitio, quiere arreglarlo ahora y no desea una renovación. Si no está seguro de si el sitio está infectado, el diagnóstico de 29 EUR responde primero a eso.",
+   "included": "La limpieza de 299 EUR cubre un sitio WordPress: comparación del núcleo, los plugins y el tema con los originales limpios, eliminación de archivos inyectados y administradores desconocidos, comprobación de las tareas programadas y de las opciones de la base de datos, restablecimiento de claves y contraseñas, una verificación en Google Safe Browsing y un informe escrito. Donde no podemos estar seguros de que un archivo sea seguro, el informe lo indica."
   }
  }
 }

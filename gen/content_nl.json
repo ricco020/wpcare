@@ -613,6 +613,58 @@
    ],
    "pro": "Een professional is het waard wanneer u helemaal niet kunt inloggen, wanneer de omleiding alleen vanuit zoekresultaten verschijnt, of wanneer de regel in .htaccess terugkomt nadat u die hebt verwijderd. In die gevallen is de oorzaak meestal een backdoor, en het vinden ervan vergt een bestand voor bestand vergelijking met schone exemplaren van WordPress, uw plugins en uw thema.",
    "included": "De opschoning van 299 EUR HT omvat het opsporen van de omleidingscode en het toegangspunt, het schoonmaken van bestanden en database, het verwijderen van onbekende beheerders, en een schriftelijke lijst van wat is gevonden en gewijzigd. De opvolging van 49 EUR per maand is optioneel."
+  },
+  "cleanup-cost": {
+   "nav": "Opschoonkosten",
+   "h1": "Kosten van malwareverwijdering bij WordPress: eenmalige schoonmaak of jaarlijks abonnement?",
+   "meta": "Wat een gehackte WordPress-site echt kost om schoon te maken: zelf doen, jaarlijks beveiligingsabonnement met schoonmaak (MalCare 299 USD gecontroleerd) of eenmalig 299 EUR. Wat is goedkoper voor één site of meerdere sites.",
+   "intro": "De prijzen voor het schoonmaken van een gehackte WordPress-site zijn moeilijk te vergelijken omdat sommige eenmalig zijn en andere jaarlijkse abonnementen. De tabel hieronder zet ze op gelijke voet: wat u betaalt, voor hoe lang, en wat wel en niet inbegrepen is. Prijzen van andere aanbieders werden op 19 december 2026 op hun eigen prijspagina's gelezen en zullen veranderen.",
+   "h_causes": "Wat de prijs van een schoonmaak verandert",
+   "h_steps": "De opties vergeleken",
+   "causes": [
+    "Het aantal sites op hetzelfde hostingaccount: één geïnfecteerde site betekent vaak dat ze allemaal zijn, en een prijs per site vermenigvuldigt.",
+    "Of er een backdoor verstopt is, wat bepaalt of de schoonmaak standhoudt of de infectie binnen enkele dagen terugkeert.",
+    "Of de host het account al heeft opgeschort, wat het werk toevoegt om het weer te laten activeren.",
+    "De grootte van de database, wanneer spampagina's of valse gebruikers daar zijn geïnjecteerd en niet alleen in bestanden.",
+    "Of u vandaag een eenmalige reparatie nodig heeft of bescherming voor een heel jaar, wat verschillende producten zijn met verschillende prijzen."
+   ],
+   "steps": [
+    "Zelf doen, 0 EUR: gratis scanners en onze stap-voor-stapgidsen volstaan voor een eenvoudige infectie. Het risico is de backdoor die u mist, en dan betaalt u twee keer, in tijd en in een tweede infectie.",
+    "Jaarlijks abonnement met schoonmaak inbegrepen: MalCare Repair kost 299 USD per site per jaar (5 sites 899 USD), jaarlijks gefactureerd, met malwareverwijdering en scans inbegrepen. Het goedkopere Protect-abonnement (99 USD per site per jaar) omvat geen malwareverwijdering. Bron: malcare.com/pricing, gelezen op 19/12/2026.",
+    "Andere beveiligingsplatforms (Sucuri, Wordfence Care en dergelijke): verkocht als jaarlijkse abonnementen die firewall en schoonmaak combineren. We citeren hun prijzen hier niet omdat we ze vandaag niet op de officiële pagina's konden bevestigen, controleer ze voordat u vergelijkt.",
+    "Schoonmaakservice van de host: sommige hosts maken schoon tegen betaling of zetten alleen een backup terug, wat ook het lek herstelt. Vraag of zij de toegangspunt zoeken.",
+    "Wpcare, eenmalig: 299 EUR exclusief btw voor één site, met een geschreven rapport. Een geschreven diagnose van 29 EUR wordt afgetrokken van de 299 EUR als u de schoonmaak binnen 30 dagen bestelt. Optionele zorg is 49 EUR per maand, altijd opzegbaar."
+   ],
+   "faq": [
+    [
+     "Is een jaarlijks abonnement goedkoper dan een eenmalige schoonmaak?",
+     "Voor één site die eenmaal wordt schoongemaakt, is een eenmalige betaling van 299 EUR een enkele betaling, terwijl een jaarlijks abonnement tegen een vergelijkbare prijs ook een jaar lang blijft scannen. Als u meerdere sites beheert of verwacht opnieuw te worden aangevallen, kan het jaarlijkse abonnement een betere waarde zijn. Als u slechts één schoonmaak nodig heeft, vermijdt een eenmalige betaling een verlenging."
+    ],
+    [
+     "Waarom niet gewoon een backup terugzetten?",
+     "Een backup die na de inbraak is gemaakt bevat de backdoor, en een backup die ervoor is gemaakt bevat het kwetsbare plugin. Terugzetten is alleen nuttig als u ook het toegangspunt vindt en het bijwerkt."
+    ],
+    [
+     "Is er een garantie dat de site niet opnieuw wordt gehackt?",
+     "Nee. Niemand kan dat eerlijk beloven. Het rapport vermeldt wat er is gevonden, wat er is verwijderd en wat u moet bijwerken zodat hetzelfde gat wordt gesloten."
+    ],
+    [
+     "Is de prijs van 299 EUR per site?",
+     "Ja, voor één WordPress-site. Voor meerdere sites op één account, schrijf ons via het bestelformulier en we stellen een offerte op voor het werkelijke werk."
+    ],
+    [
+     "Waarom kost de diagnose 29 EUR?",
+     "Ze vertelt u of de site geïnfecteerd is en waar, voordat u zich vastlegt op een schoonmaak. Ze wordt afgetrokken van de 299 EUR als u de schoonmaak binnen 30 dagen bestelt."
+    ]
+   ],
+   "signs": [
+    "U vergelijkt een eenmalige prijs met een jaarlijkse prijs en kunt niet zien wat goedkoper is.",
+    "U beheert meer dan één WordPress-site.",
+    "De site is eerder schoongemaakt en opnieuw geïnfecteerd geraakt.",
+    "U weet helemaal niet of de site geïnfecteerd is."
+   ],
+   "pro": "Vergelijk op de totale kosten over twaalf maanden, niet op het grote getal. Een jaarlijks abonnement is de betere keuze als u doorlopende scans op meerdere sites wilt. Een eenmalige schoonmaak is de betere keuze als u één site heeft, die nu gerepareerd wilt hebben en geen verlenging wilt. Als u niet zeker weet of de site überhaupt geïnfecteerd is, geeft de diagnose van 29 EUR daar eerst antwoord op.",
+   "included": "De schoonmaak van 299 EUR dekt één WordPress-site: vergelijking van core, plugins en thema met schone originelen, verwijdering van geïnjecteerde bestanden en onbekende beheerders, controle van geplande taken en databaseopties, reset van sleutels en wachtwoorden, een Google Safe Browsing-controle, en een geschreven rapport. Waar we niet zeker kunnen zijn dat een bestand veilig is, staat dat in het rapport."
   }
  }
 }

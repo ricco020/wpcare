@@ -613,6 +613,58 @@
    ],
    "pro": "Faire appel à un professionnel se justifie quand vous ne pouvez plus vous connecter du tout, quand la redirection n'apparaît que depuis les résultats de recherche, ou quand la règle dans .htaccess revient après suppression. Dans ces cas, la cause est généralement une backdoor, et sa localisation demande une comparaison fichier par fichier avec des copies propres de WordPress, de vos extensions et de votre thème.",
    "included": "Le nettoyage à 299 EUR HT couvre la localisation du code de redirection et du point d'entrée, le nettoyage des fichiers et de la base de données, la suppression des administrateurs inconnus, et un rapport écrit de ce qui a été trouvé et modifié. Le suivi à 49 EUR par mois est optionnel."
+  },
+  "cleanup-cost": {
+   "nav": "Coût du nettoyage",
+   "h1": "Prix de la suppression de malware WordPress : nettoyage ponctuel ou plan annuel ?",
+   "meta": "Ce que coûte réellement le nettoyage d'un site WordPress piraté : DIY, plan de sécurité annuel avec nettoyage (MalCare 299 USD vérifié) ou nettoyage ponctuel à 299 EUR. Lequel est moins cher pour un site ou plusieurs.",
+   "intro": "Les prix de nettoyage d'un site WordPress piraté sont difficiles à comparer car certains sont ponctuels et d'autres sont des abonnements annuels. Le tableau ci-dessous les met sur un pied d'égalité : ce que vous payez, pour combien de temps, et ce qui est inclus ou non. Les prix d'autres fournisseurs ont été lus sur leurs propres pages de tarification le 19 décembre 2026 et changeront.",
+   "h_causes": "Ce qui fait varier le prix d'un nettoyage",
+   "h_steps": "Les options comparées",
+   "causes": [
+    "Le nombre de sites sur le même compte d'hébergement : un site infecté signifie souvent qu'ils le sont tous, et un prix par site se multiplie.",
+    "La présence d'une backdoor cachée, qui détermine si le nettoyage tient ou si l'infection revient en quelques jours.",
+    "Le fait que l'hébergeur ait déjà suspendu le compte, ce qui ajoute le travail de remise en service.",
+    "La taille de la base de données, lorsque des pages de spam ou de faux utilisateurs y ont été injectés et pas seulement dans les fichiers.",
+    "Le besoin d'une correction ponctuelle aujourd'hui ou d'une protection pour une année entière, qui sont des produits différents avec des prix différents."
+   ],
+   "steps": [
+    "Le faire vous-même, 0 EUR : les scanners gratuits et nos guides pas à pas suffisent pour une infection simple. Le risque est la backdoor que vous ratez, et alors vous payez deux fois, en temps et en seconde infection.",
+    "Plan annuel avec nettoyage inclus : MalCare Repair est à 299 USD par site et par an (5 sites 899 USD), facturé annuellement, avec nettoyage de malware et scans inclus. Son plan Protect moins cher (99 USD par site et par an) n'inclut pas le nettoyage de malware. Source : malcare.com/pricing, lu le 19/12/2026.",
+    "Autres plateformes de sécurité (Sucuri, Wordfence Care et similaires) : vendues comme des abonnements annuels qui regroupent pare-feu et nettoyage. Nous ne citons pas leurs prix ici car nous n'avons pas pu les confirmer sur les pages officielles aujourd'hui, vérifiez-les avant de comparer.",
+    "Service de nettoyage de l'hébergeur : certains hébergeurs nettoient pour un frais ou ne font que restaurer une sauvegarde, ce qui restaure aussi la vulnérabilité. Demandez s'ils recherchent le point d'entrée.",
+    "Wpcare, ponctuel : 299 EUR hors TVA pour un site, avec un rapport écrit. Un diagnostic écrit à 29 EUR est déduit des 299 EUR si vous commandez le nettoyage dans les 30 jours. Une maintenance optionnelle est à 49 EUR par mois, résiliable à tout moment."
+   ],
+   "faq": [
+    [
+     "Un plan annuel est-il moins cher qu'un nettoyage ponctuel ?",
+     "Pour un site nettoyé une seule fois, un ponctuel à 299 EUR est un paiement unique, alors qu'un plan annuel à un prix similaire assure aussi les scans pendant un an. Si vous gérez plusieurs sites, ou vous attendez à être attaqué de nouveau, le plan annuel peut être un meilleur rapport qualité-prix. Si vous n'avez besoin que d'un nettoyage, un paiement ponctuel évite un renouvellement."
+    ],
+    [
+     "Pourquoi ne pas simplement restaurer une sauvegarde ?",
+     "Une sauvegarde prise après l'intrusion contient la backdoor, et une prise avant contient le plugin vulnérable. La restauration n'est utile que si vous trouvez aussi le point d'entrée et que vous le mettez à jour."
+    ],
+    [
+     "Avez-vous une garantie que le site ne sera plus piraté ?",
+     "Non. Personne ne peut honnêtement le promettre. Le rapport liste ce qui a été trouvé, ce qui a été supprimé et ce qu'il faut mettre à jour pour que la même faille soit fermée."
+    ],
+    [
+     "Le prix de 299 EUR est-il par site ?",
+     "Oui, pour un site WordPress. Pour plusieurs sites sur un compte, écrivez-nous via le formulaire de commande et nous chiffrerons le travail réel."
+    ],
+    [
+     "Pourquoi le diagnostic est-il à 29 EUR ?",
+     "Il vous dit si le site est infecté et où, avant de vous engager dans un nettoyage. Il est déduit des 299 EUR si vous commandez le nettoyage dans les 30 jours."
+    ]
+   ],
+   "signs": [
+    "Vous comparez un prix ponctuel avec un prix annuel et ne pouvez pas dire lequel est moins cher.",
+    "Vous gérez plus d'un site WordPress.",
+    "Le site a déjà été nettoyé et a été infecté de nouveau.",
+    "Vous ne savez pas si le site est infecté du tout."
+   ],
+   "pro": "Comparez sur le coût total sur douze mois, pas sur le chiffre affiché. Un plan annuel est le meilleur choix si vous voulez des scans en continu sur plusieurs sites. Un nettoyage ponctuel est le meilleur choix si vous avez un seul site, voulez qu'il soit corrigé maintenant et ne voulez pas de renouvellement. Si vous n'êtes pas sûr que le site soit infecté, le diagnostic à 29 EUR répond d'abord à cela.",
+   "included": "Le nettoyage à 299 EUR couvre un site WordPress : comparaison du core, des plugins et du thème avec les originaux propres, suppression des fichiers injectés et des administrateurs inconnus, vérification des tâches planifiées et des options de la base de données, réinitialisation des clés et mots de passe, une vérification Google Safe Browsing, et un rapport écrit. Lorsque nous ne pouvons pas être sûrs qu'un fichier est sain, le rapport le dit."
   }
  }
 }

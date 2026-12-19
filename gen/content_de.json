@@ -664,6 +664,58 @@
    ],
    "pro": "Holen Sie Hilfe, wenn die Seite mit einer betroffenen Version und einer der beiden Optionen lief und Sie eine abgelegte Datei nicht ausschließen können, denn ein Update findet keine Backdoor. Auch sinnvoll bei Sperrung durch den Hoster oder wenn Kundendaten betroffen sein könnten.",
    "included": "Wir prüfen Ihre Dateien gegen saubere Originale, suchen über diese Lücke abgelegtes PHP und unbekannte Administratoren, prüfen geplante Aufgaben, entfernen eingeschleuste Dateien, setzen Keys und Passwörter zurück, prüfen die Adresse mit Google Safe Browsing und liefern einen schriftlichen Bericht. Wo wir eine Datei nicht sicher bewerten können, steht das im Bericht."
+  },
+  "cleanup-cost": {
+   "nav": "Bereinigungskosten",
+   "h1": "Kosten der Malware-Entfernung bei WordPress: einmalige Bereinigung oder Jahresplan?",
+   "meta": "Was eine gehackte WordPress-Seite wirklich kostet: Selbstreinigung, Jahresplan mit Bereinigung (MalCare 299 USD geprüft) oder einmalig 299 EUR. Was ist für eine Seite oder mehrere günstiger.",
+   "intro": "Die Preise für die Bereinigung einer gehackten WordPress-Seite lassen sich schwer vergleichen, weil manche einmalig sind und manche Jahresabonnements. Die Tabelle unten stellt sie auf eine gemeinsame Grundlage: was Sie zahlen, für wie lange und was enthalten ist und was nicht. Preise anderer Anbieter wurden am 19. Dezember 2026 auf deren eigenen Preisseiten gelesen und werden sich ändern.",
+   "h_causes": "Was den Preis einer Bereinigung verändert",
+   "h_steps": "Die verglichenen Optionen",
+   "causes": [
+    "Die Anzahl der Seiten auf demselben Hosting-Konto: eine infizierte Seite bedeutet oft, dass alle infiziert sind, und ein Preis pro Seite vervielfacht sich.",
+    "Ob eine Hintertür versteckt ist, was entscheidet, ob die Bereinigung hält oder die Infektion innerhalb weniger Tage zurückkehrt.",
+    "Ob der Hoster das Konto bereits gesperrt hat, was die Arbeit dazukommen lässt, es wieder freischalten zu lassen.",
+    "Die Größe der Datenbank, wenn Spam-Seiten oder gefälschte Benutzer dort eingeschleust wurden und nicht nur in Dateien.",
+    "Ob Sie heute eine einmalige Lösung brauchen oder Schutz für ein ganzes Jahr, was unterschiedliche Produkte mit unterschiedlichen Preisen sind."
+   ],
+   "steps": [
+    "Selbst machen, 0 EUR: kostenlose Scanner und unsere Schritt-für-Schritt-Anleitungen reichen für eine einfache Infektion aus. Das Risiko ist die Hintertür, die Sie übersehen, und dann zahlen Sie doppelt, in Zeit und in einer zweiten Infektion.",
+    "Jahresplan mit enthaltener Bereinigung: MalCare Repair kostet 299 USD pro Seite und Jahr (5 Seiten 899 USD), jährlich abgerechnet, mit enthaltener Malware-Bereinigung und Scans. Der günstigere Protect-Plan (99 USD pro Seite und Jahr) enthält keine Malware-Bereinigung. Quelle: malcare.com/pricing, gelesen am 19/12/2026.",
+    "Andere Sicherheitsplattformen (Sucuri, Wordfence Care und Ähnliche): als Jahresabonnements verkauft, die Firewall und Bereinigung bündeln. Wir nennen deren Preise hier nicht, weil wir sie heute nicht auf den offiziellen Seiten bestätigen konnten, prüfen Sie sie, bevor Sie vergleichen.",
+    "Bereinigungsdienst des Hosters: manche Hoster bereinigen gegen Gebühr oder stellen nur ein Backup wieder her, was auch die Sicherheitslücke wiederherstellt. Fragen Sie, ob sie den Einstiegspunkt suchen.",
+    "Wpcare, einmalig: 299 EUR zzgl. MwSt. für eine Seite, mit schriftlichem Bericht. Eine schriftliche Diagnose für 29 EUR wird von den 299 EUR abgezogen, wenn Sie die Bereinigung innerhalb von 30 Tagen beauftragen. Optionale Betreuung kostet 49 EUR pro Monat, jederzeit kündbar."
+   ],
+   "faq": [
+    [
+     "Ist ein Jahresplan günstiger als eine einmalige Bereinigung?",
+     "Für eine Seite, die nur einmal bereinigt wird, sind einmalige 299 EUR eine einzelne Zahlung, während ein Jahresplan zum ähnlichen Preis zusätzlich ein ganzes Jahr lang Scans bietet. Wenn Sie mehrere Seiten verwalten oder mit weiteren Angriffen rechnen, kann der Jahresplan das bessere Angebot sein. Wenn Sie nur eine Bereinigung brauchen, vermeidet eine einmalige Zahlung eine Verlängerung."
+    ],
+    [
+     "Warum nicht einfach ein Backup wiederherstellen?",
+     "Ein Backup, das nach dem Einbruch erstellt wurde, enthält die Hintertür, und eines, das davor erstellt wurde, enthält das verwundbare Plugin. Das Wiederherstellen ist nur nützlich, wenn Sie auch den Einstiegspunkt finden und aktualisieren."
+    ],
+    [
+     "Gibt es eine Garantie, dass die Seite nicht wieder gehackt wird?",
+     "Nein. Das kann niemand ehrlich versprechen. Der Bericht listet auf, was gefunden wurde, was entfernt wurde und was zu aktualisieren ist, damit dieselbe Lücke geschlossen wird."
+    ],
+    [
+     "Gilt der Preis von 299 EUR pro Seite?",
+     "Ja, für eine WordPress-Seite. Für mehrere Seiten auf einem Konto schreiben Sie uns über das Bestellformular und wir machen ein Angebot für die tatsächliche Arbeit."
+    ],
+    [
+     "Warum kostet die Diagnose 29 EUR?",
+     "Sie sagt Ihnen, ob die Seite infiziert ist und wo, bevor Sie sich für eine Bereinigung entscheiden. Sie wird von den 299 EUR abgezogen, wenn Sie die Bereinigung innerhalb von 30 Tagen beauftragen."
+    ]
+   ],
+   "signs": [
+    "Sie vergleichen einen einmaligen Preis mit einem Jahrespreis und können nicht erkennen, was günstiger ist.",
+    "Sie verwalten mehr als eine WordPress-Seite.",
+    "Die Seite wurde bereits bereinigt und wieder infiziert.",
+    "Sie wissen überhaupt nicht, ob die Seite infiziert ist."
+   ],
+   "pro": "Vergleichen Sie anhand der Gesamtkosten über zwölf Monate, nicht anhand der großen Zahl. Ein Jahresplan ist die bessere Wahl, wenn Sie kontinuierliche Scans auf mehreren Seiten wollen. Eine einmalige Bereinigung ist die bessere Wahl, wenn Sie eine einzige Seite haben, sie sofort behoben wollen und keine Verlängerung wollen. Wenn Sie unsicher sind, ob die Seite überhaupt infiziert ist, beantwortet die Diagnose für 29 EUR das zuerst.",
+   "included": "Die Bereinigung für 299 EUR umfasst eine WordPress-Seite: Abgleich von Core, Plugins und Theme mit sauberen Originalen, Entfernung eingeschleuster Dateien und unbekannter Administratoren, Prüfung geplanter Aufgaben und Datenbankoptionen, Zurücksetzen von Schlüsseln und Passwörtern, eine Prüfung bei Google Safe Browsing und ein schriftlicher Bericht. Wo wir nicht sicher sein können, dass eine Datei sicher ist, sagt der Bericht das."
   }
  }
 }

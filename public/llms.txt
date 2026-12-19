@@ -112,3 +112,10 @@ https://wpcarerescue.com/es/wp-rocket-cve-2026-125812/
 https://wpcarerescue.com/it/wp-rocket-cve-2026-125812/
 https://wpcarerescue.com/pt/wp-rocket-cve-2026-125812/
 https://wpcarerescue.com/nl/wp-rocket-cve-2026-125812/
+https://wpcarerescue.com/fr/cleanup-cost/
+https://wpcarerescue.com/en/cleanup-cost/
+https://wpcarerescue.com/es/cleanup-cost/
+https://wpcarerescue.com/de/cleanup-cost/
+https://wpcarerescue.com/it/cleanup-cost/
+https://wpcarerescue.com/pt/cleanup-cost/
+https://wpcarerescue.com/nl/cleanup-cost/

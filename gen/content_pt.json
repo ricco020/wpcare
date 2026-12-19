@@ -613,6 +613,58 @@
    ],
    "pro": "Um profissional justifica-se quando não consegue iniciar sessão de todo, quando o redirecionamento só aparece a partir de resultados de pesquisa, ou quando a regra no .htaccess volta depois de a remover. Nesses casos, a causa é normalmente uma backdoor, e encontrá-la exige uma comparação ficheiro a ficheiro com cópias limpas do WordPress, dos seus plugins e do seu tema.",
    "included": "A limpeza de 299 EUR HT abrange a localização do código de redirecionamento e do ponto de entrada, a limpeza dos ficheiros e da base de dados, a remoção de administradores desconhecidos e uma lista escrita do que foi encontrado e alterado. O acompanhamento de 49 EUR por mês é opcional."
+  },
+  "cleanup-cost": {
+   "nav": "Custo da limpeza",
+   "h1": "Custo da remoção de malware WordPress: limpeza única ou plano anual?",
+   "meta": "Quanto custa realmente limpar um site WordPress invadido: você mesmo fazer, plano de segurança anual com limpeza (MalCare 299 USD verificado) ou limpeza única de 299 EUR. Qual é mais barato para um site ou para vários.",
+   "intro": "Os preços para limpar um site WordPress invadido são difíceis de comparar porque alguns são únicos e outros são subscrições anuais. A tabela abaixo coloca-os na mesma base: o que paga, durante quanto tempo e o que está e não está incluído. Os preços de outros fornecedores foram lidos nas suas próprias páginas de preços em 19 de dezembro de 2026 e mudarão.",
+   "h_causes": "O que altera o preço de uma limpeza",
+   "h_steps": "As opções comparadas",
+   "causes": [
+    "O número de sites na mesma conta de alojamento: um site infetado muitas vezes significa que todos o estão, e um preço por site multiplica-se.",
+    "Se existe uma porta de entrada escondida, o que decide se a limpeza se mantém ou se a infeção regressa em poucos dias.",
+    "Se o fornecedor de alojamento já suspendeu a conta, o que acrescenta o trabalho de a reativar.",
+    "O tamanho da base de dados, quando páginas de spam ou utilizadores falsos foram injetados aí e não apenas nos ficheiros.",
+    "Se precisa de uma correção única hoje ou de proteção durante um ano inteiro, que são produtos diferentes com preços diferentes."
+   ],
+   "steps": [
+    "Fazer você mesmo, 0 EUR: scanners gratuitos e os nossos guias passo a passo bastam para uma infeção simples. O risco é a porta de entrada que não encontra, e depois paga duas vezes, em tempo e numa segunda infeção.",
+    "Plano anual com limpeza incluída: o MalCare Repair custa 299 USD por site por ano (5 sites 899 USD), faturado anualmente, com remoção de malware e análises incluídas. O seu plano Protect mais barato (99 USD por site por ano) não inclui a remoção de malware. Fonte: malcare.com/pricing, consultado em 19/12/2026.",
+    "Outras plataformas de segurança (Sucuri, Wordfence Care e semelhantes): vendidas como subscrições anuais que agrupam firewall e limpeza. Não citamos aqui os seus preços porque não os conseguimos confirmar hoje nas páginas oficiais, verifique-os antes de comparar.",
+    "Serviço de limpeza do fornecedor de alojamento: alguns fornecedores limpam mediante pagamento ou apenas restauram uma cópia de segurança, o que também restaura a vulnerabilidade. Pergunte se procuram o ponto de entrada.",
+    "Wpcare, pagamento único: 299 EUR sem IVA para um site, com um relatório escrito. Um diagnóstico escrito de 29 EUR é deduzido dos 299 EUR se encomendar a limpeza no prazo de 30 dias. Manutenção opcional de 49 EUR por mês, cancelável a qualquer momento."
+   ],
+   "faq": [
+    [
+     "Um plano anual é mais barato do que uma limpeza única?",
+     "Para um site que é limpo uma vez, um pagamento único de 299 EUR é um único pagamento, enquanto um plano anual a um preço semelhante também mantém a análise durante um ano. Se gere vários sites, ou espera ser atacado novamente, o plano anual pode ser mais vantajoso. Se só precisa de uma limpeza, um pagamento único evita uma renovação."
+    ],
+    [
+     "Porque não simplesmente restaurar uma cópia de segurança?",
+     "Uma cópia de segurança feita após a intrusão contém a porta de entrada, e uma feita antes contém o plugin vulnerável. Restaurar só é útil se também encontrar o ponto de entrada e o atualizar."
+    ],
+    [
+     "Existe uma garantia de que o site não será invadido novamente?",
+     "Não. Ninguém pode prometer isso honestamente. O relatório lista o que foi encontrado, o que foi removido e o que deve ser atualizado para que a mesma falha fique fechada."
+    ],
+    [
+     "O preço de 299 EUR é por site?",
+     "Sim, para um site WordPress. Para vários sites numa só conta, escreva-nos através do formulário de encomenda e enviaremos um orçamento para o trabalho real."
+    ],
+    [
+     "Porque é que o diagnóstico custa 29 EUR?",
+     "Diz-lhe se o site está infetado e onde, antes de se comprometer com uma limpeza. É deduzido dos 299 EUR se encomendar a limpeza no prazo de 30 dias."
+    ]
+   ],
+   "signs": [
+    "Está a comparar um preço único com um preço anual e não consegue perceber qual é mais barato.",
+    "Gere mais do que um site WordPress.",
+    "O site já foi limpo antes e foi infetado novamente.",
+    "Não sabe se o site está infetado de todo."
+   ],
+   "pro": "Compare pelo custo total em doze meses, não pelo número em destaque. Um plano anual é a melhor escolha se quer análise contínua em vários sites. Uma limpeza única é a melhor escolha se tem um único site, quer que fique resolvido agora e não quer uma renovação. Se não tem a certeza se o site está sequer infetado, o diagnóstico de 29 EUR responde primeiro a isso.",
+   "included": "A limpeza de 299 EUR cobre um site WordPress: comparação do núcleo, dos plugins e do tema com os originais limpos, remoção de ficheiros injetados e de administradores desconhecidos, verificação das tarefas agendadas e das opções da base de dados, reposição das chaves e das palavras-passe, uma verificação do Google Safe Browsing e um relatório escrito. Quando não podemos ter a certeza de que um ficheiro é seguro, o relatório diz-lo."
   }
  }
 }

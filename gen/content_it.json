@@ -613,6 +613,58 @@
    ],
    "pro": "Un professionista conviene quando non riesci più a collegarti, quando il redirect compare solo dai risultati di ricerca o quando la regola in .htaccess ricompare dopo averla rimossa. In quei casi la causa è di solito una backdoor, e trovarla richiede un confronto file per file con copie pulite di WordPress, dei tuoi plugin e del tuo tema.",
    "included": "La pulizia a 299 EUR HT comprende l'individuazione del codice di redirect e del punto di ingresso, la pulizia di file e database, la rimozione degli amministratori sconosciuti e un rapporto scritto di ciò che è stato trovato e modificato. Il follow-up di 49 EUR al mese è facoltativo."
+  },
+  "cleanup-cost": {
+   "nav": "Costo del cleanup",
+   "h1": "Costo della rimozione malware da WordPress: cleanup una tantum o piano annuale?",
+   "meta": "Quanto costa davvero ripulire un sito WordPress violato: fai da te, piano di sicurezza annuale con cleanup incluso (MalCare 299 USD verificato) oppure una tantum a 299 EUR. Quale conviene per un sito o per più siti.",
+   "intro": "I prezzi per ripulire un sito WordPress violato sono difficili da confrontare perché alcuni sono una tantum e altri sono abbonamenti annuali. La tabella qui sotto li mette sullo stesso piano: quanto paghi, per quanto tempo e cosa è incluso e cosa no. I prezzi di altri fornitori sono stati letti sulle loro pagine prezzi il 19 dicembre 2026 e cambieranno.",
+   "h_causes": "Cosa fa variare il prezzo di un cleanup",
+   "h_steps": "Le opzioni a confronto",
+   "causes": [
+    "Il numero di siti sullo stesso account di hosting: un solo sito infetto spesso significa che lo sono tutti, e un prezzo per sito si moltiplica.",
+    "Se è nascosta una backdoor, che decide se il cleanup regge o se l'infezione torna entro pochi giorni.",
+    "Se l'host ha già sospeso l'account, il che aggiunge il lavoro di farlo riattivare.",
+    "La dimensione del database, quando pagine spam o utenti falsi sono stati iniettati lì e non solo nei file.",
+    "Se ti serve una correzione una tantum oggi o una protezione per un anno intero, che sono prodotti diversi con prezzi diversi."
+   ],
+   "steps": [
+    "Farlo da soli, 0 EUR: scanner gratuiti e le nostre guide passo passo bastano per un'infezione semplice. Il rischio è la backdoor che ti sfugge, e poi paghi due volte, in tempo e in una seconda infezione.",
+    "Piano annuale con cleanup incluso: MalCare Repair costa 299 USD per sito all'anno (5 siti 899 USD), fatturato annualmente, con rimozione malware e scansioni incluse. Il suo piano Protect più economico (99 USD per sito all'anno) non include la rimozione malware. Fonte: malcare.com/pricing, letto il 19/12/2026.",
+    "Altre piattaforme di sicurezza (Sucuri, Wordfence Care e simili): vendute come abbonamenti annuali che includono firewall e cleanup. Non citiamo qui i loro prezzi perché non abbiamo potuto confermarli oggi sulle pagine ufficiali, verificali prima di confrontare.",
+    "Servizio di cleanup dell'host: alcuni host puliscono a pagamento o ripristinano soltanto un backup, il che ripristina anche la vulnerabilità. Chiedi se cercano il punto di ingresso.",
+    "Wpcare, una tantum: 299 EUR IVA esclusa per un sito, con un rapporto scritto. Una diagnosi scritta a 29 EUR è detratta dai 299 EUR se ordini il cleanup entro 30 giorni. La manutenzione facoltativa costa 49 EUR al mese, disdiciabile in qualsiasi momento."
+   ],
+   "faq": [
+    [
+     "Un piano annuale costa meno di un cleanup una tantum?",
+     "Per un sito ripulito una sola volta, una tantum a 299 EUR è un pagamento unico, mentre un piano annuale a un prezzo simile mantiene anche la scansione per un anno. Se gestisci più siti, o prevedi di essere attaccato di nuovo, il piano annuale può essere più conveniente. Se ti serve solo un cleanup, un pagamento una tantum evita un rinnovo."
+    ],
+    [
+     "Perché non ripristinare semplicemente un backup?",
+     "Un backup fatto dopo l'intrusione contiene la backdoor, e uno fatto prima contiene il plugin vulnerabile. Il ripristino è utile solo se trovi anche il punto di ingresso e lo aggiorni."
+    ],
+    [
+     "Avete una garanzia che il sito non verrà più violato?",
+     "No. Nessuno può onestamente prometterlo. Il rapporto elenca cosa è stato trovato, cosa è stato rimosso e cosa aggiornare per chiudere la stessa falla."
+    ],
+    [
+     "Il prezzo di 299 EUR è per sito?",
+     "Sì, per un sito WordPress. Per più siti su un account, scrivici tramite il modulo d'ordine e ti faremo un preventivo sul lavoro reale."
+    ],
+    [
+     "Perché la diagnosi costa 29 EUR?",
+     "Ti dice se il sito è infetto e dove, prima di impegnarti in un cleanup. È detratta dai 299 EUR se ordini il cleanup entro 30 giorni."
+    ]
+   ],
+   "signs": [
+    "Stai confrontando un prezzo una tantum con un prezzo annuale e non riesci a capire quale conviene.",
+    "Gestisci più di un sito WordPress.",
+    "Il sito è già stato ripulito ed è stato infettato di nuovo.",
+    "Non sai se il sito sia infetto o meno."
+   ],
+   "pro": "Confronta sul costo totale su dodici mesi, non sul numero in evidenza. Un piano annuale è la scelta migliore se vuoi la scansione continua su più siti. Un cleanup una tantum è la scelta migliore se hai un solo sito, vuoi sistemarlo subito e non vuoi un rinnovo. Se non sei sicuro che il sito sia davvero infetto, la diagnosi a 29 EUR risponde prima a questo.",
+   "included": "Il cleanup a 299 EUR copre un sito WordPress: confronto di core, plugin e tema con gli originali puliti, rimozione dei file iniettati e degli amministratori sconosciuti, verifica delle attività pianificate e delle opzioni del database, reset delle chiavi e delle password, un controllo su Google Safe Browsing e un rapporto scritto. Dove non possiamo essere sicuri che un file sia sicuro, il rapporto lo dice."
   }
  }
 }

@@ -664,6 +664,58 @@
    ],
    "pro": "Call a professional if the site ran an affected version with one of the two options enabled and you cannot rule out a dropped file, since updating alone does not find a backdoor. It is also worth it if the host has suspended the site or customer data is involved.",
    "included": "We check your files against clean originals, look for PHP dropped through this flaw and for unknown administrators, check scheduled tasks, remove injected files, reset keys and passwords, then check the address with Google Safe Browsing and give you a written report. Where we cannot be sure a file is safe, the report says so."
+  },
+  "cleanup-cost": {
+   "nav": "Cleanup cost",
+   "h1": "WordPress malware removal cost: one-off cleanup or yearly plan?",
+   "meta": "What a hacked WordPress site really costs to clean: DIY, yearly security plan with cleanup (MalCare 299 USD checked) or one-off 299 EUR. Which is cheaper for one site or several.",
+   "intro": "Prices for cleaning a hacked WordPress site are hard to compare because some are one-off and some are yearly subscriptions. The table below puts them on the same footing: what you pay, for how long, and what is and is not included. Prices from other vendors were read on their own pricing pages on 19 December 2026 and will change.",
+   "h_causes": "What changes the price of a cleanup",
+   "h_steps": "The options compared",
+   "causes": [
+    "The number of sites on the same hosting account: one infected site often means all of them are, and a per-site price multiplies.",
+    "Whether a backdoor is hidden, which decides if the cleanup holds or the infection returns within days.",
+    "Whether the host has already suspended the account, which adds the work of getting it reinstated.",
+    "The size of the database, when spam pages or fake users were injected there and not only in files.",
+    "Whether you need a one-off fix today or protection for a whole year, which are different products with different prices."
+   ],
+   "steps": [
+    "Do it yourself, 0 EUR: free scanners and our step-by-step guides are enough for a simple infection. The risk is the backdoor you miss, and then you pay twice, in time and in a second infection.",
+    "Yearly plan with cleanup included: MalCare Repair is 299 USD per site per year (5 sites 899 USD), billed yearly, with malware cleanup and scans included. Its cheaper Protect plan (99 USD per site per year) does not include malware cleanup. Source: malcare.com/pricing, read 19/12/2026.",
+    "Other security platforms (Sucuri, Wordfence Care and similar): sold as yearly subscriptions that bundle firewall and cleanup. We do not quote their prices here because we could not confirm them on the official pages today, check them before you compare.",
+    "Host cleanup service: some hosts clean for a fee or only restore a backup, which also restores the vulnerability. Ask whether they look for the entry point.",
+    "Wpcare, one-off: 299 EUR excluding VAT for one site, with a written report. A 29 EUR written diagnostic is deducted from the 299 EUR if you order the cleanup within 30 days. Optional care is 49 EUR per month, cancel any time."
+   ],
+   "faq": [
+    [
+     "Is a yearly plan cheaper than a one-off cleanup?",
+     "For one site that is cleaned once, a one-off 299 EUR is a single payment, whereas a yearly plan at a similar price also keeps scanning for a year. If you manage several sites, or expect to be attacked again, the yearly plan can be better value. If you only need one cleanup, a one-off payment avoids a renewal."
+    ],
+    [
+     "Why not just restore a backup?",
+     "A backup taken after the intrusion contains the backdoor, and one taken before it contains the vulnerable plugin. Restoring is useful only if you also find the entry point and update it."
+    ],
+    [
+     "Do you have a guarantee that the site will not be hacked again?",
+     "No. Nobody can honestly promise that. The report lists what was found, what was removed and what to update so the same hole is closed."
+    ],
+    [
+     "Is the 299 EUR price per site?",
+     "Yes, for one WordPress site. For several sites on one account, write to us through the order form and we will quote the real work."
+    ],
+    [
+     "Why is the diagnostic 29 EUR?",
+     "It tells you whether the site is infected and where, before you commit to a cleanup. It is deducted from the 299 EUR if you order the cleanup within 30 days."
+    ]
+   ],
+   "signs": [
+    "You are comparing a one-off price with a yearly price and cannot tell which is cheaper.",
+    "You manage more than one WordPress site.",
+    "The site was cleaned before and was infected again.",
+    "You do not know whether the site is infected at all."
+   ],
+   "pro": "Compare on total cost over twelve months, not on the headline number. A yearly plan is the better choice if you want continuous scanning on several sites. A one-off cleanup is the better choice if you have a single site, want it fixed now and do not want a renewal. If you are unsure whether the site is even infected, the 29 EUR diagnostic answers that first.",
+   "included": "The 299 EUR cleanup covers one WordPress site: comparison of core, plugins and theme with clean originals, removal of injected files and unknown administrators, check of scheduled tasks and database options, reset of keys and passwords, a Google Safe Browsing check, and a written report. Where we cannot be sure a file is safe, the report says so."
   }
  }
 }
